@@ -1,0 +1,30 @@
+L1	pass	evidence/rooms-sheet.png	pixelcore at 640x360 whole-number scale, computed light; pale stone, slate, amber only at lights, violet-white eyes; each enemy its own silhouette (evidence/figures.png)
+L2	pass	evidence/room-belfry.png	lantern pool in near-black (run1-sheet), lit arena around the boss's violet staff, warm shrine in a cool room (room-chasm)
+L3	pass	src/main.js	(src/main.js:136) 2D side view, camera follows with lead and clamps at room edges
+F1	broken	src/data/rooms.js	(src/data/rooms.js:43) gate to Blessed Host with a win screen is there, but 6 rooms (longer ones), not the 8-10 the line says
+F2	pass	evidence/run1-sheet.png	lantern radius around the hero; braziers lit by a strike stay lit (src/sim/world.js:145) and crawlers flee their light (src/sim/enemies.js:133)
+F3	pass	src/main.js	(src/main.js:98) slash with up/down aim (src/sim/player.js:36), hit-stop and shake per event, knockback both ways, hit flash
+F4	pass	src/sim/player.js	(src/sim/player.js:71) coyote time, jump buffer, jump cut on release, heavier fall gravity
+F5	pass	evidence/figures.png	Acolyte telegraphed lunge-slash, Crawler lunges from the dark and flees light, Bell-Warden shield blocks frontal hits and bashes
+F6	pass	src/sim/world.js	(src/sim/world.js:207) relic gives the DASH moment with name and how; dash has iframes and crosses the 8-tile chasm (src/data/rooms.js:65)
+F7	pass	src/sim/world.js	(src/sim/world.js:197) shrine heals/saves/respawns; door bar struck from the far side only (world.js:151); vigil note lore panel (world.js:208); map screen M fills by visited rooms (src/main.js:340)
+F8	pass	src/sim/enemies.js	(src/sim/enemies.js:336) phase 1 sweeps, leap-slams, toll shocks in a lit arena (evidence/boss-sheet.png); roar snuffs braziers and summons crawlers; phase 2 stalk, glint, strike; caught in a relit brazier he is revealed and staggered. Phase 2 verified in a headless sim run to the win, not on screen
+S1	pass	evidence/run1-sheet.png	lantern light is the only sight outdoors at night
+S2	pass	src/data/rooms.js	(src/data/rooms.js:65) chasm too wide to jump; the walk's dash gap too
+S3	pass	src/main.js	(src/main.js:98) blade combat with hit-stop, knockback, shake
+S4	pass	src/sim/world.js	(src/sim/world.js:231) death fades back to the last rested shrine with full HP, nothing lost
+S5	pass	src/sim/enemies.js	(src/sim/enemies.js:336) two phases; sim run reached roar, phase 2 and the win
+S6	pass	src/sim/world.js	(src/sim/world.js:151) cloister door opened from its near side links cloister back to the gate
+S7	pass	src/sim/world.js	(src/sim/world.js:208) the Vigil Note opens a lore panel (PROPOSED text)
+S8	pass	evidence/figures.png	acolytes, crawlers, the Bell-Warden in rooms 1-5
+S9	pass	src/main.js	(src/main.js:340) thin map: visited rooms drawn as boxes with the current one marked
+M1	pass	evidence/run1-sheet.png	start at the outer gate in a small lantern circle
+M2	pass	src/sim/world.js	(src/sim/world.js:60) passive eyes blink at the light's edge and pull back
+M3	pass	evidence/run1-sheet.png	cold brazier on a ledge; a strike lights it and the eyes go (world.js:60, enemies.js:133)
+M4	pass	config.js:63	acolyte_hp 3 with blade damage 1: three hits, each with hit-stop
+M5	pass	evidence/room-chasm.png	chasm of thorns too wide to jump, far ledge out of reach
+M6	pass	evidence/room-chasm.png	shrine is in the Chasm Lip room by the edge, on the near side of the drop
+C1	not_assessed	-	the crawler and acolyte are placed together in room 1-2, but the minute-2 timing needs a person playing
+C2	not_assessed	-	minute marks for the Warden and Host need a timed play
+C3	pass	src/sim/world.js	(src/sim/world.js:233) respawn at the shrine; loadRoom rebuilds ordinary enemies, dead elites stay dead
+C4	not_assessed	-	a difficulty feel; needs play

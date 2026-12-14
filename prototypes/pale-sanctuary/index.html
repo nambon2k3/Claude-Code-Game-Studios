@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: Do lantern-bound exploration and the blade fight feel tense and great for one short session, and does the dash gate make the map open up? -->
+<!-- Date: 2026-12-14 -->
+<!-- Pale Sanctuary: a vertical slice on the pixelcore WebGL2 engine. The source is src/; game.js is its
+     bundle (tools/build.sh), so this page runs opened straight from disk. Every tuning value is config.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pale Sanctuary</title>
+<style>
+  /* the renderer draws the 640x360 frame at the largest whole-number scale that fits, letterboxed */
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #err { position: fixed; left: 8px; bottom: 8px; color: #e66; font: 12px/1.4 monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Pale Sanctuary"></canvas>
+<pre id="err"></pre>
+<script>
+  // WebGL2 missing or a startup error: say so on the page instead of a black screen.
+  addEventListener('error', (e) => { document.getElementById('err').textContent = String(e.message || e); });
+  addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent = String(e.reason && e.reason.stack || e.reason); });
+</script>
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

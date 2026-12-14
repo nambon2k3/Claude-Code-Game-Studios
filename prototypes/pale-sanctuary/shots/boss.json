@@ -1,0 +1,3 @@
+[{"at":0,"tap":"confirm"},{"at":5,"hold":"right"},{"at":60,"release":"right"},
+ {"at":150,"hold":"right"},{"at":170,"release":"right"},
+ {"at":172,"tap":"attack"},{"at":192,"tap":"attack"},{"at":212,"tap":"attack"},{"at":232,"tap":"attack"},{"at":252,"tap":"attack"},{"at":272,"tap":"attack"}]

@@ -1,0 +1,4 @@
+[{"at":0,"tap":"confirm"},
+ {"at":10,"hold":"right"},{"at":70,"tap":"jump","ticks":14},{"at":100,"release":"right"},
+ {"at":102,"tap":"attack"},{"at":130,"hold":"right"},{"at":200,"release":"right"},{"at":205,"tap":"attack"},{"at":225,"tap":"attack"},{"at":245,"tap":"attack"},
+ {"at":270,"hold":"right"},{"at":420,"release":"right"}]

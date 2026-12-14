@@ -1,0 +1,7 @@
+pixelcore	drawn on the pixelcore WebGL2 engine (vendor/pixelcore) at 640x360, whole-number scale, light computed per frame (lantern, braziers, moon), no sprite sheets	evidence/rooms-sheet.png
+assets as refer to design world	pixelcore gallery engine renders used for light and value only: dark-cave-single-warm-light (the lantern pool in darkness), arena-creature-emitter (the lit Blessed Host and arena), cave-haze-hanging-lantern (the shrine's warm light in a cool scene)	evidence/room-belfry.png
+lantern-based visibility	the hero's lantern is a point light of radius lantern_radius; ambient fill is near zero, so outside it the world is near-black	evidence/run1-sheet.png
+Pale Sanctuary (Fear)	a pale stone walled town at night: bone-white masonry, dark barred windows, slate towers	evidence/room-chasm.png
+Vertical Slice	six rooms from the outer gate to the Blessed Host, with shrine, shortcut door, dash gate, lore note	evidence/rooms-sheet.png
+Blessed Host	the Warden of the Pale Bell, a tall pale figure with a caged violet lantern staff	evidence/room-belfry.png
+2D	side-view 2D on pixelcore, 640x360	evidence/play.png

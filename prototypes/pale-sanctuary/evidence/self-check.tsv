@@ -1,0 +1,47 @@
+time	2026-12-14 11:24:59
+keep	lines	0	pinned	0
+briefword	2D	unlisted
+checklist	L1	unlisted	-	Look: **pixel art on the pixelcore engine** (you said), drawn at 640×360, shown at a whole-number scale, light computed not painted. A cold, pale stone sanctuary: bone-white walls, watchtowers and barred windows in blue-grey and slate; warm amber only where there is light (your lantern, braziers, the shrine); a sickly violet-white for eyes and the Fear-touched (threat); near-black darkness beyond the lantern that still holds form. Signature: pairs of pale eyes that blink in the dark and retreat when light reaches them. Every figure drawn, no emoji, no plain circles; each enemy kind its own silhouette. *(inferred (strong): the GDD's "hand-drawn/ink-like" direction becomes pixel art for this slice, as your note asks)*	
+checklist	L2	unlisted	-	References: pixelcore gallery engine renders: `dark-cave-single-warm-light` (darkness with a single pool, black-on-black form kept: the lantern view), `arena-creature-emitter` (one large lit actor whose glow lights the floor: the Blessed Host's arena), `cave-haze-hanging-lantern` (one warm emitter in a cool scene: the shrine). Taken for their light and value, not their root-cave subject. GDD §8.2 Fear: hard-to-read space, vague silhouettes, limited sight.	
+checklist	L3	unlisted	-	View: 2D side view · Camera: follow2d, leading in your direction of travel, stopping at room edges.	
+checklist	F1	unlisted	-	The slice: one small region of about 8–10 rooms, from the gate to the Blessed Host, with a win screen	
+checklist	F2	unlisted	-	Lantern visibility: a light radius around the hero; braziers lit by a strike stay lit and widen the safe area; lurkers keep to the dark	
+checklist	F3	unlisted	-	Blade combat: instant slash with up/down aim, hit-stop, knockback both ways, hit flash, restrained screen shake	
+checklist	F4	unlisted	-	Forgiving movement: coyote time, jump buffer, hold to jump higher, fast fall	
+checklist	F5	unlisted	-	3 enemy kinds, each attacking differently: Hushed Acolyte (cultist, telegraphed slash), Shadow-crawler (lunges from the dark, flees light), Bell-Warden (elite, heavy, shield bash, guards the dash) *(guessed)*	
+checklist	F6	unlisted	-	The dash: a new-move moment with a pose and its name; works in fights (through attacks, brief invulnerability) and crosses the chasm gate	
+checklist	F7	unlisted	-	Shrine (heal, save, respawn), a shortcut door that opens only from the far side, one lore collectible (a Vigil Note), a map that fills room by room	
+checklist	F8	unlisted	-	Blessed Host, the Warden of the Pale Bell *(guessed)*: phase 1 lantern-staff sweeps and slams in a lit arena; phase 2 snuffs the arena lights and strikes from the dark with eye-glint telegraphs while Shadow-crawlers come; relight the braziers to expose him	
+checklist	S1	unlisted	-	Lantern visibility (Fear region mechanic) · in the slice	
+checklist	S2	unlisted	-	Dash ability gate · in the slice	
+checklist	S3	unlisted	-	Blade combat · in the slice	
+checklist	S4	unlisted	-	Shrine death and respawn · in the slice	
+checklist	S5	unlisted	-	Blessed Host boss, two phases · in the slice	
+checklist	S6	unlisted	-	Shortcut · in the slice	
+checklist	S7	unlisted	-	Lore collectible · in the slice	
+checklist	S8	unlisted	-	Regular enemies · in the slice	
+checklist	S9	unlisted	-	Map · thin stand-in *(guessed)*	
+checklist	M1	unlisted	-	You wake at the sanctuary's outer gate, a small circle of lantern light around you.	
+checklist	M2	unlisted	-	Walk right: pale eyes blink at the edge of the light and pull back.	
+checklist	M3	unlisted	-	A cold brazier stands on a ledge; one strike lights it, the room widens and the eyes are gone.	
+checklist	M4	unlisted	-	A Hushed Acolyte steps into the light; three blade hits send it reeling with hit-stop.	
+checklist	M5	unlisted	-	Then a chasm too wide to jump, with a wind-carved ledge across it out of reach: the lock you remember.	
+checklist	M6	unlisted	-	The shrine sits just past the chasm's lip.	
+checklist	C1	unlisted	-	The first real trouble at minute 2: a Shadow-crawler lunges from the dark while an Acolyte holds the lit side, which teaches lighting braziers mid-fight.	
+checklist	C2	unlisted	-	The elite Bell-Warden around minute 4–5, the Blessed Host around minute 8–10.	
+checklist	C3	unlisted	-	Death returns you to the last shrine with nothing lost; ordinary enemies come back.	
+checklist	C4	unlisted	-	Never trivially easy, never a wall in the first minute.	
+conflict	map	thin stand-in	F7	shrine (heal, save, respawn), a shortcut door that opens only from the far side, one lore collectible (a vigil note), a map that fills room by room
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/159.0.8154.6
+console	play	766	[.WebGL-0x18cc003e9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+scene	play	1	play
+measure	step-time	play	0.031	1.500	250
+lane	play	stop	4.2	13798
+console	play	0	[.WebGL-0x18cc003e9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x18cc003e9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+screen	play	drawn
+shot	play	prototypes/pale-sanctuary/evidence/play.png
+responds	changed	64
