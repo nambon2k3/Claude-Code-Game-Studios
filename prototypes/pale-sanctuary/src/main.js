@@ -241,7 +241,7 @@ function drawWorld(r) {
   for (const g of ghosts) { r.fx.style({ lit: false, blend: 'add' }); r.fx.rect(hb.x - 6 - h.face * g.t * 260, hb.y - 26, 12, 24, CLOAK[3], 0.25 * (1 - g.t / 0.25)); }
   if (!blink && !(h.state === 'dead' && h.deadT > 0.6)) {
     const prog = h.attackT > 0 ? 1 - h.attackT / tune.attack_time : 0;
-    lanternPos = drawHero(r, hb.x, hb.y, h.face, { state: h.landT > 0 && h.state === 'idle' ? 'land' : h.state, t, run: h.runPhase, vx: hb.vx, vy: hb.vy, aim: h.aim, swing: h.swing, prog, flash: heroFlash });
+    lanternPos = drawHero(r, hb.x, hb.y, h.face, { state: h.landT > 0 && h.state === 'idle' ? 'land' : h.state, t, run: h.runPhase, vx: hb.vx, vy: hb.vy, aim: h.aim, swing: h.swing, prog, flash: heroFlash, land: h.landT });
   } else lanternPos = { lx: hb.x - 8 * h.face, ly: hb.y - 12 };
   if (h.state !== 'dead' || h.deadT < 0.9) {
     r.addLight({ x: lanternPos.lx, y: lanternPos.ly, color: LAMP_LIGHT, intensity: tune.lantern_intensity * (0.96 + Math.sin(t * 7) * 0.04), radius: tune.lantern_radius * (h.state === 'dead' ? Math.max(0, 1 - h.deadT) : 1), kind: 'point', important: true, name: 'lantern' });

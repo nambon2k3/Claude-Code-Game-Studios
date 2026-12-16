@@ -22,3 +22,11 @@ change or drop it against `GDD_v0.1.md`.
 | Boss phase 2 snuffs every brazier and summons crawlers. The boss stalks unseen, shows an eye-glint before he strikes, and is staggered when caught in light you relight. Every 9 s he snuffs the brazier nearest you | `src/sim/enemies.js` | PROPOSED |
 | Death returns you to the last rested shrine with full health and nothing lost; ordinary enemies return, elites stay dead | `src/sim/world.js` | PROPOSED (you asked for no loss) |
 | A shortcut door barred from one side, opened with a blade strike | `src/sim/world.js` | PROPOSED |
+
+## Hero art (2026-12-15)
+| Item | Where | Status |
+|---|---|---|
+| The hero is now the spiked-helm knight from `temp/knight-sheet` (plate helm with crown of spikes and visor holes, pauldrons, torn tabard, rope belt with bells, ragged cape, wavy blade), a `createBiped` rig at 33 px replacing the hooded wanderer; the lantern hangs from the far hand. Evidence: `evidence/knight-hero.png`, `evidence/knight-play.png` | `src/view/knight.js`, `src/view/palette.js` | PROPOSED |
+| Run cycle after `temp/animations/run_v2.png`: near upright with a slight lean, the blade slung across the back (hilt over the back shoulder, curved tip low behind the hips), both fists pumping, long strides with a back-kick and a flight phase, rags streaming back. While running the lantern hangs from the back hip. The dash shares the pose. Evidence: `evidence/knight-run.png` | `src/view/knight.js` | PROPOSED |
+| Jump, fall and landing after `temp/animations/jump&fall.png`, keyed on vertical speed: rise with the near knee up, apex tuck, early fall with the feet under, fast fall with the legs reaching down and the rags flaring up, then a landing crouch. No take-off crouch (it would delay the jump). In the air the lantern arm is thrown back, not forward as on the sheet, so the lantern does not cover the tucked legs. Evidence: `evidence/knight-jump.png` | `src/view/knight.js`, `src/main.js` (passes `landT`) | PROPOSED |
+| The blade is about two-thirds of the knight's height. It rides slung across his back with the hilt over the back shoulder in every state but the strike (idle, run, dash, jump, fall, landing); the near hand is empty. It is in his hand only for the strike. Evidence: `evidence/knight-hero.png` | `src/view/knight.js` | PROPOSED |

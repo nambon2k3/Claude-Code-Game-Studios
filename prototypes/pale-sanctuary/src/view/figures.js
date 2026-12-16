@@ -2,7 +2,7 @@
 // Question: Do lantern-bound exploration and the blade fight feel tense and great for one short session, and does the dash gate make the map open up?
 // Date: 2026-12-14
 //
-// Every figure, drawn in code each frame from primitives (no sprite sheets): the hero, the Hushed
+// Every figure, drawn in code each frame from primitives (no sprite sheets): the hero (knight.js), the Hushed
 // Acolyte, the Shadow-crawler, the Bell-Warden and the Warden of the Pale Bell. Each has its own
 // silhouette. Albedo only: the lantern and braziers light them. Eyes and threat marks are fx, unlit,
 // so they read in the dark.
@@ -11,68 +11,11 @@
 import { Z } from '../../vendor/pixelcore/pixelcore.js';
 import { STONE, WARM, THREAT, CLOAK, SKIN, IRON, LINEN, BELL, SLATE } from './palette.js';
 
+/** The hero is the knight of temp/knight-sheet: see knight.js. */
+export { drawKnight as drawHero } from './knight.js';
+
 const OUT = 0x07080b;
 const TAU = Math.PI * 2;
-
-/**
- * The hero: a hooded wanderer in an oxblood cloak, a lantern at the hip and a pale blade.
- * @param {any} r renderer @param {number} x @param {number} y feet @param {number} f face ±1
- * @param {{ state: string, t: number, run: number, vx: number, vy: number, aim: number, swing: number, prog: number, flash: number }} p
- * @returns {{ lx: number, ly: number }} where the lantern's light comes from
- */
-export function drawHero(r, x, y, f, p) {
-  const B = r.batch, X = (d) => x + d * f;
-  x = Math.round(x); y = Math.round(y);
-  const run = p.state === 'run', air = p.state === 'jump' || p.state === 'fall', dash = p.state === 'dash';
-  const ph = p.run * TAU, bob = run && Math.sin(ph * 2) > 0.3 ? 1 : 0;
-  const yb = y - bob + (p.state === 'land' ? 1 : 0);
-  B.style({ z: Z.HERO, occ: 0, emis: 0, outline: p.flash > 0 ? 0xe8e8f0 : OUT, shade: 'round' });
-  const sw = run ? Math.sin(ph) * 5 : air ? (p.vy < 0 ? -3 : 2) : dash ? -5 : 0;
-  // legs
-  B.capsule(X(-2), yb - 11, X(-2 - sw * 0.7), y - 2, 2, 1.5, IRON[1]);
-  B.capsule(X(2), yb - 11, X(2 + sw * 0.7), y - 2 - (air ? 2 : 0), 2, 1.5, IRON[2]);
-  B.rect(Math.round(X(-2 - sw * 0.7)) - 2, y - 2, 4, 2, IRON[0]);
-  B.rect(Math.round(X(2 + sw * 0.7)) - 2, y - 2 - (air ? 2 : 0), 4, 2, IRON[1]);
-  // the cloak's tail, thrown back by speed
-  const fl = Math.min(10, Math.abs(p.vx) / 22) + (dash ? 6 : 0), flap = Math.round(Math.sin(p.t * 9) * 1.5);
-  B.tri(X(-3), yb - 22, X(-9 - fl), yb - 7 + flap - (air && p.vy > 0 ? 6 : 0), X(3), yb - 8, CLOAK[1]);
-  // body under the cloak
-  B.poly([[X(-5), yb - 23], [X(5), yb - 23], [X(7), yb - 9], [X(-6), yb - 9]], CLOAK[2]);
-  B.rect(Math.min(X(-5), X(6)), yb - 14, 11, 2, IRON[1]);              // belt
-  // hood and a face in its shadow
-  B.circle(X(1), yb - 26, 5, CLOAK[2]);
-  B.tri(X(-3), yb - 30, X(-8), yb - 22, X(0), yb - 24, CLOAK[1]);       // the hood's point falls back
-  B.style({ outline: null });
-  B.rect(f > 0 ? x + 2 : x - 5, yb - 27, 3, 4, SKIN[1]);
-  B.pixel(f > 0 ? x + 4 : x - 5, yb - 26, SKIN[3]);
-  B.style({ outline: p.flash > 0 ? 0xe8e8f0 : OUT });
-  // the lantern at the back hand
-  const lx = X(-8), ly = yb - 12 + Math.round(Math.sin(p.t * 3 + p.run) * 1);
-  B.line(X(-4), yb - 20, lx, ly - 4, 2, CLOAK[1]);
-  B.rect(lx - 2, ly - 3, 5, 7, IRON[2]); B.rect(lx - 1, ly - 5, 3, 2, IRON[3]);
-  B.style({ emis: 130, outline: null }).rect(lx - 1, ly - 2, 3, 4, WARM[6]);
-  B.style({ emis: 0, outline: p.flash > 0 ? 0xe8e8f0 : OUT });
-  // the blade arm
-  const hx = X(5), hy = yb - 16;
-  if (p.state === 'attack' && p.aim === 0) {
-    const k = Math.min(1, p.prog * 2.5);
-    const a0 = p.swing ? -1.2 : 1.0, a1 = p.swing ? 0.5 : -0.6, a = a0 + (a1 - a0) * k;
-    const ex = hx + Math.cos(a) * 18 * f, ey = hy + Math.sin(a) * 18;
-    B.line(X(2), yb - 20, hx, hy, 2, CLOAK[2]);
-    B.style({ outline: null }).line(hx, hy, ex, ey, 2, STONE[9]);
-  } else if (p.state === 'attack' && p.aim < 0) {
-    B.line(X(1), yb - 20, X(3), yb - 30, 2, CLOAK[2]);
-    B.style({ outline: null }).line(X(3), yb - 30, X(4), yb - 46, 2, STONE[9]);
-  } else if (p.state === 'attack' && p.aim > 0) {
-    B.line(X(1), yb - 18, X(2), yb - 8, 2, CLOAK[2]);
-    B.style({ outline: null }).line(X(2), yb - 8, X(3), yb + 10, 2, STONE[9]);
-  } else {
-    B.line(X(2), yb - 20, hx, hy + 2, 2, CLOAK[2]);
-    B.style({ outline: null }).line(hx, hy + 2, X(dash ? -10 : 15), dash ? hy + 2 : yb - 6, 2, STONE[8]);
-  }
-  B.style({ outline: null, shade: 'flat' });
-  return { lx, ly };
-}
 
 /**
  * The Hushed Acolyte: a tall pale robe, a blindfold, a sickle. Raises the sickle to warn.

@@ -15,7 +15,7 @@
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // vendor/pixelcore/core/scale.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/core/scale.js
   function createScale(w, h, unit) {
     w = Math.max(1, Math.round(+w || 0));
     h = Math.max(1, Math.round(+h || 0));
@@ -100,7 +100,7 @@
   }
   var REF_SIDE, REF_AREA, CACHE, AMBIENT, E, WARNED, ofSize;
   var init_scale = __esm({
-    "vendor/pixelcore/core/scale.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/core/scale.js"() {
       REF_SIDE = 360;
       REF_AREA = 640 * 360;
       CACHE = /* @__PURE__ */ new Map();
@@ -111,7 +111,7 @@
     }
   });
 
-  // vendor/pixelcore/gfx/gl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/gl.js
   function createContext(canvas) {
     const gl = (
       /** @type {WebGL2RenderingContext|null} */
@@ -549,7 +549,7 @@ ${numbered}`);
   }
   var MEMORY, FULLSCREEN_VS, DEFINES;
   var init_gl = __esm({
-    "vendor/pixelcore/gfx/gl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/gl.js"() {
       MEMORY = /* @__PURE__ */ new WeakMap();
       FULLSCREEN_VS = /* glsl */
       `#version 300 es
@@ -564,7 +564,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/material.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/material.js
   function materialId(props) {
     if (typeof props === "number") {
       if (!(props >= 0 && props < MAT_MAX)) throw new RangeError(`materialId: id ${props} is outside 0..${MAT_MAX - 1}`);
@@ -607,7 +607,7 @@ void main() {
   }
   var MAT_MAX, MAT_STRIDE, MAT_RECEIVE_SCALE, MATERIAL_TABLE, Q, IDS, count, version, q01, materialCount, materialVersion;
   var init_material = __esm({
-    "vendor/pixelcore/gfx/material.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/material.js"() {
       MAT_MAX = 32;
       MAT_STRIDE = 8;
       MAT_RECEIVE_SCALE = 255 / 112;
@@ -626,7 +626,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/depth.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/depth.js
   function createDepthModel(bands = DEFAULT_BANDS, over = {}) {
     const list = [];
     for (const name of Object.keys(bands)) {
@@ -716,7 +716,7 @@ void main() {
   }
   var DEFAULT_BANDS, REQUIRED, fl, SKY_SNAP_Z, zToByte, byteToZ, DEPTH, Z, PARALLAX, PLAY_Z_MIN, PLAY_Z_MAX;
   var init_depth = __esm({
-    "vendor/pixelcore/gfx/depth.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/depth.js"() {
       DEFAULT_BANDS = Object.freeze({
         NEAR: { z: 0.06, parallax: 1.25 },
         FORE: { z: 0.14, parallax: 1.1 },
@@ -744,10 +744,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/common.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/common.glsl.js
   var HEADER, DEPTH2, SRGB, BAYER, NOISE, THIN_LINE, SCROLL_CLASS, HOME_VIEW;
   var init_common_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/common.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/common.glsl.js"() {
       HEADER = /* glsl */
       `#version 300 es
 precision highp float;
@@ -861,10 +861,10 @@ vec2 homeView(vec2 lp, vec2 par, vec2 range, out vec2 homeCam) {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/batch.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/batch.glsl.js
   var T_RECT, T_RECT_ROT, T_LINE, T_CAPSULE, T_CIRCLE, T_ELLIPSE, T_QUAD, T_TRI, TYPES, BATCH_VS, BATCH_FS;
   var init_batch_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/batch.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/batch.glsl.js"() {
       init_common_glsl();
       T_RECT = 0;
       T_RECT_ROT = 1;
@@ -1133,7 +1133,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/batch.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/batch.js
   function makeStyle(s) {
     const o = { ...s };
     let m = 0;
@@ -1179,9 +1179,9 @@ void main() {
     o._m = m;
     return Object.freeze(o);
   }
-  var DEFAULT_ZB, WORDS, STRIDE, F_OUTLINE, F_ASSIST, F_CHAIN, F_SWAPPED, THIN, LINE_STRIDE, pack, byte, zByteOf, emisByteOf, SCR, S_ZB, S_OCC, S_EMIS, S_SHADE, S_OUTLINE, S_SW, S_OW, S_OCCU, S_EGI, S_MAT, S_MW, EGI_STEPS, egiByte, egiOf, M_Z, M_OCC, M_EMIS, M_SHADE, M_OUTLINE, M_EGI, M_MAT, Batch;
+  var DEFAULT_ZB, WORDS, STRIDE, F_OUTLINE, F_ASSIST, F_CHAIN, F_SWAPPED, THIN, LINE_STRIDE, pack, byte, zByteOf, emisByteOf, SCR, S_ZB, S_OCC, S_EMIS, S_SHADE, S_OUTLINE, S_SW, S_OW, S_OCCU, S_EGI, S_MAT, S_MW, EGI_STEPS, egiByte, egiOf, M_Z, M_OCC, M_EMIS, M_SHADE, M_OUTLINE, M_EGI, M_MAT, LiveStyle, liveStyle, Batch;
   var init_batch = __esm({
-    "vendor/pixelcore/gfx/batch.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/batch.js"() {
       init_material();
       init_gl();
       init_depth();
@@ -1227,6 +1227,153 @@ void main() {
       M_OUTLINE = 16;
       M_EGI = 32;
       M_MAT = 64;
+      LiveStyle = class {
+        /** @param {BatchStyle} [s] initial fields */
+        constructor(s) {
+          this._m = 0;
+          this._zb = 0;
+          this._occ = 0;
+          this._emis = 0;
+          this._shade = 0;
+          this._outline = -1;
+          this._egi = -1;
+          this._mat = 0;
+          this._v = new Float64Array(3);
+          this._sh = "flat";
+          this._ol = null;
+          this._eg = null;
+          if (s) {
+            if (s.z !== void 0) this.z = s.z;
+            if (s.occ !== void 0) this.occ = s.occ;
+            if (s.emis !== void 0) this.emis = s.emis;
+            if (s.shade !== void 0) this.shade = s.shade;
+            if (s.outline !== void 0) this.outline = s.outline;
+            if (s.mat !== void 0) this.mat = s.mat;
+            if (
+              /** @type {any} */
+              s.emisGI !== void 0
+            ) this.emisGI = /** @type {any} */
+            s.emisGI;
+            else if (
+              /** @type {any} */
+              s.noGI !== void 0
+            ) this.noGI = /** @type {any} */
+            s.noGI;
+          }
+        }
+        /** @returns {any} */
+        get z() {
+          return this._m & M_Z ? this._v[0] : void 0;
+        }
+        set z(v) {
+          if (v === void 0) {
+            this._m &= ~M_Z;
+            return;
+          }
+          this._m |= M_Z;
+          this._v[0] = v;
+          this._zb = zToByte(v);
+        }
+        /** depth as a byte (zToByte(z)): assign this instead of `z` when the byte is already known */
+        get zb() {
+          return this._zb;
+        }
+        set zb(v) {
+          this._m |= M_Z;
+          this._zb = v | 0;
+          this._v[0] = (v | 0) / 255;
+        }
+        /** material id (set: an id or light props; gfx/material.js) @returns {any} */
+        get mat() {
+          return this._m & M_MAT ? this._mat : void 0;
+        }
+        set mat(v) {
+          if (v === void 0) {
+            this._m &= ~M_MAT;
+            return;
+          }
+          this._m |= M_MAT;
+          this._mat = materialId(v);
+        }
+        /** @returns {any} */
+        get occ() {
+          return this._m & M_OCC ? this._v[1] : void 0;
+        }
+        set occ(v) {
+          if (v === void 0) {
+            this._m &= ~M_OCC;
+            return;
+          }
+          this._m |= M_OCC;
+          this._v[1] = v === true ? 255 : +v;
+          this._occ = byte(v);
+        }
+        /** @returns {any} */
+        get emis() {
+          return this._m & M_EMIS ? this._v[2] : void 0;
+        }
+        set emis(v) {
+          if (v === void 0) {
+            this._m &= ~M_EMIS;
+            return;
+          }
+          this._m |= M_EMIS;
+          this._v[2] = v === true ? 255 : +v;
+          this._emis = byte(v);
+        }
+        /** @returns {any} */
+        get shade() {
+          return this._m & M_SHADE ? this._sh : void 0;
+        }
+        set shade(v) {
+          if (v === void 0) {
+            this._m &= ~M_SHADE;
+            return;
+          }
+          this._m |= M_SHADE;
+          this._sh = v;
+          this._shade = v === "round" ? 1 : v === "bevel" ? 2 : 0;
+        }
+        /** @returns {any} */
+        get outline() {
+          return this._m & M_OUTLINE ? this._ol : void 0;
+        }
+        set outline(v) {
+          if (v === void 0) {
+            this._m &= ~M_OUTLINE;
+            return;
+          }
+          this._m |= M_OUTLINE;
+          this._ol = v;
+          this._outline = v === null || /** @type {any} */
+          v === false || v < 0 ? -1 : v | 0;
+        }
+        /** @returns {any} */
+        get emisGI() {
+          return this._m & M_EGI ? this._eg : void 0;
+        }
+        set emisGI(v) {
+          if (v === void 0) {
+            this._m &= ~M_EGI;
+            return;
+          }
+          this._m |= M_EGI;
+          this._eg = v;
+          this._egi = v === null || /** @type {any} */
+          v === false || v < 0 ? -1 : v > 255 ? 255 : v | 0;
+        }
+        /** (write-only alias: true = `emisGI: 0`, false = `emisGI: null`) @returns {any} */
+        get noGI() {
+          return void 0;
+        }
+        set noGI(v) {
+          if (v !== void 0) this.emisGI = v ? 0 : null;
+        }
+      };
+      liveStyle = (s) => (
+        /** @type {any} */
+        new LiveStyle(s)
+      );
       Batch = class {
         /** @param {number} [capacity] initial instance capacity (grows by doubling) */
         constructor(capacity = 4096) {
@@ -2052,7 +2199,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/palette.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/palette.js
   function registerPalette(name, colors) {
     registry.set(name, colors);
     lutByName.delete(name);
@@ -2463,7 +2610,7 @@ void main() {
   }
   var srgbToLinear, LUT_SIZE, MAX_DITHER_DIST, DITHER_CHROMA_WEIGHT, DEAD_ZONE, registry, lutByName, lutByArray, lab, building, nextTask;
   var init_palette = __esm({
-    "vendor/pixelcore/gfx/palette.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/palette.js"() {
       srgbToLinear = (c) => {
         const v = c / 255;
         return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
@@ -2490,7 +2637,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/governor.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/governor.js
   function createGovernor(host) {
     const s = {
       on: false,
@@ -2730,7 +2877,7 @@ void main() {
   }
   var TIERS, LONG_MS, GAP_MS, VERY_SLOW_MS, VERY_SPAN_MS, DIRE_SPAN_MS, DIRE_ONE_MS, HOLD_FRAMES, HOLD_MS;
   var init_governor = __esm({
-    "vendor/pixelcore/gfx/governor.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/governor.js"() {
       TIERS = /** @type {Array<'low'|'med'|'high'>} */
       ["low", "med", "high"];
       LONG_MS = 250;
@@ -2744,10 +2891,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/gbuffer.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/gbuffer.glsl.js
   var SKY_FS, LAYER_VS, LAYER_FS;
   var init_gbuffer_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/gbuffer.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/gbuffer.glsl.js"() {
       init_common_glsl();
       SKY_FS = /* glsl */
       `${HEADER}
@@ -2815,7 +2962,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/gbuffer.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gbuffer.js
   function createGBufferPass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const D = size.depth || DEPTH;
@@ -3408,7 +3555,7 @@ void main() {
   }
   var MAX_CLS, CELL, PAD, CLEAR_ALBEDO, CLEAR_AUX, CLEAR_DEPTH, CLEAR_MAT, mod4, DENSE, EMIT_ZB_MAX;
   var init_gbuffer = __esm({
-    "vendor/pixelcore/gfx/passes/gbuffer.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gbuffer.js"() {
       init_gl();
       init_gbuffer_glsl();
       init_depth();
@@ -3425,10 +3572,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/extract.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/extract.glsl.js
   var EXTRACT_FS, LIGHT_VS, LIGHT_FS;
   var init_extract_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/extract.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/extract.glsl.js"() {
       init_common_glsl();
       EXTRACT_FS = /* glsl */
       `${HEADER}
@@ -3489,7 +3636,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/extract.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/extract.js
   function createExtractPass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const target = createTarget(gl, { width: W3, height: H3, attachments: [{ ...hdrFormat(gl, caps), filter: gl.NEAREST }] });
@@ -3617,7 +3764,7 @@ void main() {
   }
   var MAX_LIGHTS, LIGHT_FLOATS;
   var init_extract = __esm({
-    "vendor/pixelcore/gfx/passes/extract.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/extract.js"() {
       init_gl();
       init_extract_glsl();
       MAX_LIGHTS = 256;
@@ -3625,10 +3772,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/composite.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/composite.glsl.js
   var MAX_POINTS, MAX_AREAS, COMPOSITE_FS;
   var init_composite_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/composite.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/composite.glsl.js"() {
       init_common_glsl();
       init_material();
       MAX_POINTS = 16;
@@ -4295,7 +4442,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/composite.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/composite.js
   function createCompositePass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const fmt = { ...hdrFormat(gl, caps), filter: gl.NEAREST };
@@ -4859,7 +5006,7 @@ void main() {
   }
   var COMPOSITE_MODE, POINT_BUDGET, POINT_FADE, POINT_EDGE, MAX_CAND, POINT_ARRIVE, MAX_TRACK, srgbToLin, linToSrgb, LIGHT_KIND, LIGHT_NAMES, DROP_W, IMPORTANT_KEY;
   var init_composite = __esm({
-    "vendor/pixelcore/gfx/passes/composite.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/composite.js"() {
       init_gl();
       init_composite_glsl();
       init_gbuffer();
@@ -4880,10 +5027,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/fx.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/fx.glsl.js
   var FX_GLOW, FX_RECT, FX_LINE, FX_DISC, FX_TRI, FX_RING, FX_VEIL, FX_VEIL_RECT, FX_PLUME, FX_STREAK, FX_SHIMMER, FX_CAUSTIC, FX_MIRROR, FX_VS, FX_FS;
   var init_fx_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/fx.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/fx.glsl.js"() {
       init_common_glsl();
       FX_GLOW = 0;
       FX_RECT = 1;
@@ -5287,10 +5434,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/fx.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/fx.js
   var FX_POINT_STRIDE, WORDS2, STRIDE2, packColor, FxBatch;
   var init_fx = __esm({
-    "vendor/pixelcore/gfx/passes/fx.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/fx.js"() {
       init_gl();
       init_depth();
       init_fx_glsl();
@@ -5727,8 +5874,8 @@ void main() {
         band(x0, y0, x1, y1, w0, w1, color, alpha = 1) {
           const dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy);
           if (alpha <= 0 || len < 1e-6) return this;
-          const nx = -dy / len, ny = dx / len, h0 = w0 * 0.5, h1 = w1 * 0.5;
-          return this.quad(x0 + nx * h0, y0 + ny * h0, x1 + nx * h1, y1 + ny * h1, x1 - nx * h1, y1 - ny * h1, x0 - nx * h0, y0 - ny * h0, color, alpha);
+          const nx = -dy / len, ny = dx / len, h0 = w0 * 0.5, h12 = w1 * 0.5;
+          return this.quad(x0 + nx * h0, y0 + ny * h0, x1 + nx * h12, y1 + ny * h12, x1 - nx * h12, y1 - ny * h12, x0 - nx * h0, y0 - ny * h0, color, alpha);
         }
         /** Crisp ring: outer x radius r, `width` px wide; squash = ry / rx (1 = circle). width ≥ r fills the ellipse. */
         ring(x, y, r, width, color, alpha = 1, squash = 1) {
@@ -6018,10 +6165,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/lut.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/lut.glsl.js
   var GRADE_FS, DEBUG_VIEWS, LIGHT_VIEW_STOPS, LIGHT_VIEW_TOP, DEBUG_FS;
   var init_lut_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/lut.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/lut.glsl.js"() {
       init_common_glsl();
       GRADE_FS = /* glsl */
       `${HEADER}
@@ -6204,7 +6351,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/lut.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/lut.js
   function createGradePass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const target = createTarget(gl, { width: W3, height: H3, attachments: [{ filter: gl.LINEAR }] });
@@ -6376,14 +6523,14 @@ void main() {
     };
   }
   var init_lut = __esm({
-    "vendor/pixelcore/gfx/passes/lut.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/lut.js"() {
       init_gl();
       init_lut_glsl();
       init_palette();
     }
   });
 
-  // vendor/pixelcore/gfx/lightenv.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/lightenv.js
   function envPeriod(env, p) {
     const T2 = env && env.loop > 0 ? +env.loop : 0;
     return T2 > 0 && p > 0 ? T2 / Math.max(1, Math.round(T2 / p)) : p;
@@ -6398,7 +6545,7 @@ void main() {
   }
   var LIGHT_ENV_FIELDS, envDrift, DITHER_MAX;
   var init_lightenv = __esm({
-    "vendor/pixelcore/gfx/lightenv.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/lightenv.js"() {
       init_scale();
       LIGHT_ENV_FIELDS = Object.freeze([
         // palette + grade
@@ -6513,10 +6660,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/shaders/ui.glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/ui.glsl.js
   var UI_VS, UI_FS;
   var init_ui_glsl = __esm({
-    "vendor/pixelcore/gfx/shaders/ui.glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/ui.glsl.js"() {
       init_common_glsl();
       UI_VS = /* glsl */
       `#version 300 es
@@ -6562,10 +6709,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/uipass.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/uipass.js
   var WORDS3, STRIDE3, ATLAS_W, UiBatch;
   var init_uipass = __esm({
-    "vendor/pixelcore/gfx/passes/uipass.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/uipass.js"() {
       init_gl();
       init_ui_glsl();
       WORDS3 = 13;
@@ -6844,7 +6991,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/present.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/present.js
   function createPresentPass(gl, view, buf) {
     const prog = createProgram(gl, FULLSCREEN_VS, PRESENT_FS, "present");
     const L = prog.loc;
@@ -6958,7 +7105,7 @@ void main() {
   }
   var PRESENT_FS;
   var init_present = __esm({
-    "vendor/pixelcore/gfx/passes/present.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/present.js"() {
       init_gl();
       init_common_glsl();
       init_gbuffer();
@@ -7016,10 +7163,10 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/pixelbuf.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/pixelbuf.js
   var OCC_CAST, OCC_COVER, PixelBuf;
   var init_pixelbuf = __esm({
-    "vendor/pixelcore/gfx/pixelbuf.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/pixelbuf.js"() {
       init_depth();
       init_material();
       init_material();
@@ -7493,7 +7640,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/sun.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/sun.js
   function markSlots(m, w, h, x0, y0, x1, y1, reach, zLo, zHi) {
     x0 = Math.max(0, x0 | 0);
     y0 = Math.max(0, y0 | 0);
@@ -7896,7 +8043,7 @@ void main() {
   }
   var STEPS, castStride, CAST_TAPS, RUN_TAPS, CASTER_THROW, objZByte, OBJ_ZB, f, FORM_LO, FORM_HI, SLOT_BYTE, SLOT_Z, slotReach, COVER_LO, CLOUD_THR, SLOT_GLSL, PARALLAX_GLSL, solidZ, MAP_DILATE_FS, DILATE_FS, sunFS, EMPTY, DEFAULT_SOAK, DEFAULT_NEAR, DEFAULT_DIR, DEFAULT_WIND, num;
   var init_sun = __esm({
-    "vendor/pixelcore/gfx/passes/sun.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/sun.js"() {
       init_gl();
       init_depth();
       init_lightenv();
@@ -8279,7 +8426,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/gi-glsl.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-glsl.js
   function header(isFloat) {
     return `#version 300 es
 precision highp float;
@@ -8308,7 +8455,7 @@ float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
   }
   var DMAX, RANGE8, OUT_RANGE8, SKY_MAP_GLSL, PREP_FS, VOLWIDE_FS, SEED_FS, LOW_SEED_FS, HALF_DOWN_FS, HALF_UP_FS, LOW_EMIT_FS, JFA_FS, DIST_FS, PROBE_GLSL, LINK_FS, CASCADE_FS, FINAL_FS, LOW_MAX_LIGHTS, LOW_LIGHT_FS, LOW_FINAL_FS;
   var init_gi_glsl = __esm({
-    "vendor/pixelcore/gfx/passes/gi-glsl.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-glsl.js"() {
       DMAX = 63.75;
       RANGE8 = 64;
       OUT_RANGE8 = 16;
@@ -9207,7 +9354,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/gi.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi.js
   function createGIPass(gl, caps, size, opts = {}) {
     const W3 = Math.max(16, size.width | 0), H3 = Math.max(16, size.height | 0);
     const isFloat = !!caps.floatTargets;
@@ -10275,7 +10422,7 @@ void main() {
   }
   var UNITS, GI_TIERS, PAD2, JFA_STEPS, JFA_STEPS_31, JFA_STEPS_LOW, STATIC_SETTLE, TIME_JUMP, JUMP_ITERS, LOW_POOL, EDGE_FADE, MOVE_HOLD, FREE_AFTER, EMPTY2, ZERO4, mod;
   var init_gi = __esm({
-    "vendor/pixelcore/gfx/passes/gi.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi.js"() {
       init_gl();
       init_gi_glsl();
       UNITS = {
@@ -10333,7 +10480,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/gi-sky.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-sky.js
   function createSkyMap(gl, caps, size, opts = {}) {
     const PAD4 = opts.pad ?? 1;
     const VW = size.width - 2 * PAD4, VH = size.height - 2 * PAD4;
@@ -10523,7 +10670,7 @@ void main() {
   }
   var HEAD, ADD_FS, RESOLVE_FS;
   var init_gi_sky = __esm({
-    "vendor/pixelcore/gfx/passes/gi-sky.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-sky.js"() {
       init_gl();
       HEAD = `#version 300 es
 precision highp float;
@@ -10566,7 +10713,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/shafts.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/shafts.js
   function createShaftsPass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const UK = unitOf(
@@ -10999,7 +11146,7 @@ void main() {
   }
   var SAMPLES, KMAX, GAIN, HASH_GLSL, MASK_FS, marchFS, FRZ_ADD_FS, FRZ_MAX_FS, FRZ_END_FS, FRZ_GAP, DEFAULT_ORIGIN, DEFAULT_DIR2, DEFAULT_COLOR, num2;
   var init_shafts = __esm({
-    "vendor/pixelcore/gfx/passes/shafts.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/shafts.js"() {
       init_gl();
       init_lightenv();
       init_scale();
@@ -11207,7 +11354,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/passes/bloom.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/bloom.js
   function createBloomPass(gl, caps, size) {
     const D = size.depth || DEPTH;
     const W3 = size.width, H3 = size.height;
@@ -11491,7 +11638,7 @@ void main() {
   }
   var HEAD2, EXTRACT_FS2, DOWN_FS, DOWNBLUR_FS, COMBINE_FS, GLOW_LIGHTS, GLOW_FS, GLOW_AT, RESOLVE_FS2, QUANT_FS, HALO_GAIN, EMPTY3, num3;
   var init_bloom = __esm({
-    "vendor/pixelcore/gfx/passes/bloom.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/bloom.js"() {
       init_gl();
       init_common_glsl();
       init_gbuffer();
@@ -11689,7 +11836,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/gfx/renderer.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/renderer.js
   var renderer_exports = {};
   __export(renderer_exports, {
     AMBIENT_CEILING: () => AMBIENT_CEILING,
@@ -14611,7 +14758,7 @@ void main() {
   }
   var PAD3, PLAY_FAR, DEFAULT_WIDTH, DEFAULT_HEIGHT, GI_GUARD_DEFAULT, DEBUG_VIEW_NAMES, LIGHT_PASS_SLOTS, PASS_REGISTRY, PASS_NEUTRAL_WHITE, getLightPass, num4, set3, EMPTY4, AMBIENT_CEILING, AREA_GREY, WHITE3, RIM_SOLID, RIM_PLANE, lumaOf, warnedFarWell, PT_T, PT_V, GI_FAR, BLOOM_LAND, BLOOM_LAND_GAIN;
   var init_renderer = __esm({
-    "vendor/pixelcore/gfx/renderer.js"() {
+    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/renderer.js"() {
       init_gl();
       init_batch();
       init_palette();
@@ -14704,7 +14851,7 @@ void main() {
     }
   });
 
-  // vendor/pixelcore/core/loop.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/core/loop.js
   var STEP = 1 / 60;
   var MAX_CATCHUP_STEPS = 5;
   function createLoop(opts) {
@@ -14828,10 +14975,10 @@ void main() {
     return loop;
   }
 
-  // vendor/pixelcore/pixelcore.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
   init_scale();
 
-  // vendor/pixelcore/core/rng.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/core/rng.js
   function makeRng(seed2) {
     let a = seed2 >>> 0;
     const next = () => {
@@ -14923,13 +15070,13 @@ void main() {
     return out2;
   }
 
-  // vendor/pixelcore/core/period.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/core/period.js
   var TAU = Math.PI * 2;
 
-  // vendor/pixelcore/core/math.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/core/math.js
   var TAU2 = Math.PI * 2;
 
-  // vendor/pixelcore/core/events.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/core/events.js
   function createEvents() {
     const map = /* @__PURE__ */ new Map();
     let any = [];
@@ -14993,7 +15140,7 @@ void main() {
     return bus;
   }
 
-  // vendor/pixelcore/core/input.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/core/input.js
   var BASE_ACTIONS = Object.freeze(["left", "right", "up", "down", "confirm", "cancel", "pause"]);
   var DIR_KEYS = {
     ArrowLeft: ["left"],
@@ -15538,7 +15685,7 @@ void main() {
     return input;
   }
 
-  // vendor/pixelcore/pixelcore.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
   init_renderer();
   init_depth();
   init_palette();
@@ -15547,11 +15694,11 @@ void main() {
   init_governor();
   init_gl();
 
-  // vendor/pixelcore/gfx/arealight.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/arealight.js
   init_scale();
   init_lightenv();
 
-  // vendor/pixelcore/gfx/shade.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shade.js
   init_depth();
   init_material();
   init_scale();
@@ -15561,11 +15708,11 @@ void main() {
     s2l[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   }
 
-  // vendor/pixelcore/gfx/arealight.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/arealight.js
   var TAU3 = Math.PI * 2;
   var POS = new Float32Array(128);
 
-  // vendor/pixelcore/pixelcore.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
   init_lightenv();
   init_composite();
   init_fx();
@@ -15575,7 +15722,7 @@ void main() {
   init_shafts();
   init_bloom();
 
-  // vendor/pixelcore/world/grid.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/grid.js
   var TILE_SIZE = 8;
   var TILE = Object.freeze({
     EMPTY: 0,
@@ -15622,7 +15769,7 @@ void main() {
   });
   var isSolidKind = (k) => k === TILE.SOLID || k === TILE.CRUMBLE || k === TILE.BREAKABLE;
 
-  // vendor/pixelcore/world/bake.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/bake.js
   init_pixelbuf();
   init_scale();
   init_depth();
@@ -16415,7 +16562,7 @@ void main() {
     return n;
   }
 
-  // vendor/pixelcore/world/camera.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/camera.js
   init_scale();
   var CAMERA_LENGTHS = Object.freeze([
     "FOCUS_OFFSET_Y",
@@ -16438,7 +16585,7 @@ void main() {
     "SHAKE_MAX_Y"
   ]);
 
-  // vendor/pixelcore/world/registry.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/registry.js
   function createRegistry(name) {
     const map = /* @__PURE__ */ new Map();
     return {
@@ -16475,14 +16622,14 @@ void main() {
   }
   var entities = createRegistry("entity");
 
-  // vendor/pixelcore/world/stack.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/stack.js
   init_depth();
   init_gbuffer();
 
-  // vendor/pixelcore/paint/tone.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/tone.js
   var rampAt = (ramp, i) => ramp[i <= 0 ? 0 : i >= ramp.length - 1 ? ramp.length - 1 : i | 0];
 
-  // vendor/pixelcore/world/stack.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/stack.js
   var HAZE_DAY = Object.freeze({ floor: Object.freeze({ near: 0.1, far: 0.42 }), hue: 0.5, form: 0.5, keepShade: 0.5 });
   var HAZE_DARK_LIMIT = Object.freeze({ near: 0.14, far: 0.5 });
   var LIGHT_DAY = Object.freeze({
@@ -16496,12 +16643,12 @@ void main() {
     shafts: Object.freeze({ enabled: true, intensity: 0.6, levels: 3, sky: 0.15, streak: Object.freeze({ contrast: 0.3 }) })
   });
 
-  // vendor/pixelcore/world/lanes.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/lanes.js
   init_depth();
   var LANE_SCALES = Object.freeze([1, 0.75, 0.5]);
   var P2 = new Float32Array(2);
 
-  // vendor/pixelcore/world/blockout.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/world/blockout.js
   init_scale();
   init_lightenv();
   init_palette();
@@ -16514,10 +16661,10 @@ void main() {
   var PLAN_ROLES = Object.freeze(["mass", "opening", "accent", "light"]);
   var PLAN_EDGES = Object.freeze(["wobble", "chip", "scallop", "step"]);
 
-  // vendor/pixelcore/paint/cliff.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/cliff.js
   init_scale();
 
-  // vendor/pixelcore/paint/form-shape.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-shape.js
   init_scale();
   function blank(x, y, w, h) {
     w = Math.max(0, Math.round(w));
@@ -16622,18 +16769,18 @@ void main() {
     };
   }
 
-  // vendor/pixelcore/paint/form-frame.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-frame.js
   init_scale();
   init_pixelbuf();
 
-  // vendor/pixelcore/paint/surface.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/surface.js
   init_scale();
 
-  // vendor/pixelcore/paint/form-material.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-material.js
   init_scale();
   init_pixelbuf();
 
-  // vendor/pixelcore/paint/pattern.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/pattern.js
   init_scale();
   var newCell = () => ({ joint: 0, corner: 0, id: 0, lx: 0, ly: 0, w: 0, h: 0, cx: 0, cy: 0, row: 0, tall: 0 });
   function createMasonry(o = {}) {
@@ -16862,7 +17009,7 @@ void main() {
     return 0;
   }
 
-  // vendor/pixelcore/paint/form-material.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-material.js
   var PAT = { dz: 0, nx: 0, ny: 0, emis: -1 };
   var PATTERN_MIN_PX = 3;
   var far = (F, M, cw, ch) => cw / F.du < PATTERN_MIN_PX || ch / F.dv < PATTERN_MIN_PX || (M.detail ?? 1) < 0.34;
@@ -17159,7 +17306,7 @@ void main() {
   }
   var WEAR_O = Object.freeze({});
 
-  // vendor/pixelcore/paint/form-surface.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-surface.js
   init_depth();
   var RELIEF_BYTES = 6;
   var BR = { mat: (
@@ -17255,7 +17402,7 @@ void main() {
   }
   var SHADE_L = Object.freeze([-0.5, -1]);
 
-  // vendor/pixelcore/paint/surface.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/surface.js
   var LN = 6;
   var CS = 16;
   var cX = new Int32Array(CS).fill(2147483647);
@@ -17328,7 +17475,7 @@ void main() {
         Hh[k] = (T2[y > 0 ? k - bw : k] + T2[k] + T2[y < bh - 1 ? k + bw : k]) / 3;
       }
     }
-    const TAU27 = Math.PI * 2, sect = TAU27 / facets;
+    const TAU28 = Math.PI * 2, sect = TAU28 / facets;
     for (let y = 0; y < bh; y++) {
       for (let x = 0; x < bw; x++) {
         const k = y * bw + x, sx = bx + x, sy = by + y;
@@ -17424,7 +17571,7 @@ void main() {
   ]);
   var BN_LIGHT = Object.freeze([-0.5, -1]);
 
-  // vendor/pixelcore/paint/form-frame.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-frame.js
   var FRAME = { u: 0, v: 0, du: 1, dv: 1, nx: 0, ny: 0, dz: 0, k: 1, ux: 1, uy: 0, vx: 0, vy: 1, x: 0, y: 0 };
   var formAnchor = { x: 0, y: 0 };
   var D2R = Math.PI / 180;
@@ -17690,7 +17837,7 @@ void main() {
   var HT = Object.freeze([0.4, 0.75]);
   var FACE = Object.freeze([-0.55, -0.6, 0, -0.8, 0.55, -0.6, -0.8, -0.15, 0.8, -0.15, 0, 0, -0.45, -0.2, 0.2, 0.4]);
 
-  // vendor/pixelcore/paint/cliff.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/cliff.js
   var FACET = { id: 0, edge: 0, cx: 0, cy: 0, nid: 0 };
   var FC_SIZE = Object.freeze([17, 28]);
   var FC_NONE = Object.freeze({});
@@ -17725,7 +17872,7 @@ void main() {
   }
   var FACE2 = Object.freeze([-0.55, -0.6, 0, -0.8, 0.55, -0.6, -0.8, -0.15, 0.8, -0.15, 0, 0, -0.45, -0.2, 0.2, 0.4]);
 
-  // vendor/pixelcore/paint/noise.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/noise.js
   init_scale();
   var kOf = (o) => o.unit === void 0 || o.unit === null ? unitOf() : typeof o.unit === "number" && o.unit > 0 ? o.unit : scaleOf(o.unit).k;
   function clusterGate(x, y, seed2, o = {}) {
@@ -17811,13 +17958,13 @@ void main() {
     return s;
   }
 
-  // vendor/pixelcore/paint/hang.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/hang.js
   init_scale();
 
-  // vendor/pixelcore/paint/scatter.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/scatter.js
   var SS_OUT = new Float32Array(3);
 
-  // vendor/pixelcore/paint/plate.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/plate.js
   init_scale();
   var POLY_XS = new Float64Array(256);
   var FORM_A = new Uint16Array(0);
@@ -17825,10 +17972,10 @@ void main() {
   var FORM_L = new Int32Array(0);
   var FORM_W = new Float32Array(0);
 
-  // vendor/pixelcore/paint/backdrop.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/backdrop.js
   init_scale();
 
-  // vendor/pixelcore/paint/dither.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/dither.js
   var BAYER4 = Object.freeze([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
   var BAYER8 = (() => {
     const m2 = [0, 2, 3, 1], out2 = new Float32Array(64);
@@ -17836,55 +17983,55 @@ void main() {
     return out2;
   })();
 
-  // vendor/pixelcore/paint/prop.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/prop.js
   init_pixelbuf();
   init_depth();
 
-  // vendor/pixelcore/paint/compose-recipe.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/compose-recipe.js
   init_scale();
   init_pixelbuf();
   var RECIPE_KNOBS = Object.freeze({ wide: [0.84, 1.2], tall: [0.84, 1.2], lean: [-1, 1], sag: [0, 1], wear: [0, 1], tone: [-1, 1, "int"] });
   var NEUTRAL = Object.freeze({ wide: 1, tall: 1, lean: 0, sag: 0, wear: 0.5, tone: 0 });
 
-  // vendor/pixelcore/paint/compose-field.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/compose-field.js
   init_scale();
   init_pixelbuf();
   var THIN2 = Object.freeze([0.5, 1]);
   var SOFT_TILT = Object.freeze([0.6, -0.3]);
 
-  // vendor/pixelcore/paint/emissive.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/emissive.js
   init_scale();
   init_batch();
 
-  // vendor/pixelcore/paint/shape.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/shape.js
   init_scale();
 
-  // vendor/pixelcore/paint/air.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/air.js
   init_scale();
 
-  // vendor/pixelcore/gfx/reflect.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/reflect.js
   init_scale();
   init_material();
   var BAYER42 = Uint8Array.of(0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
 
-  // vendor/pixelcore/paint/calm.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/calm.js
   init_scale();
 
-  // vendor/pixelcore/paint/clock.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/clock.js
   var BAYER43 = Object.freeze([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
 
-  // vendor/pixelcore/paint/frame.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/frame.js
   init_scale();
   var UNLIT = Object.freeze({ unlit: true });
 
-  // vendor/pixelcore/paint/tree.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/tree.js
   init_scale();
   var RING_TILT = Object.freeze([0.45, 0.8]);
 
-  // vendor/pixelcore/paint/room.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/room.js
   var SURF = Object.freeze({ NONE: 0, BACK: 1, FLOOR: 2, CEIL: 3, LEFT: 4, RIGHT: 5 });
 
-  // vendor/pixelcore/paint/build.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/build.js
   init_scale();
   var ZERO2 = Object.freeze([0, 0]);
   var CANVAS_TILT = Object.freeze([0.35, 0.75]);
@@ -17896,7 +18043,7 @@ void main() {
     Object.freeze([0.82, 0.58, 0.3, 0.05, -0.4, -0.7])
   ]);
 
-  // vendor/pixelcore/paint/heapfloor.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/heapfloor.js
   init_scale();
   var TILT = Object.freeze([0.4, 0.75]);
   var ROUND = Object.freeze([0.35, 0.75]);
@@ -17913,19 +18060,19 @@ void main() {
     Object.freeze([0.82, 0.56, 0.28, 0, -0.44, -0.72])
   ]);
 
-  // vendor/pixelcore/paint/ink.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/ink.js
   init_scale();
   var UNLIT2 = Object.freeze({ unlit: true });
 
-  // vendor/pixelcore/paint/rimbake.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/paint/rimbake.js
   init_scale();
   var OCC_DX = Int8Array.of(1, -1, 0, 0, 1, 1, -1, -1);
   var OCC_DY = Int8Array.of(0, 0, 1, -1, 1, -1, 1, -1);
 
-  // vendor/pixelcore/phys/tilemap.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/phys/tilemap.js
   var { EMPTY: EMPTY5, SOLID, ONEWAY, LADDER, SLOPE_R, SLOPE_L, HAZARD, WATER, WATER_SURFACE, CRUMBLE, BREAKABLE } = TILE;
 
-  // vendor/pixelcore/phys/mover.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/phys/mover.js
   init_scale();
   var PLATFORMER_FEEL = Object.freeze({
     /** Collision box. 1×2 tiles so the body fits 1-tile gaps; the drawn figure can be a few px taller. */
@@ -18051,13 +18198,13 @@ void main() {
     "SWIM_JUMP"
   ]);
 
-  // vendor/pixelcore/phys/ride.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/phys/ride.js
   init_scale();
 
-  // vendor/pixelcore/phys/verlet.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/phys/verlet.js
   init_scale();
 
-  // vendor/pixelcore/phys/particles.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/phys/particles.js
   var DEG = Math.PI / 180;
   var NO_STYLES = Object.freeze({});
   var FX_POINT_STRIDE2 = 6;
@@ -18065,45 +18212,45 @@ void main() {
   var pbuf = new Float32Array(PBUF_N * FX_POINT_STRIDE2);
   var WARM_OUT = new Float32Array(1);
 
-  // vendor/pixelcore/live/core.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/core.js
   init_scale();
   init_depth();
   init_batch();
 
-  // vendor/pixelcore/live/field.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/field.js
   init_scale();
   var TAU4 = Math.PI * 2;
   var O2 = new Float32Array(2);
   var FIELD_KINDS = Object.freeze(["wind", "wave", "ripple", "noise", "pulse", "disturb"]);
 
-  // vendor/pixelcore/live/core.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/core.js
   var TAU5 = Math.PI * 2;
   var OUT = new Float32Array(2);
   var NO_STYLE = makeStyle({});
 
-  // vendor/pixelcore/live/life.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/life.js
   init_scale();
   var FX_RESET = Object.freeze({ blend: "alpha", lit: false, gain: 1, z: 0, air: false, on: null, absorb: 1 });
 
-  // vendor/pixelcore/live/bridge.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/bridge.js
   init_scale();
 
-  // vendor/pixelcore/live/foliage.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/foliage.js
   init_batch();
   init_depth();
   init_scale();
   var TAU6 = Math.PI * 2;
 
-  // vendor/pixelcore/live/hang.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/hang.js
   init_batch();
   init_depth();
   init_scale();
 
-  // vendor/pixelcore/live/lamps.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/lamps.js
   init_scale();
   init_palette();
 
-  // vendor/pixelcore/anim/spring.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/spring.js
   var TAU7 = Math.PI * 2;
   var SPRING = Object.freeze({
     /** squash & stretch: one visible overshoot */
@@ -18131,7 +18278,270 @@ void main() {
   });
   var OUT2 = new Float64Array(2);
 
-  // vendor/pixelcore/live/lamps.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/rig.js
+  var createAffine = () => new Float64Array([1, 0, 0, 0, -1, 0]);
+  function poseAffine(M, p) {
+    const sx = (p.sx ?? 1) * (p.turn ?? 1), sy = p.sy ?? 1, sh = p.shear ?? 0, r = p.rot ?? 0;
+    const c = Math.cos(r), s = Math.sin(r);
+    const a = sx, b = sx * sh, cc = 0, d = -sy;
+    M[0] = c * a - s * cc;
+    M[1] = c * b - s * d;
+    M[2] = p.px;
+    M[3] = s * a + c * cc;
+    M[4] = s * b + c * d;
+    M[5] = p.py;
+    return M;
+  }
+  function affineApply(M, u, v, out2) {
+    out2[0] = M[0] * u + M[1] * v + M[2];
+    out2[1] = M[3] * u + M[4] * v + M[5];
+    return out2;
+  }
+  function affineInverse(M, Mi) {
+    const det = M[0] * M[4] - M[1] * M[3];
+    if (Math.abs(det) < 1e-9) return false;
+    const k = 1 / det;
+    Mi[0] = M[4] * k;
+    Mi[1] = -M[1] * k;
+    Mi[3] = -M[3] * k;
+    Mi[4] = M[0] * k;
+    Mi[2] = -(Mi[0] * M[2] + Mi[1] * M[5]);
+    Mi[5] = -(Mi[3] * M[2] + Mi[4] * M[5]);
+    return true;
+  }
+  function createSculptGrid(w, h, o = {}) {
+    const N = w * h, MAXR = o.maxRects ?? 256;
+    const part = new Uint8Array(N), tone3 = new Uint8Array(N);
+    const bb = new Int32Array([w, h, -1, -1]);
+    const XS = new Float64Array(32);
+    const list = { rx: new Int16Array(MAXR), ry: new Int16Array(MAXR), rw: new Int16Array(MAXR), rh: new Int16Array(MAXR), key: new Uint8Array(MAXR), n: 0, nSil: 0, dropped: 0 };
+    const RUN = 64;
+    const openX0 = new Int16Array(RUN), openX1 = new Int16Array(RUN), openY = new Int16Array(RUN);
+    const curX0 = new Int16Array(RUN), curX1 = new Int16Array(RUN), curUsed = new Uint8Array(RUN);
+    const ox = o.ox ?? w >> 1, oy = o.oy ?? h - 2;
+    function put(x, y, p) {
+      if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) return;
+      part[y * w + x] = p;
+      if (x < bb[0]) bb[0] = x;
+      if (x > bb[2]) bb[2] = x;
+      if (y < bb[1]) bb[1] = y;
+      if (y > bb[3]) bb[3] = y;
+    }
+    function pushRect(x, y, ww, hh, k) {
+      const n = list.n;
+      if (n >= MAXR) {
+        list.dropped++;
+        return;
+      }
+      list.rx[n] = x - ox;
+      list.ry[n] = y - oy;
+      list.rw[n] = ww;
+      list.rh[n] = hh;
+      list.key[n] = k;
+      list.n = n + 1;
+    }
+    function emitRange(src, lo, hi, key) {
+      let nOpen = 0;
+      const x0 = bb[0], x1 = bb[2];
+      for (let y = bb[1]; y <= bb[3] + 1; y++) {
+        let nCur = 0;
+        if (y <= bb[3]) {
+          const row = y * w;
+          let x = x0;
+          while (x <= x1) {
+            const v = src[row + x];
+            if (v < lo || v > hi) {
+              x++;
+              continue;
+            }
+            const xs = x;
+            x++;
+            while (x <= x1) {
+              const q = src[row + x];
+              if (q < lo || q > hi) break;
+              x++;
+            }
+            if (nCur < RUN) {
+              curX0[nCur] = xs;
+              curX1[nCur] = x;
+              curUsed[nCur] = 0;
+              nCur++;
+            }
+          }
+        }
+        let k = 0;
+        for (let a = 0; a < nOpen; a++) {
+          let cont = false;
+          for (let c = 0; c < nCur; c++) if (!curUsed[c] && curX0[c] === openX0[a] && curX1[c] === openX1[a]) {
+            curUsed[c] = 1;
+            cont = true;
+            break;
+          }
+          if (cont) {
+            openX0[k] = openX0[a];
+            openX1[k] = openX1[a];
+            openY[k] = openY[a];
+            k++;
+          } else pushRect(openX0[a], openY[a], openX1[a] - openX0[a], y - openY[a], key);
+        }
+        nOpen = k;
+        for (let c = 0; c < nCur; c++) if (!curUsed[c] && nOpen < RUN) {
+          openX0[nOpen] = curX0[c];
+          openX1[nOpen] = curX1[c];
+          openY[nOpen] = y;
+          nOpen++;
+        }
+      }
+    }
+    const G = {
+      w,
+      h,
+      ox,
+      oy,
+      part,
+      tone: tone3,
+      bb,
+      list,
+      reduced: false,
+      clear() {
+        if (bb[2] >= bb[0]) {
+          for (let y = bb[1]; y <= bb[3]; y++) {
+            const row = y * w;
+            part.fill(0, row + bb[0], row + bb[2] + 1);
+            tone3.fill(0, row + bb[0], row + bb[2] + 1);
+          }
+        }
+        bb[0] = w;
+        bb[1] = h;
+        bb[2] = -1;
+        bb[3] = -1;
+        list.n = 0;
+        list.nSil = 0;
+        list.dropped = 0;
+      },
+      put,
+      /** tapered capsule tested at cell centres (radii in cells) */
+      capsule(x0, y0, x1, y1, r0, r1, p) {
+        const rm = r0 > r1 ? r0 : r1;
+        const xa = Math.floor((x0 < x1 ? x0 : x1) - rm), xb = Math.ceil((x0 > x1 ? x0 : x1) + rm);
+        const ya = Math.floor((y0 < y1 ? y0 : y1) - rm), yb = Math.ceil((y0 > y1 ? y0 : y1) + rm);
+        const dx = x1 - x0, dy = y1 - y0, dd = dx * dx + dy * dy;
+        for (let y = ya; y <= yb; y++) {
+          for (let x = xa; x <= xb; x++) {
+            const qx = x + 0.5 - x0, qy = y + 0.5 - y0;
+            let t = dd > 1e-6 ? (qx * dx + qy * dy) / dd : 0;
+            t = t < 0 ? 0 : t > 1 ? 1 : t;
+            const ex = qx - dx * t, ey = qy - dy * t, rr = r0 + (r1 - r0) * t;
+            if (ex * ex + ey * ey <= rr * rr) put(x, y, p);
+          }
+        }
+      },
+      /** even-odd scanline fill of any simple polygon at cell centres (≤ 32 crossings per row) */
+      polyFill(xs, ys, n, p) {
+        let y0 = Infinity, y1 = -Infinity;
+        for (let i = 0; i < n; i++) {
+          if (ys[i] < y0) y0 = ys[i];
+          if (ys[i] > y1) y1 = ys[i];
+        }
+        let ya = Math.ceil(y0 - 0.5), yb = Math.ceil(y1 - 0.5) - 1;
+        if (ya < 1) ya = 1;
+        if (yb > h - 2) yb = h - 2;
+        for (let y = ya; y <= yb; y++) {
+          const cy = y + 0.5;
+          let m = 0;
+          for (let i = 0, j = n - 1; i < n; j = i++) {
+            const a = ys[j], b = ys[i];
+            if (a <= cy !== b <= cy && m < 32) XS[m++] = xs[j] + (cy - a) * (xs[i] - xs[j]) / (b - a);
+          }
+          for (let i = 1; i < m; i++) {
+            const v = XS[i];
+            let j = i - 1;
+            while (j >= 0 && XS[j] > v) {
+              XS[j + 1] = XS[j];
+              j--;
+            }
+            XS[j + 1] = v;
+          }
+          for (let i = 0; i + 1 < m; i += 2) {
+            const xa = Math.ceil(XS[i] - 0.5), xb = Math.ceil(XS[i + 1] - 0.5) - 1;
+            for (let x = xa; x <= xb; x++) put(x, y, p);
+          }
+        }
+      },
+      /** 1 px Bresenham line between the cells containing the two points; onlyEmpty (default true) = limbs show outside the body */
+      line(x0, y0, x1, y1, p, onlyEmpty = true) {
+        let ax = Math.floor(x0), ay = Math.floor(y0);
+        const bx = Math.floor(x1), by = Math.floor(y1);
+        const dx = Math.abs(bx - ax), dy = -Math.abs(by - ay);
+        const sx = ax < bx ? 1 : -1, sy = ay < by ? 1 : -1;
+        let err = dx + dy;
+        for (let guard = 0; guard < w + h; guard++) {
+          if (!onlyEmpty || ax > 0 && ay > 0 && ax < w - 1 && ay < h - 1 && part[ay * w + ax] === 0) put(ax, ay, p);
+          if (ax === bx && ay === by) break;
+          const e2 = 2 * err;
+          if (e2 >= dy) {
+            err += dy;
+            ax += sx;
+          }
+          if (e2 <= dx) {
+            err += dx;
+            ay += sy;
+          }
+        }
+      },
+      classify(c) {
+        if (bb[2] < bb[0]) return;
+        const LM = c.limbMax ?? 0, OUT6 = c.outline, MID3 = c.mid, RIM = c.rim ?? -1;
+        for (let y = bb[1]; y <= bb[3]; y++) {
+          const row = y * w;
+          for (let x = bb[0]; x <= bb[2]; x++) {
+            const i = row + x, p = part[i];
+            if (p === 0) continue;
+            if (p <= LM) {
+              tone3[i] = c.limbTone ? c.limbTone(p) : OUT6;
+              continue;
+            }
+            if (part[i - 1] <= LM || part[i + 1] <= LM || part[i - w] <= LM || part[i + w] <= LM) {
+              tone3[i] = OUT6;
+              continue;
+            }
+            const isRim = RIM >= 0 && i - 2 * w >= 0 && part[i - 2 * w] <= LM;
+            let t = c.tone ? c.tone(x, y, p, isRim) : -1;
+            if (t < 0) t = isRim ? RIM : MID3;
+            tone3[i] = t;
+          }
+        }
+      },
+      emit(silKey, order) {
+        list.n = 0;
+        list.dropped = 0;
+        emitRange(tone3, 1, 255, silKey);
+        list.nSil = list.n;
+        for (let k = 0; k < order.length; k++) if (order[k] !== silKey) emitRange(tone3, order[k], order[k], order[k]);
+        return list.n;
+      },
+      emitBudget(silKey, full, reduced, budget, hysteresis = 8) {
+        if (!G.reduced) {
+          const n = G.emit(silKey, full);
+          if (n <= budget) return n;
+          G.reduced = true;
+        } else {
+          const n = G.emit(silKey, full);
+          if (n <= budget - hysteresis) {
+            G.reduced = false;
+            return n;
+          }
+        }
+        return G.emit(silKey, reduced);
+      }
+    };
+    return G;
+  }
+  function drawDisplayList(batch, list, x, y, colors, from = 0, to = list.n) {
+    for (let i = from; i < to; i++) batch.rect(x + list.rx[i], y + list.ry[i], list.rw[i], list.rh[i], colors[list.key[i]]);
+  }
+
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/lamps.js
   init_batch();
   init_depth();
   var FLICKER = Object.freeze({
@@ -18150,10 +18560,10 @@ void main() {
   });
   var TAU8 = Math.PI * 2;
 
-  // vendor/pixelcore/live/hang.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/hang.js
   var TAU9 = Math.PI * 2;
 
-  // vendor/pixelcore/live/critters.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/critters.js
   init_batch();
   init_depth();
   init_scale();
@@ -18189,18 +18599,18 @@ void main() {
     }
   };
 
-  // vendor/pixelcore/live/ambience.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/ambience.js
   init_scale();
   var TAU11 = Math.PI * 2;
   var FX_LOOP = Object.freeze({ blend: "add", lit: false, gain: 1, z: 0, air: true, on: null, absorb: 1 });
   var FX_OFF = Object.freeze({ blend: "alpha", lit: false, gain: 1, z: 0, air: false, on: null, absorb: 1 });
 
-  // vendor/pixelcore/live/movers.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/movers.js
   init_batch();
   init_depth();
   init_scale();
 
-  // vendor/pixelcore/live/painted.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/painted.js
   init_pixelbuf();
   init_depth();
   init_scale();
@@ -18209,19 +18619,19 @@ void main() {
   var O22 = new Float32Array(2);
   var TS2 = { n: 0, m: new Uint8Array(0), d: new Uint8Array(0), use: new Uint8Array(0), on: 0, src: new Int32Array(0), u: new Float32Array(0), v: new Float32Array(0), om: new Uint8Array(0), od: new Uint8Array(0) };
 
-  // vendor/pixelcore/live/movers.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/movers.js
   var TAU13 = Math.PI * 2;
   var V0 = new Float64Array(8);
 
-  // vendor/pixelcore/live/rides.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/live/rides.js
   init_scale();
 
-  // vendor/pixelcore/fxkit/water.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/water.js
   init_batch();
   init_depth();
   init_scale();
 
-  // vendor/pixelcore/fxkit/emitters.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/emitters.js
   init_scale();
   init_batch();
   init_depth();
@@ -18266,13 +18676,13 @@ void main() {
   );
   var PUFF_PRESETS = Object.freeze(Object.keys(PUFFS));
 
-  // vendor/pixelcore/fxkit/water.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/water.js
   var TAU15 = Math.PI * 2;
 
-  // vendor/pixelcore/fxkit/collide.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/collide.js
   init_scale();
 
-  // vendor/pixelcore/fxkit/plane.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/plane.js
   init_scale();
   init_batch();
   var KINDS = Object.freeze({
@@ -18283,7 +18693,7 @@ void main() {
   var OUT3 = new Float32Array(2);
   var TAU16 = Math.PI * 2;
 
-  // vendor/pixelcore/fxkit/cells.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/cells.js
   init_depth();
   init_scale();
   var CELL2 = Object.freeze({ EMPTY: 0, SOLID: 1, SAND: 2, WATER: 3, SMOKE: 4, FIRE: 5 });
@@ -18292,11 +18702,41 @@ void main() {
   var INTO_WATER = 1 << EMPTY6 | 1 << SMOKE;
   var INTO_SMOKE = 1 << EMPTY6;
 
-  // vendor/pixelcore/anim/chain.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/ik.js
+  function createTwoBone() {
+    return { jx: 0, jy: 0, ex: 0, ey: 0, a0: 0, a1: 0, stretch: 0 };
+  }
+  function solveTwoBone(out2, ax, ay, tx, ty, l1, l2, bend = 1, maxReach = 0.999) {
+    let dx = tx - ax, dy = ty - ay;
+    let d = Math.sqrt(dx * dx + dy * dy);
+    const full = l1 + l2;
+    out2.stretch = full > 0 ? d / full : 0;
+    if (d < 1e-6) {
+      dx = 0;
+      dy = 1;
+      d = 1e-6;
+    }
+    const lo = Math.abs(l1 - l2) + 1e-4, hi = full * maxReach;
+    const dc = d < lo ? lo : d > hi ? hi : d;
+    const ux = dx / d, uy = dy / d;
+    const a = (l1 * l1 - l2 * l2 + dc * dc) / (2 * dc);
+    const h2 = l1 * l1 - a * a;
+    const h = h2 > 0 ? Math.sqrt(h2) : 0;
+    const s = bend >= 0 ? 1 : -1;
+    out2.jx = ax + ux * a + uy * h * s;
+    out2.jy = ay + uy * a - ux * h * s;
+    out2.ex = ax + ux * dc;
+    out2.ey = ay + uy * dc;
+    out2.a0 = Math.atan2(out2.jy - ay, out2.jx - ax);
+    out2.a1 = Math.atan2(out2.ey - out2.jy, out2.ex - out2.jx);
+    return out2;
+  }
+
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/chain.js
   init_scale();
   var WIND = new Float32Array(2);
 
-  // vendor/pixelcore/anim/gait.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/gait.js
   init_scale();
   var GAITS = Object.freeze({
     /** left, right */
@@ -18321,8 +18761,35 @@ void main() {
   function createFootSample() {
     return { x: 0, y: 0, planted: true, swing: 0, stanceT: 0 };
   }
+  function legPhase(phase, table, i) {
+    const p = phase + table[i % table.length];
+    return p - Math.floor(p);
+  }
+  function footCycle(out2, t, stance, halfStride, lift2, kick = 0) {
+    t -= Math.floor(t);
+    if (t < stance) {
+      const s = t / stance;
+      out2.x = halfStride * (1 - 2 * s);
+      out2.y = 0;
+      out2.planted = true;
+      out2.swing = 0;
+      out2.stanceT = s;
+    } else {
+      const s = (t - stance) / (1 - stance);
+      const e = s * s * (3 - 2 * s);
+      out2.x = halfStride * (2 * e - 1);
+      out2.y = -lift2 * (Math.sin(Math.PI * s) + kick * Math.sin(Math.PI * Math.min(1, s * 1.6)) * (1 - s));
+      out2.planted = false;
+      out2.swing = s;
+      out2.stanceT = 0;
+    }
+    return out2;
+  }
+  function bipedBob(phase, amp, lag = 0.08) {
+    return amp * Math.cos(4 * Math.PI * (phase - lag));
+  }
 
-  // vendor/pixelcore/anim/creature.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/creature.js
   init_scale();
   var TAU17 = Math.PI * 2;
   var SAMPLES2 = 48;
@@ -18330,24 +18797,677 @@ void main() {
   var SY = new Float64Array(SAMPLES2 + 1);
   var SL = new Float64Array(SAMPLES2 + 1);
 
-  // vendor/pixelcore/anim/actors.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/figure.js
+  var MAXP = 32;
+  function createFigure(o) {
+    const [W3, H3] = o.size;
+    const names = Object.keys(o.parts);
+    if (names.length < 1 || names.length > MAXP - 1) throw new Error(`createFigure: 1\u2013${MAXP - 1} parts`);
+    const ox = o.root ? o.root[0] : W3 >> 1, oy = o.root ? o.root[1] : H3 - 4;
+    const G = createSculptGrid(W3, H3, { ox, oy, maxRects: o.maxRects ?? Math.max(512, W3 * H3 >> 3) });
+    const M = createAffine(), Mi = createAffine(), MPi = createAffine(), MP = createAffine();
+    let lx = o.light ? o.light[0] : -0.6, ly = o.light ? o.light[1] : -0.8;
+    {
+      const l = Math.hypot(lx, ly) || 1;
+      lx /= l;
+      ly /= l;
+    }
+    let selout = false;
+    const MARCH = o.march ?? 24;
+    const colors = [0, o.outline];
+    const key0 = new Uint8Array(MAXP), nSteps = new Uint8Array(MAXP), base2 = new Uint8Array(MAXP), dim = new Uint8Array(MAXP);
+    const flat = new Uint8Array(MAXP), seam = new Uint8Array(MAXP), group = new Uint8Array(MAXP), fin = new Uint8Array(MAXP);
+    const pattern = new Array(MAXP).fill(null);
+    const part = /* @__PURE__ */ Object.create(null);
+    names.forEach((name, i) => {
+      const id = i + 1, p = o.parts[name], n = p.ramp.length;
+      if (n < 1 || n > 12) throw new Error(`createFigure: part ${name} needs 1\u201312 ramp colours`);
+      part[name] = id;
+      key0[id] = colors.length;
+      nSteps[id] = n;
+      base2[id] = Math.min(n - 1, p.base ?? (n <= 4 ? 1 : 2));
+      dim[id] = p.dim ?? 0;
+      flat[id] = p.flat ? 1 : 0;
+      seam[id] = p.seam === false ? 0 : 1;
+      fin[id] = p.finish === "metal" ? 1 : p.finish === "gloss" ? 2 : 0;
+      pattern[id] = p.pattern ?? null;
+      group[id] = id;
+      if (p.join !== void 0) {
+        const j = part[p.join];
+        if (j === void 0) throw new Error(`createFigure: part ${name} joins '${p.join}', which is not declared before it`);
+        group[id] = group[j];
+      }
+      for (let k = 0; k < n; k++) colors.push(p.ramp[k]);
+    });
+    if (colors.length > 255) throw new Error("createFigure: more than 254 colours");
+    const order = new Uint8Array(colors.length - 1);
+    for (let k = 1; k < colors.length; k++) order[k - 1] = k;
+    const A = new Float64Array(2), B = new Float64Array(2), XS = new Float64Array(MAXP), YS = new Float64Array(MAXP);
+    const IK = createTwoBone();
+    const joint = { ju: 0, jv: 0, eu: 0, ev: 0 };
+    const FR = { px: ox, py: oy, sx: 1, sy: 1, shear: 0, rot: 0, turn: 1 };
+    const NX = [-1, 0, 1, -1, 1, -1, 0, 1], NY = [-1, -1, -1, 0, 0, 1, 1, 1];
+    const MX = new Int8Array(MARCH + 1), MY = new Int8Array(MARCH + 1);
+    const setLight = () => {
+      for (let k = 0; k <= MARCH; k++) {
+        MX[k] = Math.round(lx * k);
+        MY[k] = Math.round(ly * k);
+      }
+    };
+    setLight();
+    const ST2 = new Float64Array(5);
+    const squeezed = new Uint8Array(MAXP), fixT = new Uint8Array(W3 * H3);
+    const marked = new Uint8Array(W3 * H3);
+    const noteSqueeze = (id, wide) => {
+      if (ST2[SK] > 0 || ST2[Z_] === 0 || wide < 4) return;
+      const t = FR.turn < 0 ? -FR.turn : FR.turn;
+      if (t < 0.34) squeezed[id] = 1;
+    };
+    const Z_ = 0, PX0 = 1, SK = 2, FRONT = 3, SLIDE = 4;
+    const TMP = 255, NF = 64, FN = 20;
+    const own = new Uint8Array(W3 * H3), OF = new Float64Array(NF * FN), ownId = new Uint8Array(NF), OI = new Float64Array(3), MO = new Float64Array(6), MOi = new Float64Array(6);
+    let nOwn = 0;
+    function ownFrame(id) {
+      const z = OI[0];
+      if (z === 0) return 0;
+      const t = FR.turn, a = t < 0 ? -t : t, px = FR.px;
+      FR.px = ST2[PX0] + z * ST2[SLIDE];
+      if (a < TMIN) FR.turn = t < 0 ? -TMIN : TMIN;
+      poseAffine(MO, FR);
+      affineInverse(MO, MOi);
+      FR.turn = t;
+      FR.px = px;
+      let f2 = 0;
+      for (let e = nOwn; e >= 1 && f2 === 0; e--) {
+        const o3 = e * FN;
+        if (ownId[e] === id && OF[o3] === MOi[0] && OF[o3 + 1] === MOi[1] && OF[o3 + 2] === MOi[2] && OF[o3 + 3] === MOi[3] && OF[o3 + 4] === MOi[4] && OF[o3 + 5] === MOi[5]) f2 = e;
+      }
+      if (f2 === 0) {
+        if (nOwn >= NF - 1) return 0;
+        f2 = ++nOwn;
+        ownId[f2] = id;
+        const o3 = f2 * FN;
+        for (let k = 0; k < 6; k++) OF[o3 + k] = MOi[k];
+        OF[o3 + 8] = OI[1];
+        OF[o3 + 9] = OI[2];
+        OF[o3 + 10] = a;
+        OF[o3 + 11] = ST2[FRONT];
+        OF[o3 + 12] = ST2[SK];
+        OF[o3 + 13] = z;
+        const tk = a < TMIN ? a / TMIN : 1;
+        OF[o3 + 14] = MO[2];
+        OF[o3 + 15] = MO[5];
+        OF[o3 + 16] = MO[0] * tk;
+        OF[o3 + 17] = MO[3] * tk;
+        return f2;
+      }
+      const o2 = f2 * FN;
+      if (OI[1] < OF[o2 + 8]) OF[o2 + 8] = OI[1];
+      if (OI[2] > OF[o2 + 9]) OF[o2 + 9] = OI[2];
+      if (ST2[SK] > OF[o2 + 12]) OF[o2 + 12] = ST2[SK];
+      return f2;
+    }
+    function retag(x0, y0, x1, y1, id, f2) {
+      const xa = x0 < 1 ? 1 : x0, xb = x1 > W3 - 2 ? W3 - 2 : x1, ya = y0 < 1 ? 1 : y0, yb = y1 > H3 - 2 ? H3 - 2 : y1, pa = G.part;
+      for (let y = ya; y <= yb; y++) {
+        const row = y * W3;
+        for (let x = xa; x <= xb; x++) if (pa[row + x] === TMP) {
+          pa[row + x] = id;
+          own[row + x] = f2;
+        }
+      }
+    }
+    ST2[PX0] = ox + 0.5;
+    const TMIN = 0.02;
+    const solidScale = () => {
+      if (ST2[SK] <= 0) return 1;
+      const t = FR.turn < 0 ? -FR.turn : FR.turn, a = t > TMIN ? t : TMIN;
+      return Math.sqrt(t * t + ST2[SK] * ST2[SK] * ST2[FRONT] * ST2[FRONT]) / a;
+    };
+    function refresh() {
+      const t = FR.turn, a = t < 0 ? -t : t;
+      ST2[SLIDE] = -(t < 0 ? -1 : 1) * ST2[FRONT];
+      FR.px = ST2[PX0] + ST2[Z_] * ST2[SLIDE];
+      if (a < TMIN) FR.turn = t < 0 ? -TMIN : TMIN;
+      poseAffine(M, FR);
+      affineInverse(M, Mi);
+      FR.turn = t;
+    }
+    const F = {
+      part: Object.freeze(part),
+      colors,
+      G,
+      M,
+      Mi,
+      facing: 1,
+      turn: 1,
+      rot: 0,
+      front: 0,
+      joint,
+      info: { key0, steps: nSteps, flat, dim, base: base2 },
+      squeezed,
+      rig: null,
+      begin(p) {
+        FR.sx = p?.sx ?? 1;
+        FR.sy = p?.sy ?? 1;
+        FR.shear = p?.shear ?? 0;
+        FR.rot = p?.rot ?? 0;
+        const yaw = p?.yaw;
+        if (yaw !== void 0 && yaw === yaw) {
+          const c = Math.cos(yaw), sn = Math.sin(yaw);
+          FR.turn = Math.abs(c) < 1e-9 ? 0 : c;
+          ST2[FRONT] = Math.abs(sn) < 1e-9 ? 0 : sn;
+        } else {
+          FR.turn = p?.turn ?? 1;
+          const a = FR.turn < 0 ? -FR.turn : FR.turn;
+          ST2[FRONT] = a < 1 ? Math.sqrt(1 - a * a) : 0;
+        }
+        F.facing = FR.turn < 0 ? -1 : 1;
+        F.turn = FR.turn;
+        F.rot = FR.rot;
+        F.front = ST2[FRONT];
+        FR.px = ox + 0.5 + (p?.dx ?? 0);
+        FR.py = oy + 1 + (p?.dy ?? 0);
+        ST2[Z_] = 0;
+        ST2[PX0] = FR.px;
+        ST2[SK] = 0;
+        refresh();
+        G.clear();
+        squeezed.fill(0);
+        if (nOwn) {
+          own.fill(0);
+          nOwn = 0;
+        }
+      },
+      reframe(p) {
+        if (p.sx !== void 0) FR.sx = p.sx;
+        if (p.sy !== void 0) FR.sy = p.sy;
+        if (p.shear !== void 0) FR.shear = p.shear;
+        if (p.rot !== void 0) FR.rot = p.rot;
+        if (p.yaw !== void 0 && p.yaw === p.yaw) {
+          const c = Math.cos(p.yaw), sn = Math.sin(p.yaw);
+          FR.turn = Math.abs(c) < 1e-9 ? 0 : c;
+          ST2[FRONT] = Math.abs(sn) < 1e-9 ? 0 : sn;
+        } else if (p.turn !== void 0) {
+          FR.turn = p.turn;
+          const a = FR.turn < 0 ? -FR.turn : FR.turn, b = a < 1 ? Math.sqrt(1 - a * a) : 0;
+          ST2[FRONT] = ST2[FRONT] < 0 ? -b : b;
+        }
+        F.turn = FR.turn;
+        F.rot = FR.rot;
+        F.front = ST2[FRONT];
+        refresh();
+      },
+      z(z) {
+        ST2[Z_] = z;
+        refresh();
+      },
+      solid(k) {
+        ST2[SK] = k < 0 ? 0 : k > 4 ? 4 : k;
+      },
+      light(x, y) {
+        const l = Math.sqrt(x * x + y * y);
+        if (!(l > 1e-6)) return;
+        const nx = x / l, ny = y / l;
+        if (nx === lx && ny === ly) return;
+        lx = nx;
+        ly = ny;
+        setLight();
+      },
+      depth(u, z) {
+        const t = FR.turn < 0 ? -FR.turn : FR.turn;
+        return u * ST2[FRONT] + z * t;
+      },
+      bounds(x, y, out2) {
+        if (bb[2] < bb[0]) {
+          out2[0] = x;
+          out2[1] = y;
+          out2[2] = 0;
+          out2[3] = 0;
+          return out2;
+        }
+        out2[0] = x + bb[0] - ox;
+        out2[1] = y + bb[1] - oy;
+        out2[2] = bb[2] - bb[0] + 1;
+        out2[3] = bb[3] - bb[1] + 1;
+        return out2;
+      },
+      capsule(u0, v0, u1, v1, r0, r1, id) {
+        affineApply(M, u0, v0, A);
+        affineApply(M, u1, v1, B);
+        if (pattern[id] === null || ST2[Z_] === 0 && nOwn === 0) {
+          G.capsule(A[0], A[1], B[0], B[1], r0, r1, id);
+          return;
+        }
+        const rm = r0 > r1 ? r0 : r1;
+        OI[0] = ST2[Z_];
+        OI[1] = (u0 < u1 ? u0 : u1) - rm;
+        OI[2] = (u0 > u1 ? u0 : u1) + rm;
+        const f2 = ownFrame(id);
+        G.capsule(A[0], A[1], B[0], B[1], r0, r1, TMP);
+        retag(Math.floor((A[0] < B[0] ? A[0] : B[0]) - rm), Math.floor((A[1] < B[1] ? A[1] : B[1]) - rm), Math.ceil((A[0] > B[0] ? A[0] : B[0]) + rm), Math.ceil((A[1] > B[1] ? A[1] : B[1]) + rm), id, f2);
+      },
+      ellipse(u, v, ru, rv, id, tilt = 0) {
+        const sc = solidScale(), isc = 1 / sc;
+        noteSqueeze(id, 2 * ru);
+        let f2 = -1;
+        if (pattern[id] !== null && (ST2[Z_] !== 0 || nOwn > 0)) {
+          OI[0] = ST2[Z_];
+          OI[1] = u - ru;
+          OI[2] = u + ru;
+          f2 = ownFrame(id);
+        }
+        const c = Math.cos(tilt), s = Math.sin(tilt);
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (let k = 0; k < 4; k++) {
+          const a = k < 2 ? k ? -ru : ru : 0, b = k < 2 ? 0 : k === 2 ? rv : -rv;
+          affineApply(M, u + (a * c - b * s) * sc, v + a * s + b * c, A);
+          const e = Math.max(ru, rv);
+          if (A[0] - e < x0) x0 = A[0] - e;
+          if (A[0] + e > x1) x1 = A[0] + e;
+          if (A[1] - e < y0) y0 = A[1] - e;
+          if (A[1] + e > y1) y1 = A[1] + e;
+        }
+        const xa = Math.max(1, Math.floor(x0)), xb = Math.min(W3 - 2, Math.ceil(x1));
+        const ya = Math.max(1, Math.floor(y0)), yb = Math.min(H3 - 2, Math.ceil(y1));
+        const iu = 1 / Math.max(0.25, ru), iv = 1 / Math.max(0.25, rv);
+        for (let y = ya; y <= yb; y++) {
+          for (let x = xa; x <= xb; x++) {
+            affineApply(Mi, x + 0.5, y + 0.5, A);
+            const du = (A[0] - u) * isc, dv = A[1] - v;
+            const a = (du * c + dv * s) * iu, b = (-du * s + dv * c) * iv;
+            if (a * a + b * b <= 1) {
+              G.put(x, y, id);
+              if (f2 >= 0) own[y * W3 + x] = f2;
+            }
+          }
+        }
+      },
+      poly(us, vs, n, id) {
+        const k = n < MAXP ? n : MAXP, sc = solidScale();
+        let cu = 0;
+        if (sc !== 1) {
+          for (let i = 0; i < k; i++) cu += us[i];
+          cu /= k;
+        } else if (ST2[Z_] !== 0 && ST2[SK] <= 0) {
+          let lo2 = Infinity, hi2 = -Infinity;
+          for (let i = 0; i < k; i++) {
+            if (us[i] < lo2) lo2 = us[i];
+            if (us[i] > hi2) hi2 = us[i];
+          }
+          noteSqueeze(id, hi2 - lo2);
+        }
+        for (let i = 0; i < k; i++) {
+          affineApply(M, cu + (us[i] - cu) * sc, vs[i], A);
+          XS[i] = A[0];
+          YS[i] = A[1];
+        }
+        if (pattern[id] === null || ST2[Z_] === 0 && nOwn === 0) {
+          G.polyFill(XS, YS, k, id);
+          return;
+        }
+        let lo = Infinity, hi = -Infinity, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (let i = 0; i < k; i++) {
+          if (us[i] < lo) lo = us[i];
+          if (us[i] > hi) hi = us[i];
+          if (XS[i] < x0) x0 = XS[i];
+          if (XS[i] > x1) x1 = XS[i];
+          if (YS[i] < y0) y0 = YS[i];
+          if (YS[i] > y1) y1 = YS[i];
+        }
+        OI[0] = ST2[Z_];
+        OI[1] = lo;
+        OI[2] = hi;
+        const f2 = ownFrame(id);
+        G.polyFill(XS, YS, k, TMP);
+        retag(Math.floor(x0) - 1, Math.floor(y0) - 1, Math.ceil(x1) + 1, Math.ceil(y1) + 1, id, f2);
+      },
+      line(u0, v0, u1, v1, id, onlyEmpty = false) {
+        affineApply(M, u0, v0, A);
+        affineApply(M, u1, v1, B);
+        if (pattern[id] === null || ST2[Z_] === 0 && nOwn === 0) {
+          G.line(A[0], A[1], B[0], B[1], id, onlyEmpty);
+          return;
+        }
+        OI[0] = ST2[Z_];
+        OI[1] = u0 < u1 ? u0 : u1;
+        OI[2] = u0 > u1 ? u0 : u1;
+        const f2 = ownFrame(id);
+        G.line(A[0], A[1], B[0], B[1], TMP, onlyEmpty);
+        retag(Math.floor(A[0] < B[0] ? A[0] : B[0]), Math.floor(A[1] < B[1] ? A[1] : B[1]), Math.floor(A[0] > B[0] ? A[0] : B[0]), Math.floor(A[1] > B[1] ? A[1] : B[1]), id, f2);
+      },
+      limb(u0, v0, tu, tv, l1, l2, bend, r0, r1, r2, id) {
+        solveTwoBone(IK, u0, -v0, tu, -tv, l1, l2, bend);
+        joint.ju = IK.jx;
+        joint.jv = -IK.jy;
+        joint.eu = IK.ex;
+        joint.ev = -IK.ey;
+        F.capsule(u0, v0, joint.ju, joint.jv, r0, r1, id);
+        F.capsule(joint.ju, joint.jv, joint.eu, joint.ev, r1, r2, id);
+      },
+      capsuleZ(u0, v0, z0, u1, v1, z1, r0, r1, id) {
+        affineApply(M, u0, v0, A);
+        affineApply(M, u1, v1, B);
+        const ax = A[0] + (z0 - ST2[Z_]) * ST2[SLIDE], bx = B[0] + (z1 - ST2[Z_]) * ST2[SLIDE];
+        const zc = (z0 + z1) * 0.5;
+        if (pattern[id] === null || zc === 0 && nOwn === 0) {
+          G.capsule(ax, A[1], bx, B[1], r0, r1, id);
+          return;
+        }
+        const rm = r0 > r1 ? r0 : r1;
+        OI[0] = zc;
+        OI[1] = (u0 < u1 ? u0 : u1) - rm;
+        OI[2] = (u0 > u1 ? u0 : u1) + rm;
+        const f2 = ownFrame(id);
+        G.capsule(ax, A[1], bx, B[1], r0, r1, TMP);
+        retag(Math.floor((ax < bx ? ax : bx) - rm), Math.floor((A[1] < B[1] ? A[1] : B[1]) - rm), Math.ceil((ax > bx ? ax : bx) + rm), Math.ceil((A[1] > B[1] ? A[1] : B[1]) + rm), id, f2);
+      },
+      limbZ(u0, v0, z0, tu, tv, tz, l1, l2, bend, r0, r1, r2, id) {
+        const dz = tz - z0, L = l1 + l2, k = Math.sqrt(Math.max(0.09, 1 - dz * dz / (L * L)));
+        solveTwoBone(IK, u0, -v0, tu, -tv, l1 * k, l2 * k, bend);
+        joint.ju = IK.jx;
+        joint.jv = -IK.jy;
+        joint.eu = IK.ex;
+        joint.ev = -IK.ey;
+        const zj = z0 + dz * 0.6;
+        F.capsuleZ(u0, v0, z0, joint.ju, joint.jv, zj, r0, r1, id);
+        F.capsuleZ(joint.ju, joint.jv, zj, joint.eu, joint.ev, tz, r1, r2, id);
+      },
+      toRest(x, y, out2) {
+        return affineApply(Mi, x + ox, y + oy, out2);
+      },
+      at(u, v, out2) {
+        affineApply(M, u, v, out2);
+        out2[0] -= ox;
+        out2[1] -= oy;
+        return out2;
+      },
+      finish() {
+        selout = o.selout ?? (bb[2] >= bb[0] && bb[3] - bb[1] + 1 >= 32);
+        const t = FR.turn, a = t < 0 ? -t : t, px = FR.px;
+        FR.turn = (t < 0 ? -1 : 1) * (a > 0.7 ? a : 0.7);
+        FR.px = ST2[PX0];
+        poseAffine(MP, FR);
+        affineInverse(MP, MPi);
+        FR.turn = t;
+        FR.px = px;
+        for (let e = 1; e <= nOwn; e++) {
+          const o2 = e * FN, ea = OF[o2 + 10], ef = OF[o2 + 11], ek = OF[o2 + 12];
+          const wide = ek > 0 ? Math.sqrt(ea * ea + ek * ek * ef * ef) : ea, per = wide > 0.7 ? wide : 0.7;
+          const flip = OF[o2 + 13] < 0 && ea < 0.7 ? 2 * ea / 0.7 - 1 : 1;
+          const uc = (OF[o2 + 8] + OF[o2 + 9]) * 0.5;
+          OF[o2 + 6] = uc;
+          OF[o2 + 7] = (ea > TMIN ? ea : TMIN) / per * flip;
+          OF[o2 + 18] = OF[o2 + 14] + OF[o2 + 16] * uc;
+          OF[o2 + 19] = OF[o2 + 15] + OF[o2 + 17] * uc;
+        }
+        classify();
+        return G.emit(1, order);
+      },
+      draw(batch, x, y) {
+        drawDisplayList(batch, G.list, x, y, colors);
+      },
+      stats(out2) {
+        const r = out2 ?? { w: 0, h: 0, colors: 0, tones: 0, rects: 0, dropped: 0 };
+        seen.fill(0);
+        if (bb[2] >= bb[0]) for (let y = bb[1]; y <= bb[3]; y++) for (let x = bb[0]; x <= bb[2]; x++) seen[G.tone[y * W3 + x]] = 1;
+        let c = 0, most = 0;
+        for (let k = 1; k < colors.length; k++) if (seen[k]) cols[c++] = colors[k];
+        cols.subarray(0, c).sort();
+        let u = c ? 1 : 0;
+        for (let i = 1; i < c; i++) if (cols[i] !== cols[i - 1]) u++;
+        c = u;
+        for (let id = 1; id <= names.length; id++) {
+          let m = 0;
+          for (let k = key0[id]; k < key0[id] + nSteps[id]; k++) m += seen[k];
+          if (m > most) most = m;
+        }
+        r.w = bb[2] < bb[0] ? 0 : bb[2] - bb[0] + 1;
+        r.h = bb[2] < bb[0] ? 0 : bb[3] - bb[1] + 1;
+        r.colors = c;
+        r.tones = most;
+        r.rects = G.list.n;
+        r.dropped = G.list.dropped;
+        return r;
+      }
+    };
+    const seen = new Uint8Array(256), cols = new Int32Array(256);
+    const partA = G.part, tone3 = G.tone, bb = G.bb;
+    const N4 = new Int32Array([-1, 1, -W3, W3]);
+    function patternAt(pf, i, x, y) {
+      const f2 = nOwn ? own[i] : 0;
+      if (f2 === 0) {
+        affineApply(MPi, x + 0.5, y + 0.5, A);
+        return pf(A[0], A[1]);
+      }
+      const o2 = f2 * FN, dx = x + 0.5 - OF[o2 + 18], dy = y + 0.5 - OF[o2 + 19];
+      return pf(OF[o2 + 6] + (OF[o2] * dx + OF[o2 + 1] * dy) * OF[o2 + 7], OF[o2 + 3] * dx + OF[o2 + 4] * dy);
+    }
+    function classify() {
+      if (bb[2] < bb[0]) return;
+      const x0 = bb[0], x1 = bb[2], y0 = bb[1], y1 = bb[3];
+      for (let y = y0; y <= y1; y++) {
+        const row = y * W3;
+        for (let x = x0; x <= x1; x++) {
+          const i = row + x, p = partA[i];
+          if (p === 0) continue;
+          marked[i] = 0;
+          if (partA[i - 1] === 0 || partA[i + 1] === 0 || partA[i - W3] === 0 || partA[i + W3] === 0) {
+            let k = 1;
+            if (selout) {
+              let fx = 0, fy = 0;
+              for (let d = 0; d < 8; d++) if (partA[i + NY[d] * W3 + NX[d]] === 0) {
+                fx += NX[d];
+                fy += NY[d];
+              }
+              const fl2 = Math.hypot(fx, fy);
+              if (fl2 > 0 && (fx * lx + fy * ly) / fl2 > 0.45) k = key0[p];
+            }
+            tone3[i] = k;
+            continue;
+          }
+          const n = nSteps[p], gp = group[p];
+          let s = base2[p] - dim[p];
+          if (!flat[p]) {
+            let seamHere = false;
+            if (seam[p]) {
+              const a = partA[i - 1], b = partA[i + 1], c = partA[i - W3], d = partA[i + W3];
+              seamHere = a > p && group[a] !== gp || b > p && group[b] !== gp || c > p && group[c] !== gp || d > p && group[d] !== gp;
+            }
+            if (seamHere) s = 0;
+            else {
+              let dL = MARCH, dD = MARCH, hitL = 0;
+              for (let k = 1; k <= MARCH; k++) {
+                const xx = x + MX[k], yy = y + MY[k];
+                const q = xx < 0 || yy < 0 || xx >= W3 || yy >= H3 ? 0 : partA[yy * W3 + xx];
+                if (q === 0 || group[q] !== gp) {
+                  dL = k;
+                  hitL = q;
+                  break;
+                }
+              }
+              for (let k = 1; k <= MARCH; k++) {
+                const xx = x - MX[k], yy = y - MY[k];
+                const q = xx < 0 || yy < 0 || xx >= W3 || yy >= H3 ? 0 : partA[yy * W3 + xx];
+                if (q === 0 || group[q] !== gp) {
+                  dD = k;
+                  break;
+                }
+              }
+              const span = dL + dD - 1, t = (dL - 0.5) / span;
+              let st = 0;
+              if (fin[p] === 1) {
+                if (span <= 2) st = t < 0.5 ? 2 : -1;
+                else st = t < 0.14 ? 2 : t < 0.3 ? 1 : t < 0.46 ? -2 : t < 0.7 ? 0 : t < 0.88 ? -1 : 1;
+                if (dL === 2 && hitL === 0) st = 2;
+              } else if (span <= 2) st = t < 0.5 ? 1 : 0;
+              else if (span >= 10) {
+                st = t < 0.1 ? 2 : t < 0.3 ? 1 : t > 0.86 ? -2 : t > 0.64 ? -1 : 0;
+                if (dL === 2 && hitL === 0) st = 2;
+              } else {
+                if (t < 0.26) st = 1;
+                else if (t > 0.7) st = -1;
+                if (span >= 7 && t > 0.88) st = -2;
+                if (dL === 2 && hitL === 0 && span >= 4) st = 2;
+              }
+              if (fin[p] === 2 && span >= 4 && t < 0.12) st = 2;
+              if (hitL > p && dL <= 2) st = st > 0 ? 0 : st - 1;
+              s += st;
+            }
+            if (!seamHere) {
+              const pf = pattern[p];
+              if (pf) {
+                const ps = patternAt(pf, i, x, y);
+                if (ps !== 0) {
+                  s += ps;
+                  marked[i] = 1;
+                }
+              }
+            }
+          } else {
+            const pf = pattern[p];
+            if (pf) s += patternAt(pf, i, x, y);
+          }
+          tone3[i] = key0[p] + (s < 0 ? 0 : s > n - 1 ? n - 1 : s);
+        }
+      }
+      for (let sweep = 0; sweep < 2; sweep++) {
+        let lone = 0;
+        for (let y = y0; y <= y1; y++) {
+          const row = y * W3;
+          for (let x = x0; x <= x1; x++) {
+            const i = row + x, p = partA[i];
+            fixT[i] = 0;
+            if (p === 0 || flat[p]) continue;
+            if (partA[i - 1] === 0 || partA[i + 1] === 0 || partA[i - W3] === 0 || partA[i + W3] === 0) continue;
+            const c = colors[tone3[i]];
+            let same = false;
+            for (let d = 0; d < 8; d++) if (colors[tone3[i + NY[d] * W3 + NX[d]]] === c) {
+              same = true;
+              break;
+            }
+            if (same) continue;
+            const lo = key0[p], hi = lo + nSteps[p], mk = marked[i];
+            let best = 0, bestN = 0;
+            for (let k = 0; k < 4; k++) {
+              const q = tone3[i + N4[k]];
+              if (partA[i + N4[k]] !== p || q < lo || q >= hi || marked[i + N4[k]] !== mk) continue;
+              let m = 0;
+              for (let e = 0; e < 4; e++) if (partA[i + N4[e]] === p && tone3[i + N4[e]] === q && marked[i + N4[e]] === mk) m++;
+              if (m > bestN || m === bestN && q < best) {
+                bestN = m;
+                best = q;
+              }
+            }
+            if (bestN > 0) {
+              fixT[i] = best;
+              lone++;
+            }
+          }
+        }
+        if (!lone) break;
+        for (let y = y0; y <= y1; y++) {
+          const row = y * W3;
+          for (let x = x0; x <= x1; x++) {
+            const i = row + x, q = fixT[i];
+            if (q === 0 || q < tone3[i]) continue;
+            for (let k = 0; k < 4; k++) {
+              const j = i + N4[k];
+              if (fixT[j] !== 0 && tone3[j] === q && partA[j] === partA[i] && marked[j] === marked[i]) {
+                fixT[i] = 0;
+                break;
+              }
+            }
+          }
+        }
+        for (let y = y0; y <= y1; y++) {
+          const row = y * W3;
+          for (let x = x0; x <= x1; x++) if (fixT[row + x]) tone3[row + x] = fixT[row + x];
+        }
+      }
+    }
+    return F;
+  }
+
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/actors.js
   init_scale();
   var TAU18 = Math.PI * 2;
+  function createWalk(o = {}) {
+    const legs = o.legs ?? 2;
+    const table = o.table ?? (legs === 2 ? GAITS.biped : legs === 4 ? GAITS.walk : GAITS.tripod);
+    const UK = (
+      /** @type {any} */
+      o.unit ?? unitOf()
+    );
+    const halfStride = o.halfStride ?? 3 * UK, stance = o.stance ?? 0.6;
+    return {
+      legs,
+      table,
+      halfStride,
+      stance,
+      lift: o.lift ?? Math.max(1, 2 * UK),
+      bob: o.bob ?? Math.max(1, UK),
+      kick: o.kick ?? 0,
+      u: new Float64Array(legs),
+      v: new Float64Array(legs),
+      planted: new Uint8Array(legs),
+      swing: new Float64Array(legs),
+      body: 0,
+      cycleLen: 2 * halfStride / stance
+    };
+  }
   var FS = createFootSample();
+  function walkAt(W3, phase) {
+    for (let i = 0; i < W3.legs; i++) {
+      footCycle(FS, legPhase(phase, W3.table, i), W3.stance, W3.halfStride, W3.lift, W3.kick);
+      W3.u[i] = FS.x;
+      W3.v[i] = -FS.y;
+      W3.planted[i] = FS.planted ? 1 : 0;
+      W3.swing[i] = FS.swing;
+    }
+    W3.body = -bipedBob(phase, W3.bob * 0.5) - W3.bob * 0.5;
+    return W3;
+  }
 
-  // vendor/pixelcore/anim/flight.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/flight.js
   init_scale();
   var TAU19 = Math.PI * 2;
   var createPathSample = () => ({ x: 0, y: 0, tx: 1, ty: 0, curv: 0 });
   var PS2 = createPathSample();
 
-  // vendor/pixelcore/anim/gloss.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/gloss.js
   var NS = new Float64Array(3);
 
-  // vendor/pixelcore/anim/shadow.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/shadow.js
   init_scale();
+  var FX_SHADOW = { blend: (
+    /** @type {const} */
+    "alpha"
+  ), lit: false, gain: 1, z: 0 };
+  function contactShadow(fx, x, y, w, z, lift2 = 0, alpha = 0.5, steps = 3, color = 0, full = false) {
+    const k = Math.max(0, 1 - lift2 / Math.max(8, w * 1.5));
+    if (k <= 0.02 || w < 1) return 0;
+    FX_SHADOW.z = z;
+    fx.style(FX_SHADOW);
+    const rx = w * 0.5 * (0.6 + 0.4 * k), ry = Math.max(1, rx * 0.22), cy = Math.floor(y) + 0.5;
+    const n = Math.max(1, steps | 0), a = alpha * k / n, gx = Math.floor(x), gy = Math.floor(y);
+    for (let i = 0; i < n; i++) {
+      const f2 = 1 - 0.75 * i / n, ex = Math.max(0.6, rx * f2), ey = Math.max(0.6, ry * (1 - 0.5 * i / n));
+      if (full || !fx.rect) {
+        fx.ellipse(gx + 0.5, cy, ex, ey, color, a);
+        continue;
+      }
+      for (let j = 0; j < ey; j++) {
+        const q = (j + 0.5) / ey;
+        if (q >= 1) break;
+        const hw = Math.floor(ex * Math.sqrt(1 - q * q));
+        fx.rect(gx - hw, gy + j, 2 * hw + 1, 1, color, a);
+      }
+    }
+    return n;
+  }
 
-  // vendor/pixelcore/anim/sheet.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/sheet.js
   var VIEWS = Object.freeze({
     front: Math.PI / 2,
     threeQuarter: Math.PI / 4,
@@ -18379,17 +19499,89 @@ void main() {
     }
   );
   var BOXES = [];
+  function actorBox(name, x, y, w, h, t = 0) {
+    let b = null;
+    for (let i = 0; i < BOXES.length; i++) if (BOXES[i].name === name) {
+      b = BOXES[i];
+      break;
+    }
+    if (!b) {
+      b = { name, x: 0, y: 0, w: 0, h: 0, t: 0 };
+      BOXES.push(b);
+    }
+    b.x = x;
+    b.y = y;
+    b.w = w;
+    b.h = h;
+    b.t = t;
+    return b;
+  }
   var BB = new Float64Array(4);
   var FIGS = /* @__PURE__ */ new Map();
   var SNAPS = /* @__PURE__ */ new Map();
+  function snapshotOf(sn, fig) {
+    const G = fig.G, n = G.w * G.h;
+    if (!sn || sn.fig !== fig || sn.G.part.length !== n) {
+      sn = {
+        fig,
+        part: fig.part,
+        colors: fig.colors,
+        info: fig.info,
+        front: 0,
+        turn: 1,
+        squeezed: new Uint8Array(fig.squeezed.length),
+        rig: null,
+        G: { w: G.w, h: G.h, ox: G.ox, oy: G.oy, bb: new Int32Array(4), part: new Uint8Array(n), tone: new Uint8Array(n) }
+      };
+    }
+    sn.G.part.set(G.part);
+    sn.G.tone.set(G.tone);
+    sn.G.bb.set(G.bb);
+    sn.front = fig.front;
+    sn.turn = fig.turn;
+    sn.squeezed.set(fig.squeezed);
+    const rg = fig.rig;
+    if (!rg) sn.rig = null;
+    else {
+      let c = sn.rig;
+      if (!c || c.legs !== rg.legs) {
+        c = sn.rig = {
+          legs: rg.legs,
+          feet: rg.feet,
+          head: rg.head,
+          face: rg.face,
+          pairs: rg.pairs,
+          v: new Float64Array(rg.v.length),
+          eyes: rg.eyes ? { want: rg.eyes.want, on: new Uint8Array(2), x: new Int32Array(2), y: new Int32Array(2), w: rg.eyes.w, h: rg.eyes.h } : null
+        };
+      }
+      c.v.set(rg.v);
+      if (c.eyes && rg.eyes) {
+        c.eyes.on.set(rg.eyes.on);
+        c.eyes.x.set(rg.eyes.x);
+        c.eyes.y.set(rg.eyes.y);
+        c.eyes.want = rg.eyes.want;
+        c.eyes.w = rg.eyes.w;
+        c.eyes.h = rg.eyes.h;
+      }
+    }
+    return sn;
+  }
+  function actorBoxFrom(name, fig, x, y, t = 0) {
+    fig.bounds(x, y, BB);
+    if (FIGS.get(name) !== fig) FIGS.set(name, fig);
+    const old = SNAPS.get(name), sn = snapshotOf(old, fig);
+    if (sn !== old) SNAPS.set(name, sn);
+    return actorBox(name, BB[0], BB[1], BB[2], BB[3], t);
+  }
   var actorFigure = (name) => FIGS.get(name);
   var actorSnapshot = (name) => SNAPS.get(name);
   var actorBoxes = () => BOXES;
 
-  // vendor/pixelcore/anim/body.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/body.js
   init_scale();
 
-  // vendor/pixelcore/anim/readable.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/readable.js
   init_scale();
   var FIGURE_MIN_H = Object.freeze({ hero: 24, actor: 14, subject: 40, crowd: 10, tiny: 6, closeup: 80 });
   var FACE_MIN_H = 24;
@@ -18864,28 +20056,499 @@ void main() {
     return out2;
   }
 
-  // vendor/pixelcore/anim/body.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/body.js
   init_batch();
   init_depth();
   var TAU20 = Math.PI * 2;
+  function createBiped(o) {
+    const H3 = o.H ?? Math.max(6, Math.round(30 * unitOf())), hs = o.head ?? 0.3, bw = o.build ?? 1;
+    const top = o.top, legsR = o.legs ?? top, skin = o.skin;
+    const shoes = o.shoes ?? legsR;
+    const below = Math.ceil(o.below ?? H3 * 0.45);
+    const hr = hs * H3 / 2, hu = hr;
+    const hipV0 = (H3 - 2 * hr) * 0.47 + 0.5, shV0 = H3 - 2 * hr - 0.01 * H3;
+    const hemV = Math.max(0.5, (o.hem ?? 0.36) * H3), waistV = Math.max(hipV0 + 0.04 * H3, hemV + 0.02 * H3);
+    const sw = 0.17 * H3 * bw, hw = 0.14 * H3 * bw, flare = Math.max(0, hipV0 - hemV) * 0.28;
+    const la = 0.155 * H3 + 0.4, ll = (hipV0 - 0.4) * 0.505;
+    const rArm = Math.max(1, 0.046 * H3), rHand = Math.max(1.1, 0.05 * H3), rLeg = Math.max(1, 0.056 * H3);
+    const rShoe = Math.max(1, 0.042 * H3);
+    const thinLegs = rLeg * 0.85 < 3, farDim = thinLegs ? 2 : 1;
+    const thinArms = rArm * 0.9 < 3, farArm = thinArms ? 2 : 1;
+    const nFolds = Math.max(0, Math.min(4, o.folds ?? 2));
+    const ov = o.overSpan ?? [0.6, (o.hem ?? 0.36) - 0.05];
+    const shortSleeve = o.sleeve === "short";
+    const szL = sw + Math.max(1, 0.046 * H3) * 0.9, hzL = hw * 0.62;
+    const ez = hu * 0.45;
+    const parts2 = {};
+    const extra = o.parts ?? {};
+    const layer = (name) => {
+      for (const k in extra) if ((extra[k].layer ?? "front") === name) parts2[k] = extra[k];
+    };
+    const BS2 = new Float64Array([1, 0, 0, hipV0]);
+    const PU2 = new Float64Array(2);
+    const unbend = (u, v) => {
+      const du = u, dv = v - BS2[3];
+      PU2[0] = du * BS2[0] - dv * BS2[1];
+      PU2[1] = du * BS2[1] + dv * BS2[0] + BS2[3] - BS2[2];
+    };
+    const FOLD = [-0.05, 0.06, -0.12, 0.1];
+    const topPattern = (u, v) => {
+      unbend(u, v);
+      const a = PU2[0], b = PU2[1];
+      if (b < hemV + 0.9) return -1;
+      if (o.belt && Math.abs(b - waistV) < 0.06 * H3) return -2;
+      for (let k = 0; k < nFolds; k++) {
+        const u0 = FOLD[k] * H3, d = a - (u0 + (b - hemV) * (k & 1 ? 0.35 : -0.3));
+        if (b < waistV + 0.04 * H3 && d > -0.45 && d < 0.45) return -1;
+      }
+      return 0;
+    };
+    layer("back");
+    parts2.armFar = { ramp: top, dim: farArm };
+    parts2.handFar = { ramp: skin, dim: farArm };
+    if (thinArms) {
+      parts2.armMid = { ramp: top, dim: 1 };
+      parts2.handMid = { ramp: skin, dim: 1 };
+    }
+    parts2.legFar = { ramp: legsR, dim: farDim };
+    parts2.shoeFar = { ramp: shoes, dim: o.shoes ? farDim : farDim + 1 };
+    if (thinLegs) {
+      parts2.legMid = { ramp: legsR, dim: 1 };
+      parts2.shoeMid = { ramp: shoes, dim: o.shoes ? 1 : 2 };
+    }
+    parts2.legNear = { ramp: legsR };
+    parts2.shoeNear = { ramp: shoes, dim: o.shoes ? 0 : 1 };
+    parts2.body = { ramp: top, pattern: topPattern };
+    if (o.over) parts2.over = { ramp: o.over, pattern: (u, v) => {
+      unbend(u, v);
+      return PU2[1] < ov[1] * H3 + 0.9 ? -1 : 0;
+    } };
+    layer("body");
+    parts2.head = { ramp: skin };
+    const faceO = o.face ? o.face === true ? (
+      /** @type {FaceOptions} */
+      {}
+    ) : o.face : null;
+    if (faceO) {
+      const nS = skin.length, hb = nS <= 4 ? 1 : 2;
+      parts2.face = { ramp: skin, join: "head", seam: false, base: Math.min(nS - 1, hb + Math.max(1, faceO.lift ?? 1)) };
+    }
+    if (o.hair) parts2.hair = { ramp: o.hair };
+    layer("head");
+    parts2.armNear = { ramp: top };
+    parts2.handNear = { ramp: skin };
+    layer("front");
+    const GW = Math.ceil(H3 * 1.7) + 12, GH = Math.ceil(H3 * 1.3) + 10 + below;
+    const fig = createFigure({ size: [GW, GH], outline: o.outline, light: o.light ?? [-0.6, -0.8], parts: parts2, root: [GW >> 1, GH - 4 - below] });
+    const P = fig.part;
+    const W3 = createWalk({ stance: 0.62, halfStride: H3 * 0.18, lift: Math.max(1, H3 * 0.06), bob: 1 });
+    const zz = o.z ?? Z.HERO;
+    const S_FIG = liveStyle({ z: zz, occ: 0, emis: 0, emisGI: null, outline: null, shade: "flat" });
+    const S_EYE = liveStyle({ z: zz - 4e-3, occ: 0, emis: 0, emisGI: null, outline: null, shade: "flat" });
+    const ZS = new Float64Array([zz]);
+    const pose = {
+      /** @type {'stand' | 'walk' | 'sit' | 'ride' | 'kneel' | 'free' | 'none'} */
+      legs: "stand",
+      stride: 0,
+      halfStride: H3 * 0.18,
+      seat: NaN,
+      bow: 0,
+      lean: 0,
+      turn: 1,
+      dx: 0,
+      sy: 1,
+      bob: 0,
+      breath: 0,
+      hands: new Float64Array([NaN, NaN, NaN, NaN]),
+      look: 0,
+      nod: 0,
+      blink: 0,
+      swing: 0.4,
+      yaw: NaN,
+      feet: new Float64Array([NaN, NaN, NaN, NaN]),
+      crouch: 0,
+      toe: 0,
+      air: 0
+    };
+    const dims = Object.freeze({ H: H3, la, ll, hipV: hipV0, shV: shV0 - 0.05 * H3, shNear: sw * 0.5, shFar: -sw * 0.6, sw, hw, headR: hr, shoe: rShoe });
+    const FM = { n: 0, x: new Int16Array(8), y: new Int16Array(8), w: new Uint8Array(8), h: new Uint8Array(8), c: new Int32Array(8) };
+    const capLift = faceO ? 0.6 : 0.42, capR = faceO ? 0.5 : 0.66;
+    const faceEye = faceO && faceO.eye !== void 0 ? faceO.eye : o.outline;
+    const faceWhite = !faceO || faceO.white === false ? -1 : faceO.white ?? skin[skin.length - 1];
+    const faceMouth = !faceO || faceO.mouth === false ? -1 : faceO.mouth ?? skin[Math.min(1, skin.length - 1)];
+    const mark = (x, y, w, h, c) => {
+      const k = FM.n;
+      if (k >= 8) return;
+      FM.x[k] = x;
+      FM.y[k] = y;
+      FM.w[k] = w;
+      FM.h[k] = h;
+      FM.c[k] = c;
+      FM.n = k + 1;
+    };
+    const J = {
+      H: H3,
+      headU: 0,
+      headV: 0,
+      headR: hr,
+      neckU: 0,
+      neckV: 0,
+      hipU: 0,
+      hipV: 0,
+      chestU: 0,
+      chestV: 0,
+      bow: 0,
+      sz: szL,
+      hz: hzL,
+      shU: new Float64Array(2),
+      shV: new Float64Array(2),
+      elU: new Float64Array(2),
+      elV: new Float64Array(2),
+      handU: new Float64Array(2),
+      handV: new Float64Array(2),
+      footU: new Float64Array(2),
+      footV: new Float64Array(2)
+    };
+    const FR = { turn: 1, dx: 0, sy: 1, shear: 0, yaw: NaN }, A = new Float64Array(2), Q2 = new Float64Array(2);
+    const US = new Float64Array(8), VS = new Float64Array(8);
+    const eye = { x: 0, y: 0, h: 1, on: true }, eyeFar = { x: 0, y: 0, h: 1, on: false }, BB2 = new Float64Array(4);
+    const showEyes = o.eyes !== false, smooth = o.smooth === true;
+    let mode2 = (
+      /** @type {string} */
+      "stand"
+    );
+    const shoeAcross = Math.max(2 * rShoe, Math.min(2 * rShoe + 3, 2 * hzL - 1));
+    const EY = { want: showEyes ? 2 : 0, on: new Uint8Array(2), x: new Int32Array(2), y: new Int32Array(2), w: 1, h: 1 };
+    const FACT = new Float64Array([2, 0, 1]);
+    const PAIRS = [];
+    if (thinLegs) PAIRS.push(["legNear", "legFar"]);
+    if (thinArms) PAIRS.push(["armNear", "armFar"]);
+    fig.rig = {
+      legs: thinLegs ? ["legNear", "legFar", "legMid"] : ["legNear", "legFar"],
+      feet: thinLegs ? ["shoeNear", "shoeFar", "shoeMid"] : ["shoeNear", "shoeFar"],
+      face: [],
+      pairs: PAIRS,
+      eyes: EY,
+      v: FACT,
+      head: Object.keys(parts2).filter((nm) => nm === "head" || nm === "face" || nm === "hair" || extra[nm] && extra[nm].layer === "head")
+    };
+    const LEG_MID = thinLegs ? P.legMid : P.legFar, SHOE_MID = thinLegs ? P.shoeMid : P.shoeFar;
+    const ARM_MID = thinArms ? P.armMid : P.armFar, HAND_MID = thinArms ? P.handMid : P.handFar;
+    function up(u, v) {
+      const du = u, dv = v + BS2[2] - BS2[3];
+      Q2[0] = du * BS2[0] + dv * BS2[1];
+      Q2[1] = -du * BS2[1] + dv * BS2[0] + BS2[3];
+      return Q2;
+    }
+    function build() {
+      const p = pose;
+      mode2 = p.legs;
+      let hipV = hipV0, bob = p.bob;
+      if (mode2 === "walk") {
+        W3.halfStride = p.halfStride;
+        walkAt(W3, p.stride);
+        bob += W3.body;
+      } else if (mode2 === "sit") hipV = Number.isNaN(p.seat) ? H3 * 0.26 : p.seat;
+      else if (mode2 === "ride") hipV = Number.isNaN(p.seat) ? 0 : p.seat;
+      else if (mode2 === "kneel") hipV = H3 * 0.3;
+      if (p.crouch !== 0) hipV = Math.max(rShoe + 1, hipV - p.crouch);
+      const bobR = Math.round(bob);
+      FACT[0] = mode2 === "none" ? 0 : 2;
+      FACT[1] = smooth ? Math.abs(bob - bobR) : 0;
+      if (!smooth) bob = bobR;
+      BS2[3] = hipV;
+      BS2[2] = hipV - hipV0 + bob;
+      BS2[0] = Math.cos(p.bow);
+      BS2[1] = Math.sin(p.bow);
+      J.bow = p.bow;
+      J.hipU = 0;
+      J.hipV = hipV;
+      FR.turn = p.turn;
+      FR.dx = p.dx;
+      FR.sy = p.sy;
+      FR.shear = p.lean;
+      FR.yaw = p.yaw;
+      fig.begin(FR);
+      const front = fig.front;
+      if (o.add) o.add(fig, J, "back");
+      const br = smooth ? p.breath * 0.5 : Math.round(p.breath * 0.5 + 0.25);
+      const af = front < 0 ? -front : front;
+      up(sw * 0.5, shV0 - 0.05 * H3 + br);
+      J.shU[0] = Q2[0];
+      J.shV[0] = Q2[1];
+      up(-sw * 0.6, shV0 - 0.05 * H3 + br);
+      J.shU[1] = Q2[0];
+      J.shV[1] = Q2[1];
+      for (let i = 0; i < 2; i++) {
+        let tu = p.hands[2 * i], tv = p.hands[2 * i + 1];
+        if (Number.isNaN(tu) || Number.isNaN(tv)) {
+          const sw0 = (mode2 === "walk" ? p.swing * Math.cos(TAU20 * p.stride + (i ? 0 : Math.PI)) : 0) + (i ? -0.08 : 0.12);
+          const a = sw0 - p.bow * 0.6;
+          tu = J.shU[i] + Math.sin(a) * la * 1.9;
+          tv = J.shV[i] - Math.cos(a) * la * 1.9;
+        }
+        J.handU[i] = tu;
+        J.handV[i] = tv;
+      }
+      fig.z(-szL);
+      if ((fig.turn < 0 ? -fig.turn : fig.turn) > 0.34) arm(1, P.armFar, P.handFar);
+      else arm(1, ARM_MID, HAND_MID);
+      if (mode2 !== "none") {
+        const ta = fig.turn < 0 ? -fig.turn : fig.turn;
+        const legB = ta > 0.34 ? P.legFar : LEG_MID, shoeB = ta > 0.34 ? P.shoeFar : SHOE_MID;
+        for (let i = 1; i >= 0; i--) {
+          const side = i ? -1 : 1;
+          let fu = 0, fv = rShoe + 0.3, bend = 1;
+          if (mode2 === "stand" || mode2 === "free") fu = side * 0.065 * H3;
+          else if (mode2 === "walk") {
+            fu = W3.u[i] + side * 0.02 * H3;
+            fv += W3.v[i];
+          } else if (mode2 === "sit") {
+            fu = (i ? 0.17 : 0.21) * H3;
+          } else if (mode2 === "ride") {
+            fu = (i ? 0.02 : 0.06) * H3;
+            fv = hipV - ll * 1.75;
+          } else if (mode2 === "kneel") {
+            if (i === 0) {
+              fu = -0.2 * H3;
+              fv = rShoe + 0.2;
+            } else {
+              fu = 0.2 * H3;
+            }
+          }
+          const tu = p.feet[2 * i], tv = p.feet[2 * i + 1];
+          if (tu === tu && tv === tv) {
+            fu = tu;
+            fv = rShoe + 0.3 + tv;
+          }
+          J.footU[i] = fu;
+          J.footV[i] = fv;
+          fig.z(i ? -hzL : hzL);
+          fig.limb(side * 0.055 * H3, hipV, fu, fv, ll, ll, bend, rLeg, rLeg * 0.85, rLeg * 0.75, i ? legB : P.legNear);
+          const eu2 = fig.joint.eu, ev2 = fig.joint.ev;
+          if (mode2 === "kneel" && i === 0) fig.capsule(eu2, ev2, eu2 - 0.05 * H3, ev2, rShoe, rShoe, P.shoeNear);
+          else {
+            fig.capsule(eu2 - 0.01 * H3, ev2 - 0.3, eu2 + 0.075 * H3 * (1 - 0.4 * p.toe), ev2 - 0.4 - p.toe * 0.075 * H3, rShoe, rShoe * 0.9, i ? shoeB : P.shoeNear);
+            if (af > 0.75) {
+              fig.solid(shoeAcross / (0.085 * H3));
+              fig.ellipse(eu2 + 0.0325 * H3, ev2 - 0.35, 0.0425 * H3, rShoe, i ? shoeB : P.shoeNear);
+              fig.solid(0);
+            }
+          }
+        }
+        if (hemV > hipV0 - 0.04 * H3) {
+          fig.z(0);
+          fig.ellipse(0, hipV + 0.01 * H3, hw * 0.8, 0.05 * H3, P.legNear, 0);
+        }
+      }
+      fig.z(0);
+      fig.solid(1.15 * bw);
+      const hemNow = mode2 === "sit" || mode2 === "ride" || mode2 === "kneel" ? Math.max(hemV, hipV0 - 0.02 * H3) : hemV;
+      const fl2 = mode2 === "sit" || mode2 === "ride" ? flare * 0.5 + 0.06 * H3 : flare;
+      const sv = shV0 - 0.02 * H3 + br;
+      up(-sw * 0.95, sv);
+      US[0] = Q2[0];
+      VS[0] = Q2[1];
+      up(sw * 0.8, sv);
+      US[1] = Q2[0];
+      VS[1] = Q2[1];
+      up(hw * 1.02, waistV);
+      US[2] = Q2[0];
+      VS[2] = Q2[1];
+      up(hw + fl2 + (mode2 === "sit" ? 0.12 * H3 : 0), hemNow);
+      US[3] = Q2[0];
+      VS[3] = Q2[1];
+      up(-hw - fl2 * 1.1, hemNow);
+      US[4] = Q2[0];
+      VS[4] = Q2[1];
+      up(-hw * 1.05, waistV);
+      US[5] = Q2[0];
+      VS[5] = Q2[1];
+      fig.poly(US, VS, 6, P.body);
+      up(-0.015 * H3, shV0 - 0.06 * H3 + br);
+      J.chestU = Q2[0];
+      J.chestV = Q2[1];
+      fig.ellipse(Q2[0], Q2[1], sw * 1.02, 0.1 * H3, P.body, -p.bow);
+      if (o.over && front > -0.2) {
+        const t0 = ov[0] * H3, t1 = ov[1] * H3;
+        up(-0.01 * H3, t0);
+        US[0] = Q2[0];
+        VS[0] = Q2[1];
+        up(sw * 0.85, t0);
+        US[1] = Q2[0];
+        VS[1] = Q2[1];
+        up(hw + flare + 0.03 * H3, t1);
+        US[2] = Q2[0];
+        VS[2] = Q2[1];
+        up(-0.03 * H3, t1);
+        US[3] = Q2[0];
+        VS[3] = Q2[1];
+        fig.poly(US, VS, 4, P.over);
+      }
+      fig.solid(0);
+      if (o.add) o.add(fig, J, "body");
+      up(0.01 * H3, shV0 + br);
+      J.neckU = Q2[0];
+      J.neckV = Q2[1];
+      const nu = Q2[0], nv = Q2[1];
+      const ha = p.bow * 0.6 + p.nod, hc = Math.cos(ha), hsn = Math.sin(ha);
+      const ru = 0.02 * H3 + (smooth ? p.look * 0.6 : Math.round(p.look * 0.6)), rv = hr + 0.02 * H3;
+      const hU = nu + ru * hc + rv * hsn, hV = nv - ru * hsn + rv * hc;
+      J.headU = hU;
+      J.headV = hV;
+      J.headR = hr;
+      fig.capsule(nu, nv - 0.03 * H3, nu + 5e-3 * H3, nv + 0.03 * H3, Math.max(0.8, 0.045 * H3), Math.max(0.8, 0.045 * H3), P.body);
+      if (o.drawHead) o.drawHead(fig, J);
+      else {
+        fig.solid(0.95);
+        fig.ellipse(hU, hV, hu, hr, P.head, -ha);
+        if (H3 >= 20 && front < 0.8 && front > -0.2) {
+          const cu = hU + hu * 0.86 * hc - -hr * 0.2 * hsn, cv = hV - hu * 0.86 * hsn + -hr * 0.2 * hc;
+          fig.capsule(cu, cv, cu + 0.03 * H3 * hc, cv - 0.03 * H3 * hsn, Math.max(0.6, 0.03 * H3), 0.5, faceO ? P.face : P.head);
+        }
+        if (faceO && front > -0.2) {
+          const k = front > 0 ? front : 0, fo = hu * 0.34 * (1 - k), fd = -hr * 0.1;
+          const cu = hU + fo * hc + fd * hsn, cv = hV - fo * hsn + fd * hc;
+          fig.ellipse(cu, cv, hu * (0.66 + 0.2 * k), hr * 0.8, P.face, -ha);
+        }
+        if (o.hair) {
+          const fl3 = front > 0 ? front : 0, lift2 = capLift + 0.3 * fl3;
+          const cu = hU - hu * 0.32 * hc + hr * lift2 * hsn, cv = hV + hu * 0.32 * hsn + hr * lift2 * hc;
+          fig.ellipse(cu, cv, hu * 0.86, hr * capR * (1 - 0.25 * fl3), P.hair, -ha - 0.15);
+          if (faceO && front >= -0.25 && fl3 < 0.7) fig.ellipse(hU - hu * 0.56 * hc, hV + hu * 0.56 * hsn + hr * 0.12, hu * 0.48 * (1 - fl3), hr * 0.74, P.hair, -ha);
+          if (front < -0.25) fig.ellipse(hU - hu * 0.1 * hc, hV + hr * 0.05, hu * 0.98, hr * 0.92, P.hair, -ha);
+          if ((o.hairLen ?? 0) > 0) {
+            const L = (o.hairLen ?? 0) * H3, bu = hU - hu * 0.6 * hc, bv = hV + hu * 0.6 * hsn;
+            fig.capsule(bu, bv, bu - 0.04 * H3 - p.lean * 2, bv - hr * 0.3 - L, hu * 0.62, hu * 0.42, P.hair);
+          }
+        }
+      }
+      fig.solid(0);
+      if (o.add) o.add(fig, J, "head");
+      fig.z(szL);
+      arm(0, P.armNear, P.handNear);
+      fig.z(0);
+      if (o.add) o.add(fig, J, "front");
+      fig.finish();
+      const eu = hU + hu * 0.42 * hc - hr * 0.02 * hsn, ev = hV - hu * 0.42 * hsn + -hr * 0.02 * hc;
+      const eh = H3 >= 22 ? 2 : 1;
+      fig.z(ez);
+      fig.at(eu, ev, A);
+      eye.x = Math.floor(A[0]);
+      eye.y = Math.floor(A[1]);
+      eye.h = eh;
+      eye.on = showEyes && fig.depth(hu * 0.6, ez) > 0.05 * hu;
+      fig.z(-ez);
+      fig.at(eu, ev, A);
+      eyeFar.x = Math.floor(A[0]);
+      eyeFar.y = Math.floor(A[1]);
+      eyeFar.h = eh;
+      eyeFar.on = showEyes && front > 0.2 && fig.depth(hu * 0.6, -ez) > 0.05 * hu && eyeFar.x !== eye.x;
+      fig.z(0);
+      EY.on[0] = eye.on ? 1 : 0;
+      EY.on[1] = eyeFar.on ? 1 : 0;
+      EY.x[0] = eye.x;
+      EY.y[0] = eye.y;
+      EY.x[1] = eyeFar.x;
+      EY.y[1] = eyeFar.y;
+      EY.h = eh;
+      FM.n = 0;
+      if (faceO) faceMarks();
+      else {
+        const sh = pose.blink ? 1 : 0;
+        if (eye.on) mark(eye.x, eye.y + (sh ? eye.h - 1 : 0), 1, sh ? 1 : eye.h, o.outline);
+        if (eyeFar.on) mark(eyeFar.x, eyeFar.y + (sh ? eyeFar.h - 1 : 0), 1, sh ? 1 : eyeFar.h, o.outline);
+      }
+    }
+    function skinAt(x, y) {
+      const G = fig.G, gx = x + G.ox, gy = y + G.oy;
+      if (gx < 0 || gy < 0 || gx >= G.w || gy >= G.h) return false;
+      const i = gy * G.w + gx, q = G.part[i];
+      return (q === P.face || q === P.head) && G.tone[i] !== 1;
+    }
+    function faceMarks() {
+      const f2 = fig.facing, shut = pose.blink ? 1 : 0, profile = !eyeFar.on;
+      for (let k = 0; k < 2; k++) {
+        const e = k ? eyeFar : eye;
+        if (!e.on) continue;
+        if (shut) {
+          mark(e.x, e.y + e.h - 1, 1, 1, faceEye);
+          continue;
+        }
+        mark(e.x, e.y, 1, e.h, faceEye);
+        const wx = profile ? e.x - f2 : e.x + (k ? f2 : -f2);
+        if (faceWhite >= 0 && H3 >= FACE_MIN_H && skinAt(wx, e.y + e.h - 1)) mark(wx, e.y + e.h - 1, 1, 1, faceWhite);
+      }
+      if (faceMouth >= 0 && H3 >= 26 && eye.on) {
+        const mx = profile ? eye.x + f2 : eye.x + (eyeFar.on ? eyeFar.x : eye.x) >> 1, my = eye.y + eye.h + 1;
+        if (skinAt(mx, my) && skinAt(mx, my + 1)) mark(mx, my, profile ? 1 : 2, 1, faceMouth);
+      }
+    }
+    function arm(i, armP, handP) {
+      fig.limb(J.shU[i], J.shV[i], J.handU[i], J.handV[i], la, la * 0.96, -1, rArm, rArm * 0.9, rArm * 0.8, armP);
+      J.elU[i] = fig.joint.ju;
+      J.elV[i] = fig.joint.jv;
+      const eu = fig.joint.eu, ev = fig.joint.ev, ju = fig.joint.ju, jv = fig.joint.jv;
+      if (shortSleeve) fig.capsule(ju + (eu - ju) * 0.2, jv + (ev - jv) * 0.2, eu, ev, rArm * 0.78, rArm * 0.72, handP);
+      const dl = Math.sqrt((eu - ju) * (eu - ju) + (ev - jv) * (ev - jv)) || 1;
+      fig.solid(1);
+      fig.ellipse(eu + (eu - ju) / dl * rHand * 0.45, ev + (ev - jv) / dl * rHand * 0.45, rHand, rHand * 0.95, handP);
+      fig.solid(0);
+    }
+    function eyeMark(b, rx, ry, e, side) {
+      if (!pose.blink) b.rect(rx + e.x, ry + e.y, 1, e.h, o.outline);
+      else b.rect(rx + e.x - (side < 0 ? 1 : 0) * (e.h > 1 ? 1 : 0), ry + e.y + e.h - 1, e.h > 1 ? 2 : 1, 1, o.outline);
+      if (o.brow !== void 0) b.rect(rx + e.x - (side < 0 ? 1 : 0), ry + e.y - (e.h > 1 ? 2 : 1), 2, 1, o.brow);
+    }
+    function draw2(r, x, y, z, name) {
+      const rx = Math.round(x), ry = Math.round(y), b = r.batch, zn = z === void 0 ? zz : z;
+      if (zn !== ZS[0]) {
+        ZS[0] = zn;
+        S_FIG.z = zn;
+        S_EYE.z = zn - 4e-3;
+      }
+      b.style(S_FIG);
+      fig.draw(b, rx, ry);
+      b.style(S_EYE);
+      if (faceO) {
+        for (let k = 0; k < FM.n; k++) b.rect(rx + FM.x[k], ry + FM.y[k], FM.w[k], FM.h[k], FM.c[k]);
+        if (o.brow !== void 0 && !pose.blink) {
+          if (eye.on) b.rect(rx + eye.x - (fig.facing > 0 ? 1 : 0), ry + eye.y - (eye.h > 1 ? 2 : 1), 2, 1, o.brow);
+          if (eyeFar.on) b.rect(rx + eyeFar.x - (fig.facing < 0 ? 1 : 0), ry + eyeFar.y - (eyeFar.h > 1 ? 2 : 1), 2, 1, o.brow);
+        }
+      } else {
+        if (eye.on) eyeMark(b, rx, ry, eye, -fig.facing);
+        if (eyeFar.on) eyeMark(b, rx, ry, eyeFar, fig.facing);
+      }
+      if (o.shadow !== false && mode2 !== "ride" && r.fx) {
+        const air = pose.air > 0 ? Math.round(pose.air) : 0;
+        contactShadow(r.fx, rx, ry + air, H3 * (mode2 === "sit" ? 0.6 : 0.5), zn + 4e-3, air, 0.5, 3, 0, o.shadow === "full");
+      }
+      const nm = name ?? o.name;
+      if (nm) actorBoxFrom(nm, fig, rx, ry, r.time ?? 0);
+    }
+    const at = (u, v, out2) => fig.at(u, v, out2);
+    const bounds = (x, y) => fig.bounds(Math.round(x), Math.round(y), BB2);
+    return { pose, J, fig, part: P, build, draw: draw2, at, bounds, eye, eyeFar, H: H3, styles: { fig: S_FIG, eye: S_EYE }, dims, faceMarks: FM };
+  }
 
-  // vendor/pixelcore/anim/plan.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/plan.js
   init_batch();
   init_depth();
   init_scale();
   var TAU21 = Math.PI * 2;
 
-  // vendor/pixelcore/anim/keys.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/keys.js
   var SLOT = new Float64Array(2);
 
-  // vendor/pixelcore/anim/cloth.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/cloth.js
   var TAU22 = Math.PI * 2;
   var NONE2 = Object.freeze({});
 
-  // vendor/pixelcore/anim/tiny.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/tiny.js
   var NONE3 = Object.freeze({});
 
-  // vendor/pixelcore/anim/states.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/states.js
   init_scale();
   init_batch();
   init_depth();
@@ -18895,7 +20558,7 @@ void main() {
   var BODY_STATES = Object.freeze(["idle", "travel", "air", "land", "slide", "wall", "climb", "sit", "swim"]);
   var BS = Object.freeze({ PHASE: 0, CLIMB: 1, AIRK: 2, LANDK: 3, SPEEDK: 4, TIME: 5, SWIM: 9, K: 10, STRIDE: 11, TURN: 12 });
 
-  // vendor/pixelcore/anim/bodyplan.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/bodyplan.js
   init_scale();
   var TAU24 = Math.PI * 2;
   var Q_PITCH = 8;
@@ -18907,11 +20570,11 @@ void main() {
   var Q_SIZE = 14;
   var QUAD_POSE = Object.freeze({ FEET: 0, PITCH: Q_PITCH, LIFT: Q_LIFT, SY: Q_SY, TAIL: Q_TAIL, HEAD: Q_HEAD, EAR: Q_EAR, SIZE: Q_SIZE });
 
-  // vendor/pixelcore/anim/motion.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/anim/motion.js
   var TAU25 = Math.PI * 2;
   var MOTION_EASES = Object.freeze(["sine", "linear", "hold", "bounce", "in", "out"]);
 
-  // vendor/pixelcore/ui/font.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/ui/font.js
   var font_exports = {};
   __export(font_exports, {
     FONT_BOLD: () => FONT_BOLD,
@@ -19609,7 +21272,7 @@ void main() {
     return tw;
   }
 
-  // vendor/pixelcore/ui/ui.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/ui/ui.js
   init_scale();
   function uiUnit(src) {
     return Math.max(1, Math.round(scaleOf(src).k));
@@ -19722,10 +21385,10 @@ void main() {
     marker: makeIcon(".###./#####/##.##/#####/.###.")
   });
 
-  // vendor/pixelcore/ui/uimock.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/ui/uimock.js
   init_scale();
 
-  // vendor/pixelcore/audio/mix.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/mix.js
   var open = /* @__PURE__ */ new WeakMap();
   function isOfflineContext(ctx) {
     return !!ctx && typeof /** @type {any} */
@@ -19749,7 +21412,7 @@ void main() {
     open.set(dest, a);
   }
 
-  // vendor/pixelcore/audio/synth.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/synth.js
   var noiseCache = /* @__PURE__ */ new WeakMap();
   function noiseBuffer(ctx) {
     let b = noiseCache.get(ctx);
@@ -20248,7 +21911,7 @@ void main() {
     return v.play(ctx, dest, t, freq, Math.max(0.01, o.len ?? v.len), o.gain ?? 1);
   }
 
-  // vendor/pixelcore/audio/looper.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/looper.js
   var HALF_PI = Math.PI / 2;
   var LOOKAHEAD = 1.5;
   function eqFade(param, t, dur, from, to) {
@@ -20413,7 +22076,7 @@ void main() {
     return looper;
   }
 
-  // vendor/pixelcore/audio/stream.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/stream.js
   var idle = /* @__PURE__ */ new WeakMap();
   var made = /* @__PURE__ */ new WeakMap();
   function acquire(ctx) {
@@ -20653,7 +22316,7 @@ void main() {
     return looper;
   }
 
-  // vendor/pixelcore/audio/offline.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/offline.js
   var ONE_SHOTS = /* @__PURE__ */ new Set(["play", "stinger", "duck", "stopv", "note"]);
   async function renderAudioTrace(events, o) {
     const OAC = (
@@ -20881,13 +22544,13 @@ void main() {
     return { peakDb: pk > 0 ? 20 * Math.log10(pk) : -Infinity, rmsDb: s > 0 ? 10 * Math.log10(s / n) : -Infinity };
   }
 
-  // vendor/pixelcore/audio/score.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/score.js
   var TICK = 1 / 60;
 
-  // vendor/pixelcore/audio/sequencer.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/sequencer.js
   var TICK2 = 1 / 60;
 
-  // vendor/pixelcore/audio/audio.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/audio/audio.js
   var BUSES = Object.freeze(["master", "music", "ambience", "sfx", "ui"]);
   var DEFAULT_VOLUMES = Object.freeze({ master: 1, music: 0.8, ambience: 0.8, sfx: 1, ui: 0.9 });
   var SFX_VOICES = 24;
@@ -22683,10 +24346,10 @@ void main() {
     return !!man.sfx[p];
   }
 
-  // vendor/pixelcore/app/app.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/app/app.js
   init_scale();
 
-  // vendor/pixelcore/app/debug.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/app/debug.js
   var WAV_CHUNK = 1 << 20;
   var round1 = (v) => Math.round(v * 10) / 10;
   function plainData(v, depth = 0, seen = /* @__PURE__ */ new Set()) {
@@ -22894,7 +24557,7 @@ void main() {
   }
   var DBG = new Float32Array(2);
 
-  // vendor/pixelcore/app/headless.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/app/headless.js
   init_scale();
   function makeChain() {
     let chain;
@@ -23007,7 +24670,7 @@ void main() {
     });
   }
 
-  // vendor/pixelcore/app/app.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/app/app.js
   function parseParams(search = "") {
     const raw = {};
     const s = search.startsWith("?") ? search.slice(1) : search;
@@ -23614,10 +25277,10 @@ ${rows}${b.warnings.length ? `
     return app;
   }
 
-  // vendor/pixelcore/pixelcore.js
+  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
   init_depth();
 
-  // src/tune.js
+  // prototypes/pale-sanctuary/src/tune.js
   var tune = (
     /** @type {Record<string, number>} */
     new Proxy({}, {
@@ -23638,7 +25301,7 @@ ${rows}${b.warnings.length ? `
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   }
 
-  // src/data/rooms.js
+  // prototypes/pale-sanctuary/src/data/rooms.js
   var TILE2 = 16;
   var ROOM_ROWS = 23;
   var T = { EMPTY: 0, SOLID: 1, ONEWAY: 2, THORNS: 3 };
@@ -23797,7 +25460,7 @@ ${rows}${b.warnings.length ? `
     }
   };
 
-  // src/sim/physics.js
+  // prototypes/pale-sanctuary/src/sim/physics.js
   function makeBody(x, y, hw, h) {
     return { x, y, hw, h, vx: 0, vy: 0, ground: false };
   }
@@ -23901,7 +25564,7 @@ ${rows}${b.warnings.length ? `
     return { x: b.x - b.hw, y: b.y - b.h, w: b.hw * 2, h: b.h };
   }
 
-  // src/sim/player.js
+  // prototypes/pale-sanctuary/src/sim/player.js
   var HERO_HW = 6;
   var HERO_H = 28;
   function createHero(x, y) {
@@ -24035,7 +25698,7 @@ ${rows}${b.warnings.length ? `
     return t1 === 2;
   }
 
-  // src/sim/enemies.js
+  // prototypes/pale-sanctuary/src/sim/enemies.js
   var base = (kind, x, y, hw, h, hp, extra = {}) => ({
     kind,
     body: makeBody(x, y, hw, h),
@@ -24567,7 +26230,7 @@ ${rows}${b.warnings.length ? `
     physics(e, ctx, dt, vx, { float });
   }
 
-  // src/sim/world.js
+  // prototypes/pale-sanctuary/src/sim/world.js
   function createWorld(seed2) {
     seedRng(seed2);
     const start = ROOMS[FIRST_ROOM].ents.find((e) => e.type === "start");
@@ -24955,7 +26618,7 @@ ${rows}${b.warnings.length ? `
     return 0;
   }
 
-  // src/view/palette.js
+  // prototypes/pale-sanctuary/src/view/palette.js
   var STONE = rampFrom([1382174, 3817549, 6976128, 10988982, 14211538], 10);
   var SLATE = rampFrom([724502, 2304570, 4279392, 7042960], 7);
   var WARM = rampFrom([3806726, 9059856, 14715440, 16762992, 16774360], 8);
@@ -24965,19 +26628,23 @@ ${rows}${b.warnings.length ? `
   var IRON = rampFrom([789776, 2566963, 5002077, 8818070], 6);
   var LINEN = rampFrom([2367774, 6182992, 10721930, 14472130], 6);
   var THORN = rampFrom([921870, 2633764, 4871232, 9080696], 5);
+  var METAL = rampFrom([394759, 2500138, 4868686, 7631990, 10790050, 13816526, 16053487], 7);
+  var UNDER = rampFrom([328965, 1447446, 2763306, 4210752, 5921370], 5);
+  var KCLOTH = rampFrom([657672, 2038809, 3485739, 5130304, 7103834], 5);
+  var ROPE = rampFrom([1315086, 3353636, 5918530, 8944748], 4);
   var BELL = rampFrom([1840138, 5915168, 10123840, 13940856], 6);
   var LAMP_LIGHT = [1, 0.68, 0.36];
   var MOON_LIGHT = [0.46, 0.56, 0.86];
   var BOSS_LIGHT = [0.62, 0.52, 1];
-  var lit = mixRamps([STONE, LINEN, CLOAK, IRON, SKIN], [LAMP_LIGHT], { steps: 6, levels: 8 });
+  var lit = mixRamps([STONE, LINEN, CLOAK, IRON, SKIN, METAL, UNDER, KCLOTH, ROPE], [LAMP_LIGHT], { steps: 6, levels: 8 });
   var moon = mixRamps([STONE, SLATE], [MOON_LIGHT], { steps: 4, levels: 6 });
   var violet = mixRamps([STONE, LINEN], [BOSS_LIGHT], { steps: 4, levels: 6 });
   var PALETTE = "sanctuary";
   registerPalette(PALETTE, buildPalette({
-    ramps: [STONE, SLATE, WARM, THREAT, CLOAK, SKIN, IRON, LINEN, THORN, BELL, ...lit, ...moon, ...violet]
+    ramps: [STONE, SLATE, WARM, THREAT, CLOAK, SKIN, IRON, LINEN, THORN, BELL, METAL, UNDER, KCLOTH, ROPE, ...lit, ...moon, ...violet]
   }));
 
-  // src/view/bake.js
+  // prototypes/pale-sanctuary/src/view/bake.js
   var W = 640;
   var H = 360;
   function bakeRoom(room2, seed2) {
@@ -25191,61 +26858,430 @@ ${rows}${b.warnings.length ? `
     };
   }
 
-  // src/view/figures.js
+  // prototypes/pale-sanctuary/src/view/knight.js
   var OUT4 = 460811;
+  var FLASH = 15263984;
   var TAU26 = Math.PI * 2;
-  function drawHero(r, x, y, f2, p) {
-    const B = r.batch, X = (d) => x + d * f2;
+  var KNIGHT_H = 33;
+  var h1 = (n) => {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  var KH = KNIGHT_H;
+  var PARTS = {
+    cape: { ramp: KCLOTH, layer: "back", pattern: (u) => h1(Math.floor(u * 0.7)) < 0.3 ? -1 : 0 },
+    plateFar: { ramp: METAL, layer: "body", finish: "metal", base: 3, dim: 1 },
+    chest: { ramp: METAL, layer: "body", finish: "gloss", base: 3, pattern: (u, v) => v < 0.555 * KH && Math.floor(v) % 4 === 0 ? -2 : 0 },
+    tabard: { ramp: KCLOTH, layer: "body", pattern: (u) => h1(Math.floor(u * 0.6) + 7) < 0.28 ? -1 : 0 },
+    belt: { ramp: ROPE, layer: "body", pattern: (u, v) => Math.floor(v) + Math.floor(u * 0.5) & 1 ? -1 : 0 },
+    bells: { ramp: METAL, layer: "body", finish: "metal", base: 3 },
+    helm: { ramp: METAL, layer: "head", finish: "gloss", base: 4 },
+    spikes: { ramp: METAL, layer: "head", base: 2 },
+    backCloth: { ramp: KCLOTH, layer: "front", pattern: (u) => h1(Math.floor(u * 0.6) + 3) < 0.3 ? -1 : 0 },
+    plateNear: { ramp: METAL, layer: "front", finish: "metal", base: 3 },
+    blade: { ramp: METAL, layer: "front", finish: "metal", base: 4 },
+    hilt: { ramp: ROPE, layer: "front" },
+    slungBlade: { ramp: METAL, layer: "back", finish: "metal", base: 4 },
+    slungHilt: { ramp: ROPE, layer: "back" }
+  };
+  function rag(US, VS, k, u0, u1, v, n, depth, seed2) {
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, u = u1 + (u0 - u1) * t;
+      US[k] = u;
+      VS[k] = v - (i & 1 ? depth * (0.5 + h1(i + seed2)) : depth * 0.15 * h1(i * 3 + seed2));
+      k++;
+    }
+    return k;
+  }
+  var PU = new Float32Array(32);
+  var PV = new Float32Array(32);
+  var A2 = [0, 0];
+  var HOLE_PX = (
+    /** @type {number[]} */
+    []
+  );
+  var restBlade = true;
+  var flow = 0;
+  var lift = 0;
+  var flowT = 0;
+  var bladeDrop = 0.85;
+  var bladeDir = 1;
+  var slung = false;
+  var SL2 = [0, 0];
+  function torso(J, du, dv) {
+    const c = Math.cos(J.bow), s = Math.sin(J.bow);
+    SL2[0] = J.hipU + du * c + dv * s;
+    SL2[1] = J.hipV - du * s + dv * c;
+    return SL2;
+  }
+  var SLUNG = [[-0.15, 0.46], [-0.16, 0.37], [-0.2, 0.1], [-0.25, -0.08], [-0.31, -0.14]];
+  function stream(k0, k, top, H3) {
+    if (flow <= 0 && lift <= 0) return;
+    for (let i = k0; i < k; i++) {
+      const w = Math.min(1, Math.max(0, (top - PV[i]) / (0.5 * H3)));
+      PU[i] -= flow * w;
+      PV[i] += lift * w + Math.sin(flowT * 14 + i * 1.7) * 0.03 * H3 * w;
+    }
+  }
+  var RUN_STANCE = 0.36;
+  var RUN_REACH = 0.28;
+  var RUN_KICK = 0.34;
+  var RUN_CYCLE_PX = 56;
+  function runFoot(q, i, s, H3) {
+    let u, v;
+    if (s < RUN_STANCE) {
+      const k = s / RUN_STANCE;
+      u = RUN_REACH * H3 * (1 - 2 * k);
+      v = 0;
+    } else {
+      const k = (s - RUN_STANCE) / (1 - RUN_STANCE);
+      u = RUN_REACH * H3 * (-1 + 2 * (k * k * (3 - 2 * k)));
+      v = RUN_KICK * H3 * Math.sin(Math.PI * Math.pow(k, 0.65));
+    }
+    q.feet[2 * i] = u;
+    q.feet[2 * i + 1] = Math.round(v);
+  }
+  var AIR_KEYS = [
+    [0, [0.12, 0.3, -0.2, 0.03, 0.12, 0.44, -0.24, 0.5, 0.1, 0.1, 0.26, 0.1, 0.75]],
+    [0.5, [0.1, 0.3, -0.04, 0.24, 0.18, 0.5, -0.24, 0.58, 0.16, 0.08, 0.28, 0.26, 0.55]],
+    [0.75, [0.07, 0.2, -0.06, 0.15, 0.16, 0.46, -0.22, 0.62, 0.14, 0.06, 0.22, 0.42, 0.6]],
+    [1, [0.08, 0.03, -0.08, 0.14, 0.14, 0.48, -0.2, 0.66, 0.08, 0.04, 0.16, 0.56, 0.7]]
+  ];
+  var LAND_KEY = [0.18, 0, -0.16, 0, 0.18, 0.3, 0.28, 0.36, 0.34, 0.08, 0.08, 0.12, 0.4];
+  var LAND_T = 0.12;
+  var LAND_CROUCH = 6;
+  var KEY_OUT = new Float64Array(13);
+  function airKey(a) {
+    let i = 0;
+    while (i < AIR_KEYS.length - 2 && a > AIR_KEYS[i + 1][0]) i++;
+    const [a0, k0] = AIR_KEYS[i], [a1, k1] = AIR_KEYS[i + 1], t = Math.min(1, Math.max(0, (a - a0) / (a1 - a0)));
+    for (let j = 0; j < 13; j++) KEY_OUT[j] = k0[j] + (k1[j] - k0[j]) * t;
+    return KEY_OUT;
+  }
+  function applyKey(q, k) {
+    q.feet[0] = k[0] * KH;
+    q.feet[1] = Math.round(k[1] * KH);
+    q.feet[2] = k[2] * KH;
+    q.feet[3] = Math.round(k[3] * KH);
+    q.hands[0] = k[4] * KH;
+    q.hands[1] = k[5] * KH;
+    q.hands[2] = k[6] * KH;
+    q.hands[3] = k[7] * KH;
+    q.bow = k[8];
+    q.lean = k[9];
+    flow = k[10] * KH;
+    lift = k[11] * KH;
+    bladeDrop = k[12];
+  }
+  function addKnight(fig, J, layer) {
+    const H3 = J.H, P = fig.part, front = fig.front;
+    const hipV = J.hipV, sh = J.sz;
+    if (layer === "back" && front > -0.2) {
+      fig.z(0);
+      fig.solid(1.1);
+      let k = 0;
+      PU[k] = -0.12 * H3;
+      PV[k++] = 0.66 * H3;
+      PU[k] = 0.06 * H3;
+      PV[k++] = 0.66 * H3;
+      k = rag(PU, PV, k, -0.16 * H3, 0.1 * H3, 0.16 * H3, 7, 0.07 * H3, 11);
+      stream(2, k, 0.66 * H3, H3);
+      if (slung) {
+        const z0 = -0.6 * J.sz;
+        let [pu, pv] = torso(J, SLUNG[0][0] * H3, SLUNG[0][1] * H3);
+        for (let i = 1; i < SLUNG.length; i++) {
+          const [nu, nv] = torso(J, SLUNG[i][0] * H3, SLUNG[i][1] * H3);
+          fig.capsuleZ(pu, pv, z0, nu, nv, z0, i === 1 ? 1 : Math.max(0.5, 1.2 - i * 0.2), i === 1 ? 1 : Math.max(0.5, 1.1 - i * 0.2), i === 1 ? P.slungHilt : P.slungBlade);
+          if (i === 1) {
+            const [gu, gv] = torso(J, (SLUNG[1][0] - 0.05) * H3, (SLUNG[1][1] - 0.02) * H3);
+            const g0 = gu, g1 = gv;
+            const [hu2, hv2] = torso(J, (SLUNG[1][0] + 0.05) * H3, (SLUNG[1][1] + 0.02) * H3);
+            fig.capsuleZ(g0, g1, z0, hu2, hv2, z0, 0.7, 0.7, P.slungBlade);
+          }
+          pu = nu;
+          pv = nv;
+        }
+      }
+      fig.poly(PU, PV, k, P.cape);
+      fig.solid(0);
+    }
+    if (layer === "body") {
+      fig.z(-sh);
+      fig.solid(0.7);
+      fig.ellipse(J.shU[1], J.shV[1] + 0.015 * H3, 0.075 * H3, 0.06 * H3, P.plateFar, 0.2);
+      fig.solid(0);
+      fig.z(0);
+      fig.solid(1.15);
+      fig.ellipse(J.chestU + 5e-3 * H3, J.chestV - 0.02 * H3, 0.085 * H3, 0.15 * H3, P.chest, -J.bow);
+      fig.solid(0);
+      if (front > -0.2) {
+        fig.z(0);
+        fig.solid(1.3);
+        let k = 0;
+        PU[k] = -0.06 * H3;
+        PV[k++] = hipV + 0.1 * H3;
+        PU[k] = 0.07 * H3;
+        PV[k++] = hipV + 0.1 * H3;
+        k = rag(PU, PV, k, -0.07 * H3, 0.09 * H3, 0.2 * H3, 6, 0.08 * H3, 5);
+        flow *= 0.6;
+        lift *= 0.6;
+        stream(2, k, hipV + 0.1 * H3, H3);
+        flow /= 0.6;
+        lift /= 0.6;
+        fig.poly(PU, PV, k, P.tabard);
+        fig.solid(0);
+      }
+      fig.z(0);
+      fig.solid(1.3);
+      fig.ellipse(J.hipU + 5e-3 * H3, hipV + 0.075 * H3, 0.105 * H3, 0.022 * H3, P.belt, 0.08);
+      fig.solid(0);
+      if (front > -0.2) {
+        for (let i = 0; i < 2; i++) {
+          const z = (i - 0.5) * 0.06 * H3, len = (0.07 + 0.04 * h1(i + 20)) * H3;
+          fig.z(z);
+          fig.capsule(J.hipU + 0.09 * H3, hipV + 0.05 * H3, J.hipU + 0.1 * H3, hipV + 0.05 * H3 - len, 0.5, 0.5, P.belt);
+          fig.solid(1);
+          fig.ellipse(J.hipU + 0.1 * H3, hipV + 0.04 * H3 - len, 0.03 * H3, 0.035 * H3, P.bells);
+          fig.solid(0);
+        }
+        fig.z(0);
+      }
+    }
+    if (layer === "head") {
+      const hu = J.headU, hv = J.headV, r = J.headR;
+      fig.z(0);
+      fig.solid(0.78);
+      let k = 0;
+      PU[k] = -0.75 * r;
+      PV[k++] = -1.05 * r;
+      PU[k] = 0.8 * r;
+      PV[k++] = -1.1 * r;
+      PU[k] = 1.05 * r;
+      PV[k++] = 0.1 * r;
+      PU[k] = 1.25 * r;
+      PV[k++] = 1.35 * r;
+      PU[k] = 0.95 * r;
+      PV[k++] = 1.8 * r;
+      PU[k] = -1 * r;
+      PV[k++] = 1.7 * r;
+      PU[k] = -1.05 * r;
+      PV[k++] = 0.4 * r;
+      for (let i = 0; i < k; i++) {
+        PU[i] += hu;
+        PV[i] += hv;
+      }
+      fig.poly(PU, PV, k, P.helm);
+      fig.solid(0);
+      for (let i = 0; i < 5; i++) {
+        const t = i / 4 - 0.5, len = (0.7 + 0.9 * h1(i + 40)) * r;
+        fig.z(-t * 1.6 * r);
+        const bu = hu + t * 1.6 * r, bv = hv + 1.65 * r;
+        fig.capsule(bu, bv, bu + t * 0.6 * r + 0.1 * r, bv + len, 0.8, 0.4, P.spikes);
+      }
+      fig.z(0);
+      HOLE_PX.length = 0;
+      if (front > -0.25) {
+        const rows = [[-0.3, 0.3], [0]];
+        rows.forEach((row, j) => row.forEach((zz) => {
+          const u = 1 * r, z = zz * r * 1.2;
+          if (front < 0.6 && fig.depth(u, z) <= 0.1 * r) return;
+          fig.z(z);
+          fig.at(hu + u, hv + (0.7 - j * 0.6) * r, A2);
+          HOLE_PX.push(Math.round(A2[0] - 0.5), Math.round(A2[1] - 0.5));
+        }));
+        fig.z(0);
+      }
+    }
+    if (layer === "front") {
+      if (front < -0.2) {
+        fig.z(0);
+        fig.solid(1.2);
+        let k = 0;
+        PU[k] = -0.09 * H3;
+        PV[k++] = J.shV[0] + 0.02 * H3;
+        PU[k] = 0.09 * H3;
+        PV[k++] = J.shV[0] + 0.02 * H3;
+        k = rag(PU, PV, k, -0.11 * H3, 0.11 * H3, 0.17 * H3, 8, 0.08 * H3, 31);
+        fig.poly(PU, PV, k, P.backCloth);
+        fig.solid(0);
+      }
+      fig.z(sh);
+      fig.solid(0.7);
+      fig.ellipse(J.shU[0], J.shV[0] + 0.02 * H3, 0.08 * H3, 0.065 * H3, P.plateNear, -0.2);
+      fig.ellipse(J.shU[0] + 5e-3 * H3, J.shV[0] - 0.035 * H3, 0.07 * H3, 0.04 * H3, P.plateNear, -0.1);
+      fig.solid(0);
+      fig.capsule(J.shU[0] - 0.02 * H3, J.shV[0] + 0.07 * H3, J.shU[0] - 0.035 * H3, J.shV[0] + 0.12 * H3, 1, 0.4, P.plateNear);
+      if (restBlade) {
+        const hu0 = J.handU[0], hv0 = J.handV[0], z0 = sh + 0.03 * H3;
+        const d = bladeDir;
+        fig.capsuleZ(hu0 - 0.01 * d * H3, hv0 + 0.06 * H3, z0, hu0 + 5e-3 * d * H3, hv0 - 0.01 * H3, z0, 1, 1, P.hilt);
+        fig.capsuleZ(hu0 - 0.06 * d * H3, hv0 - 0.02 * H3, z0, hu0 + 0.07 * d * H3, hv0 - 0.035 * H3, z0, 0.8, 0.8, P.blade);
+        const n = 5, L = hv0 - 0.01 * H3, endU = hu0 + 0.4 * d * H3;
+        let pu = hu0 + 0.01 * d * H3, pv = hv0 - 0.04 * H3;
+        for (let i = 1; i <= n; i++) {
+          const t = i / n, w = (i & 1 ? 1 : -1) * 0.025 * H3 * (1 - t * 0.5);
+          const nu = hu0 + 0.01 * d * H3 + (endU - hu0) * t + w, nv = hv0 - 0.04 * H3 - (L - 0.01 * H3) * t * bladeDrop;
+          fig.capsuleZ(pu, pv, z0, nu, nv, z0, Math.max(0.6, 1.2 * (1 - t * 0.6)), Math.max(0.5, 1.2 * (1 - t)), P.blade);
+          pu = nu;
+          pv = nv;
+        }
+        fig.z(0);
+      }
+    }
+  }
+  var mkRig = (outline) => createBiped({
+    H: KH,
+    head: 0.19,
+    build: 1,
+    hem: 0.4,
+    skin: UNDER,
+    top: METAL,
+    legs: UNDER,
+    shoes: METAL,
+    outline,
+    eyes: false,
+    drawHead: () => {
+    },
+    parts: PARTS,
+    add: addKnight,
+    z: Z.HERO
+  });
+  var RIG = mkRig(OUT4);
+  var RIG_FLASH = mkRig(FLASH);
+  function wavyBlade(B, x0, y0, x1, y1) {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, n = 5;
+    let px = x0, py = y0;
+    for (let i = 1; i <= n; i++) {
+      const t = i / n, w = i < n ? (i & 1 ? 1 : -1) * 1.2 * (1 - t * 0.5) : 0;
+      const qx = x0 + dx * t + nx * w, qy = y0 + dy * t + ny * w;
+      B.line(px, py, qx, qy, i < 4 ? 2 : 1, METAL[6]);
+      px = qx;
+      py = qy;
+    }
+  }
+  function drawKnight(r, x, y, f2, p) {
     x = Math.round(x);
     y = Math.round(y);
+    const R7 = p.flash > 0 ? RIG_FLASH : RIG, q = R7.pose, B = r.batch;
     const run = p.state === "run", air = p.state === "jump" || p.state === "fall", dash = p.state === "dash";
-    const ph = p.run * TAU26, bob = run && Math.sin(ph * 2) > 0.3 ? 1 : 0;
-    const yb = y - bob + (p.state === "land" ? 1 : 0);
-    B.style({ z: Z.HERO, occ: 0, emis: 0, outline: p.flash > 0 ? 15263984 : OUT4, shade: "round" });
-    const sw = run ? Math.sin(ph) * 5 : air ? p.vy < 0 ? -3 : 2 : dash ? -5 : 0;
-    B.capsule(X(-2), yb - 11, X(-2 - sw * 0.7), y - 2, 2, 1.5, IRON[1]);
-    B.capsule(X(2), yb - 11, X(2 + sw * 0.7), y - 2 - (air ? 2 : 0), 2, 1.5, IRON[2]);
-    B.rect(Math.round(X(-2 - sw * 0.7)) - 2, y - 2, 4, 2, IRON[0]);
-    B.rect(Math.round(X(2 + sw * 0.7)) - 2, y - 2 - (air ? 2 : 0), 4, 2, IRON[1]);
-    const fl2 = Math.min(10, Math.abs(p.vx) / 22) + (dash ? 6 : 0), flap = Math.round(Math.sin(p.t * 9) * 1.5);
-    B.tri(X(-3), yb - 22, X(-9 - fl2), yb - 7 + flap - (air && p.vy > 0 ? 6 : 0), X(3), yb - 8, CLOAK[1]);
-    B.poly([[X(-5), yb - 23], [X(5), yb - 23], [X(7), yb - 9], [X(-6), yb - 9]], CLOAK[2]);
-    B.rect(Math.min(X(-5), X(6)), yb - 14, 11, 2, IRON[1]);
-    B.circle(X(1), yb - 26, 5, CLOAK[2]);
-    B.tri(X(-3), yb - 30, X(-8), yb - 22, X(0), yb - 24, CLOAK[1]);
-    B.style({ outline: null });
-    B.rect(f2 > 0 ? x + 2 : x - 5, yb - 27, 3, 4, SKIN[1]);
-    B.pixel(f2 > 0 ? x + 4 : x - 5, yb - 26, SKIN[3]);
-    B.style({ outline: p.flash > 0 ? 15263984 : OUT4 });
-    const lx = X(-8), ly = yb - 12 + Math.round(Math.sin(p.t * 3 + p.run) * 1);
-    B.line(X(-4), yb - 20, lx, ly - 4, 2, CLOAK[1]);
-    B.rect(lx - 2, ly - 3, 5, 7, IRON[2]);
-    B.rect(lx - 1, ly - 5, 3, 2, IRON[3]);
-    B.style({ emis: 130, outline: null }).rect(lx - 1, ly - 2, 3, 4, WARM[6]);
-    B.style({ emis: 0, outline: p.flash > 0 ? 15263984 : OUT4 });
-    const hx = X(5), hy = yb - 16;
-    if (p.state === "attack" && p.aim === 0) {
-      const k = Math.min(1, p.prog * 2.5);
-      const a0 = p.swing ? -1.2 : 1, a1 = p.swing ? 0.5 : -0.6, a = a0 + (a1 - a0) * k;
-      const ex = hx + Math.cos(a) * 18 * f2, ey = hy + Math.sin(a) * 18;
-      B.line(X(2), yb - 20, hx, hy, 2, CLOAK[2]);
-      B.style({ outline: null }).line(hx, hy, ex, ey, 2, STONE[9]);
-    } else if (p.state === "attack" && p.aim < 0) {
-      B.line(X(1), yb - 20, X(3), yb - 30, 2, CLOAK[2]);
-      B.style({ outline: null }).line(X(3), yb - 30, X(4), yb - 46, 2, STONE[9]);
-    } else if (p.state === "attack" && p.aim > 0) {
-      B.line(X(1), yb - 18, X(2), yb - 8, 2, CLOAK[2]);
-      B.style({ outline: null }).line(X(2), yb - 8, X(3), yb + 10, 2, STONE[9]);
-    } else {
-      B.line(X(2), yb - 20, hx, hy + 2, 2, CLOAK[2]);
-      B.style({ outline: null }).line(hx, hy + 2, X(dash ? -10 : 15), dash ? hy + 2 : yb - 6, 2, STONE[8]);
+    const attack = p.state === "attack";
+    q.yaw = NaN;
+    q.turn = f2;
+    q.dx = 0;
+    q.crouch = 0;
+    q.air = 0;
+    q.toe = 0;
+    q.feet.fill(NaN);
+    q.hands.fill(NaN);
+    q.bow = 0;
+    q.lean = 0;
+    q.bob = 0;
+    q.breath = 0;
+    flow = 0;
+    lift = 0;
+    flowT = p.t;
+    bladeDrop = 0.85;
+    bladeDir = 1;
+    slung = false;
+    q.hands[2] = -0.22 * KH;
+    q.hands[3] = 0.4 * KH + Math.round(Math.sin(p.t * 3 + p.run));
+    if (run || dash) {
+      const s = dash ? 0.62 : (p.run * 22 / RUN_CYCLE_PX % 1 + 1) % 1;
+      q.legs = "stand";
+      q.stride = 0;
+      runFoot(q, 0, s, KH);
+      runFoot(q, 1, (s + 0.5) % 1, KH);
+      const st = s % 0.5 / 0.5;
+      q.crouch = st < RUN_STANCE * 2 && Math.abs(st - RUN_STANCE) < 0.22 ? 1 : 0;
+      q.bow = dash ? 0.18 : 0.1;
+      q.lean = dash ? 0.2 : 0.08;
+      const pump = Math.sin(TAU26 * s);
+      q.hands[0] = 0.08 * KH + pump * 0.05 * KH;
+      q.hands[1] = 0.5 * KH + Math.max(0, pump) * 0.04 * KH;
+      q.hands[2] = 0.18 * KH - pump * 0.05 * KH;
+      q.hands[3] = 0.62 * KH + Math.max(0, -pump) * 0.04 * KH;
+      flow = (dash ? 0.3 : 0.2) * KH;
+      lift = flow * 1.1;
+      slung = true;
+    } else if (air) {
+      q.legs = "stand";
+      q.stride = 0;
+      q.toe = 0.5;
+      const a = p.vy < 0 ? 0.5 * (1 - Math.min(1, -p.vy / tune.jump_speed)) : 0.5 + 0.5 * Math.min(1, p.vy / tune.max_fall);
+      applyKey(q, airKey(a));
+      slung = true;
+    } else if (p.state === "land") {
+      const k = Math.min(1, Math.max(0, (p.land ?? 0) / LAND_T));
+      q.legs = "stand";
+      q.stride = 0;
+      applyKey(q, LAND_KEY);
+      slung = true;
+      for (let j = 0; j < 4; j++) q.feet[j] = Math.round(q.feet[j] * (0.4 + 0.6 * k));
+      q.bow *= k;
+      q.lean *= k;
+      lift *= k;
+      flow *= k;
+      q.hands[2] = q.hands[2] * k + -0.22 * KH * (1 - k);
+      q.hands[3] = q.hands[3] * k + 0.4 * KH * (1 - k);
+      q.crouch = Math.round(LAND_CROUCH * k);
+    } else if (!run && !dash) {
+      q.legs = "stand";
+      q.stride = 0;
+      q.breath = Math.sin(p.t * 2);
+      slung = !attack;
     }
-    B.style({ outline: null, shade: "flat" });
+    let ex = 0, ey = 0;
+    if (attack) {
+      if (p.aim === 0) {
+        const k = Math.min(1, p.prog * 2.5), a0 = p.swing ? 1.2 : -1, a1 = p.swing ? -0.5 : 0.6, a = a0 + (a1 - a0) * k;
+        q.hands[0] = 0.3 * KH;
+        q.hands[1] = 0.55 * KH + Math.sin(a) * 4;
+        ex = Math.cos(a) * 18;
+        ey = Math.sin(a) * 18;
+      } else if (p.aim < 0) {
+        q.hands[0] = 0.1 * KH;
+        q.hands[1] = 0.95 * KH;
+        ex = 1;
+        ey = 17;
+      } else {
+        q.hands[0] = 0.1 * KH;
+        q.hands[1] = 0.25 * KH;
+        ex = 1;
+        ey = -17;
+      }
+    }
+    restBlade = !attack && !slung;
+    R7.build();
+    R7.draw(r, x, y);
+    B.style({ z: Z.HERO - 4e-3, occ: 0, emis: 0, outline: null, shade: "flat" });
+    for (let k = 0; k < HOLE_PX.length; k += 2) B.rect(x + HOLE_PX[k], y + HOLE_PX[k + 1], 1, 1, 0);
+    const J = R7.J, A = [0, 0];
+    if (attack) {
+      R7.at(J.handU[0], J.handV[0], A);
+      const hx = x + A[0], hy = y + A[1];
+      B.style({ outline: null, z: Z.HERO - 6e-3 });
+      wavyBlade(B, hx, hy, hx + ex * f2, hy - ey);
+    }
+    const belt = run || dash;
+    if (belt) R7.at(J.hipU - 0.12 * KH, J.hipV + 0.06 * KH, A);
+    else R7.at(J.handU[1], J.handV[1], A);
+    const sway = belt ? Math.round(Math.sin(TAU26 * p.run * 22 / RUN_CYCLE_PX * 2) * 1) - 1 : 0;
+    const lx = Math.round(x + A[0]) + sway * f2, ly = Math.round(y + A[1]) + (belt ? 6 : 4);
+    B.style({ z: Z.HERO + 3e-3, outline: p.flash > 0 ? FLASH : OUT4 });
+    B.line(belt ? lx - sway * f2 : lx, ly - 7, lx, ly - 4, 1, ROPE[1]);
+    B.rect(lx - 2, ly - 3, 5, 7, METAL[1]);
+    B.rect(lx - 1, ly - 5, 3, 2, METAL[2]);
+    B.style({ emis: 130, outline: null }).rect(lx - 1, ly - 2, 3, 4, WARM[6]);
+    B.style({ emis: 0, outline: null, shade: "flat" });
     return { lx, ly };
   }
+
+  // prototypes/pale-sanctuary/src/view/figures.js
+  var OUT5 = 460811;
+  var TAU27 = Math.PI * 2;
   function drawAcolyte(r, e, t) {
     const B = r.batch, b = e.body, f2 = e.face, x = Math.round(b.x), y = Math.round(b.y), X = (d) => x + d * f2;
-    B.style({ z: Z.ACTOR, occ: 0, emis: 0, outline: e.flash > 0 ? 15790320 : OUT4, shade: "round" });
+    B.style({ z: Z.ACTOR, occ: 0, emis: 0, outline: e.flash > 0 ? 15790320 : OUT5, shade: "round" });
     const step = e.state === "patrol" || e.state === "chase" ? Math.round(Math.sin(t * (e.state === "chase" ? 12 : 7)) * 1) : 0;
     const lean = e.state === "windup" ? -2 : e.state === "slash" ? 4 : e.state === "chase" ? 2 : 0;
     B.poly([[X(-4 + lean), y - 24], [X(4 + lean), y - 24], [X(8 + step), y], [X(-8 - step), y]], LINEN[2]);
@@ -25253,7 +27289,7 @@ ${rows}${b.warnings.length ? `
     B.rect(Math.min(X(-6), X(6)), y - 14, 12, 2, LINEN[0]);
     B.circle(X(1 + lean), y - 26, 4, LINEN[2]);
     B.style({ outline: null }).rect(Math.min(X(lean - 1), X(lean + 4)), y - 27, 5, 2, IRON[0]);
-    B.style({ outline: e.flash > 0 ? 15790320 : OUT4 });
+    B.style({ outline: e.flash > 0 ? 15790320 : OUT5 });
     let hx, hy, ex, ey;
     if (e.state === "windup") {
       hx = X(2 + lean);
@@ -25283,7 +27319,7 @@ ${rows}${b.warnings.length ? `
     const B = r.batch, b = e.body, f2 = e.face, x = Math.round(b.x), y = Math.round(b.y), X = (d) => x + d * f2;
     const crouch = e.state === "windup" ? 3 : 0, move = Math.abs(b.vx) > 4;
     if (e.kind !== "eyes") {
-      B.style({ z: Z.ACTOR + 0.01, occ: 0, emis: 0, outline: e.flash > 0 ? 15790320 : OUT4, shade: "round" });
+      B.style({ z: Z.ACTOR + 0.01, occ: 0, emis: 0, outline: e.flash > 0 ? 15790320 : OUT5, shade: "round" });
       for (let k = 0; k < 4; k++) {
         const lx = X(-8 + k * 5), ph = Math.sin(t * 16 + k * 1.7) * (move ? 3 : 0);
         B.line(lx, y - 6 + crouch, lx - 3 * f2 + ph, y - 1, 1.5, SLATE[0]);
@@ -25308,7 +27344,7 @@ ${rows}${b.warnings.length ? `
   }
   function drawWarden(r, e, t) {
     const B = r.batch, b = e.body, f2 = e.face, x = Math.round(b.x), y = Math.round(b.y), X = (d) => x + d * f2;
-    const out2 = e.flash > 0 ? 15790320 : OUT4;
+    const out2 = e.flash > 0 ? 15790320 : OUT5;
     B.style({ z: Z.ACTOR, occ: 0, emis: 0, outline: out2, shade: "round" });
     const step = e.state === "walk" ? Math.round(Math.sin(t * 6) * 2) : 0;
     const open2 = e.state === "stun" || e.state === "slam";
@@ -25342,7 +27378,7 @@ ${rows}${b.warnings.length ? `
       }
       return null;
     }
-    const out2 = e.flash > 0 ? 16185087 : OUT4;
+    const out2 = e.flash > 0 ? 16185087 : OUT5;
     const dying = e.state === "dying", sink = dying ? Math.min(24, e.t * 10) : 0;
     const yy = y + sink;
     B.style({ z: Z.ACTOR - 5e-3, occ: 0, emis: 0, outline: out2, shade: "round" });
@@ -25392,7 +27428,7 @@ ${rows}${b.warnings.length ? `
   }
   function drawBrazier(r, z, t) {
     const B = r.batch, x = Math.round(z.x), y = Math.round(z.y);
-    B.style({ z: Z.PROP - 0.01, occ: 0, emis: 0, outline: OUT4, shade: "round" });
+    B.style({ z: Z.PROP - 0.01, occ: 0, emis: 0, outline: OUT5, shade: "round" });
     B.line(x - 6, y, x - 2, y - 12, 1.5, IRON[1]);
     B.line(x + 6, y, x + 2, y - 12, 1.5, IRON[1]);
     B.line(x, y, x, y - 12, 1.5, IRON[2]);
@@ -25406,17 +27442,17 @@ ${rows}${b.warnings.length ? `
     }
     const flick = z.flicker > 0 ? Math.sin(t * 40) > 0 ? 0.4 : 1 : 1;
     B.style({ emis: Math.round(120 * flick) });
-    const h1 = 7 + Math.round(Math.sin(t * 13 + x) * 2), h2 = 5 + Math.round(Math.sin(t * 17 + x * 0.3) * 2);
-    B.tri(x - 6, y - 18, x + 1, y - 18, x - 3, y - 18 - h1, WARM[5]);
+    const h12 = 7 + Math.round(Math.sin(t * 13 + x) * 2), h2 = 5 + Math.round(Math.sin(t * 17 + x * 0.3) * 2);
+    B.tri(x - 6, y - 18, x + 1, y - 18, x - 3, y - 18 - h12, WARM[5]);
     B.tri(x - 1, y - 18, x + 6, y - 18, x + 3, y - 18 - h2, WARM[5]);
-    B.tri(x - 3, y - 18, x + 3, y - 18, x, y - 18 - Math.round(h1 * 0.6), WARM[7]);
+    B.tri(x - 3, y - 18, x + 3, y - 18, x, y - 18 - Math.round(h12 * 0.6), WARM[7]);
     B.style({ emis: 0, shade: "flat" });
   }
   function drawRelic(r, p, t, open2, taken) {
     const B = r.batch, x = p.x, y = p.y;
     if (!taken) {
       const bob = Math.round(Math.sin(t * 2.5) * 2);
-      B.style({ z: Z.PROP - 0.02, occ: 0, emis: 60, outline: OUT4, shade: "round" });
+      B.style({ z: Z.PROP - 0.02, occ: 0, emis: 60, outline: OUT5, shade: "round" });
       B.poly([[x - 4, y - 22 + bob], [x + 4, y - 22 + bob], [x + 6, y - 12 + bob], [x - 6, y - 12 + bob]], BELL[4]);
       B.circle(x, y - 23 + bob, 2, BELL[4]);
       B.style({ emis: 0, outline: null, shade: "flat" });
@@ -25424,7 +27460,7 @@ ${rows}${b.warnings.length ? `
       if (t * 1.7 % 2 < 0.3) r.fx.star(x + 3, y - 18 + bob, 3, 16773312, 0.8);
     }
     if (!open2) {
-      B.style({ z: Z.PROP - 0.04, occ: 0, outline: OUT4, shade: "flat" });
+      B.style({ z: Z.PROP - 0.04, occ: 0, outline: OUT5, shade: "flat" });
       for (let k = -12; k <= 12; k += 4) B.rect(x + k, y - 34, 2, 34, IRON[2]);
       B.rect(x - 14, y - 34, 28, 2, IRON[3]);
     }
@@ -25432,14 +27468,14 @@ ${rows}${b.warnings.length ? `
   function drawGate(r, closed, t) {
     if (!closed) return;
     const B = r.batch;
-    B.style({ z: Z.PROP - 0.03, occ: 255, outline: OUT4, shade: "flat" });
+    B.style({ z: Z.PROP - 0.03, occ: 255, outline: OUT5, shade: "flat" });
     for (let k = 2; k < 32; k += 6) B.rect(k, 14 * 16, 3, 80, IRON[2]);
     for (let yy = 14 * 16 + 8; yy < 19 * 16; yy += 18) B.rect(0, yy, 32, 2, IRON[3]);
     B.style({ occ: 0 });
   }
   function drawNote(r, p, t, read) {
     const B = r.batch;
-    B.style({ z: Z.PROP - 0.02, occ: 0, outline: OUT4, shade: "flat" });
+    B.style({ z: Z.PROP - 0.02, occ: 0, outline: OUT5, shade: "flat" });
     B.rect(p.x - 4, p.y - 9, 8, 9, LINEN[3]);
     B.style({ outline: null }).rect(p.x - 2, p.y - 7, 4, 1, LINEN[1]).rect(p.x - 2, p.y - 5, 3, 1, LINEN[1]);
     if (!read) {
@@ -25450,7 +27486,7 @@ ${rows}${b.warnings.length ? `
   function drawDoorBar(r, p, open2) {
     if (open2 || p.side !== "near") return;
     const B = r.batch;
-    B.style({ z: Z.WALL - 0.08, occ: 0, outline: OUT4, shade: "round" });
+    B.style({ z: Z.WALL - 0.08, occ: 0, outline: OUT5, shade: "round" });
     B.rect(p.x - 15, p.y - 24, 30, 4, BELL[2]);
     B.rect(p.x - 17, p.y - 26, 3, 8, IRON[2]);
     B.rect(p.x + 14, p.y - 26, 3, 8, IRON[2]);
@@ -25459,7 +27495,7 @@ ${rows}${b.warnings.length ? `
   function drawGreatBell(r, x, y, t, swing2, silent) {
     const B = r.batch, a = swing2 * Math.sin(t * 3);
     const bx = Math.round(x + a * 10), by = y;
-    B.style({ z: Z.WALL - 0.06, occ: 0, outline: OUT4, shade: "round" });
+    B.style({ z: Z.WALL - 0.06, occ: 0, outline: OUT5, shade: "round" });
     B.line(x, 32, bx, by - 22, 2, IRON[1]);
     B.poly([[bx - 10, by - 22], [bx + 10, by - 22], [bx + 18, by + 6], [bx - 18, by + 6]], silent ? BELL[2] : BELL[3]);
     B.circle(bx, by - 22, 10, silent ? BELL[2] : BELL[3]);
@@ -25467,7 +27503,7 @@ ${rows}${b.warnings.length ? `
     B.style({ shade: "flat", outline: null });
   }
 
-  // src/view/sound.js
+  // prototypes/pale-sanctuary/src/view/sound.js
   var ac = (
     /** @type {AudioContext | null} */
     null
@@ -25681,7 +27717,7 @@ ${rows}${b.warnings.length ? `
     }
   }
 
-  // src/main.js
+  // prototypes/pale-sanctuary/src/main.js
   var W2 = 640;
   var H2 = 360;
   var params = new URLSearchParams(location.search);
@@ -26014,7 +28050,7 @@ ${rows}${b.warnings.length ? `
     }
     if (!blink && !(h.state === "dead" && h.deadT > 0.6)) {
       const prog = h.attackT > 0 ? 1 - h.attackT / tune.attack_time : 0;
-      lanternPos = drawHero(r, hb.x, hb.y, h.face, { state: h.landT > 0 && h.state === "idle" ? "land" : h.state, t, run: h.runPhase, vx: hb.vx, vy: hb.vy, aim: h.aim, swing: h.swing, prog, flash: heroFlash });
+      lanternPos = drawKnight(r, hb.x, hb.y, h.face, { state: h.landT > 0 && h.state === "idle" ? "land" : h.state, t, run: h.runPhase, vx: hb.vx, vy: hb.vy, aim: h.aim, swing: h.swing, prog, flash: heroFlash, land: h.landT });
     } else lanternPos = { lx: hb.x - 8 * h.face, ly: hb.y - 12 };
     if (h.state !== "dead" || h.deadT < 0.9) {
       r.addLight({ x: lanternPos.lx, y: lanternPos.ly, color: LAMP_LIGHT, intensity: tune.lantern_intensity * (0.96 + Math.sin(t * 7) * 0.04), radius: tune.lantern_radius * (h.state === "dead" ? Math.max(0, 1 - h.deadT) : 1), kind: "point", important: true, name: "lantern" });
@@ -26196,7 +28232,7 @@ ${rows}${b.warnings.length ? `
       render(r) {
         const t = r.time;
         for (const f2 of FIGS2) r.addLight({ x: f2.x - 10, y: 230, color: LAMP_LIGHT, intensity: 1.3, radius: 120, kind: "point", name: f2.name });
-        drawHero(r, 70, 304, 1, { state: "idle", t, run: 0, vx: 0, vy: 0, aim: 0, swing: 0, prog: 0, flash: 0 });
+        drawKnight(r, 70, 304, 1, { state: "idle", t, run: 0, vx: 0, vy: 0, aim: 0, swing: 0, prog: 0, flash: 0 });
         drawAcolyte(r, ac2, t);
         drawCrawler(r, cr, t);
         drawWarden(r, wa, t);
