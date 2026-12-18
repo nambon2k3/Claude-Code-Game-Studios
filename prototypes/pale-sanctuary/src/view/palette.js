@@ -23,18 +23,24 @@ export const UNDER = rampFrom([0x050505, 0x161616, 0x2a2a2a, 0x404040, 0x5a5a5a]
 export const KCLOTH = rampFrom([0x0a0908, 0x1f1c19, 0x35302b, 0x4e4840, 0x6c655a], 5);
 export const ROPE = rampFrom([0x14110e, 0x332c24, 0x5a4f42, 0x887c6c], 4);
 export const BELL = rampFrom([0x1c140a, 0x5a4220, 0x9a7a40, 0xd4b878], 6);                // old bronze
+// the Forsaken Beast (refer/enemy/The Forsaken Beast): from its sheet's swatches. The sheet's bone is a neutral grey-white
+// (to (179, 165, 159)), never the robes' cream; it is set a little cool here because the Beast is only ever seen by the
+// lantern and braziers (warm), which bring it back to the sheet's neutral grey instead of tan. The hide and mantle are
+// the sheet's charcoal near-black, set a touch cool for the same reason (never iron's blue, never brown)
+export const BONE = rampFrom([0x1a1a1d, 0x37363b, 0x605e65, 0x8e8c94, 0xbdbbc2], 6);
+export const HIDE = rampFrom([0x0d0d0f, 0x18181b, 0x26252a, 0x36353b, 0x4b4a51], 5);
 
 /** linear light colours: the lantern and braziers, the moon */
 export const LAMP_LIGHT = [1.0, 0.68, 0.36];
 export const MOON_LIGHT = [0.46, 0.56, 0.86];
 export const BOSS_LIGHT = [0.62, 0.52, 1.0];
 
-const lit = mixRamps([STONE, LINEN, CLOAK, IRON, SKIN, METAL, UNDER, KCLOTH, ROPE], [LAMP_LIGHT], { steps: 6, levels: 8 });
+const lit = mixRamps([STONE, LINEN, CLOAK, IRON, SKIN, METAL, UNDER, KCLOTH, ROPE, BONE, HIDE], [LAMP_LIGHT], { steps: 6, levels: 8 });
 const moon = mixRamps([STONE, SLATE], [MOON_LIGHT], { steps: 4, levels: 6 });
 const violet = mixRamps([STONE, LINEN], [BOSS_LIGHT], { steps: 4, levels: 6 });
 
 /** The palette name the light env uses. */
 export const PALETTE = 'sanctuary';
 registerPalette(PALETTE, buildPalette({
-  ramps: [STONE, SLATE, WARM, THREAT, CLOAK, SKIN, IRON, LINEN, THORN, BELL, METAL, UNDER, KCLOTH, ROPE, ...lit, ...moon, ...violet],
+  ramps: [STONE, SLATE, WARM, THREAT, CLOAK, SKIN, IRON, LINEN, THORN, BELL, METAL, UNDER, KCLOTH, ROPE, BONE, HIDE, ...lit, ...moon, ...violet],
 }));

@@ -2,8 +2,8 @@
 // Question: Do lantern-bound exploration and the blade fight feel tense and great for one short session, and does the dash gate make the map open up?
 // Date: 2026-12-14
 //
-// Enemy state machines: Hushed Acolyte, Shadow-crawler (and the watching eyes), Bell-Warden (elite),
-// and the Blessed Host, the Warden of the Pale Bell (boss, two phases). Plain data + update functions.
+// Enemy state machines: Hushed Acolyte, Shadow-crawler (and the watching eyes), Bell-Warden (elite), the Forsaken
+// Beast, and the Blessed Host, the Hollow Warden (boss, two phases). Plain data + update functions.
 // Godot port: one script per enemy with a `match state:` block; `ctx` is the room's API.
 //
 // PROPOSED: names, behaviours and the boss's phases are slice proposals, not canon.
@@ -32,7 +32,30 @@ export function createCrawler(x, y, passive = false) {
 }
 /** The Bell-Warden (elite) at (x, y). */
 export function createWarden(x, y, id) { return base('warden', x, y, 12, 40, tune.warden_hp, { id, state: 'idle', bashCd: 0 }); }
-/** The Blessed Host, Warden of the Pale Bell, at (x, y). */
+/** The Forsaken Beast at (x, y): a hunched clawed prowler (refer/enemy/The Forsaken Beast). PROPOSED. */
+export function createBeast(x, y) { return base('beast', x, y, 9, 26, tune.beast_hp, { state: 'idle', walkD: 0 }); }
+
+/** The share of the swipe (0..1 of beast_swipe) in which the claw box is live: the claw passes in front from the
+ * sheet's F4 (the low lunge) to F6 (the crescent). The drawn keys (view/beast.js) sit at 0.2, 0.55 and 0.85. */
+export const BEAST_HIT = [0.15, 0.85];
+/** The box the Beast's claw sweeps in its swipe, world px: in front of it, from the ground to above its head.
+ * @param {any} e */
+export function beastClawBox(e) {
+  const b = e.body, w = tune.beast_claw_w;
+  return { x: e.face > 0 ? b.x + 2 : b.x - 2 - w, y: b.y - tune.beast_claw_h, w, h: tune.beast_claw_h, dmg: 1 };
+}
+
+/** The boss's attack boxes, world px (the numbers of the slice's first boss, kept as they were tested). The view's
+ * QA checks the spear tip against these same functions. @param {any} e */
+export const bossSweepBox = (e) => { const b = e.body; return { x: e.face > 0 ? b.x - 6 : b.x - 82, y: b.y - 46, w: 88, h: 44, dmg: 1 }; };
+/** @param {any} e */
+export const bossLandBox = (e) => { const b = e.body; return { x: b.x - 30, y: b.y - 20, w: 60, h: 20, dmg: 1 }; };
+/** @param {any} e */
+export const bossStrikeBox = (e) => { const b = e.body; return { x: e.face > 0 ? b.x - 4 : b.x - 76, y: b.y - 48, w: 80, h: 46, dmg: 1 }; };
+/** while each box is live, s from the start of its state */
+export const BOSS_LIVE = { sweep: 0.16, land: 0.1, strike: 0.2 };
+
+/** The Blessed Host, the Hollow Warden (refer/enemy/boss_The Hollow Warden), at (x, y). */
 export function createBoss(x, y, id) {
   return base('boss', x, y, 13, 54, tune.boss_hp, { id, state: 'wait', phase: 1, snuffT: 0, snuffing: /** @type {any} */ (null), spot: x, rest: 0.6, vyAir: 0 });
 }
@@ -56,13 +79,16 @@ export function damageEnemy(e, dmg, fromX, aim) {
   }
   if (e.kind === 'boss' && (e.state === 'roar' || e.state === 'wait' || e.state === 'intro')) return 'blocked';
   e.hp -= dmg; e.flash = tune.flash_time;
-  const kb = e.kind === 'boss' ? 0.25 : e.kind === 'warden' ? 0.4 : 1;
+  // the Beast does not flinch in its wind-up or swipe (it is pushed less, and keeps coming)
+  const armour = e.kind === 'beast' && (e.state === 'windup' || e.state === 'swipe');
+  const kb = e.kind === 'boss' ? 0.25 : e.kind === 'warden' ? 0.4 : e.kind === 'beast' ? (armour ? 0.25 : 0.6) : 1;
   e.body.vx = -sign(fromX - e.body.x) * tune.enemy_knockback * kb; e.kbT = e.kind === 'boss' ? 0.06 : 0.14;
   if (e.kind === 'acolyte' && e.state === 'patrol') { e.state = 'chase'; e.t = 0; }
   if (e.hp <= 0) {
-    if (e.kind === 'boss') { e.state = 'dying'; e.t = 0; e.attack = null; e.tangible = false; e.hp = 0; return 'kill'; }
+    if (e.kind === 'boss' || e.kind === 'beast') { e.state = 'dying'; e.t = 0; e.attack = null; e.tangible = false; e.hp = 0; e.contact = 0; return 'kill'; }
     e.dead = true; return 'kill';
   }
+  if (e.kind === 'beast' && !armour) { e.state = 'hurt'; e.t = 0; }
   return 'hit';
 }
 
@@ -73,6 +99,7 @@ export function updateEnemy(e, ctx, dt) {
   if (e.kind === 'acolyte') acolyte(e, ctx, dt);
   else if (e.kind === 'crawler' || e.kind === 'eyes') crawler(e, ctx, dt);
   else if (e.kind === 'warden') warden(e, ctx, dt);
+  else if (e.kind === 'beast') beast(e, ctx, dt);
   else if (e.kind === 'boss') boss(e, ctx, dt);
 }
 
@@ -225,8 +252,55 @@ function warden(e, ctx, dt) {
   physics(e, ctx, dt, vx);
 }
 
+// ---- The Forsaken Beast: prowls toward you; rears up (the socket kindles), a rising claw swipe with a short
+// lunge, then a long crouch open to a punish. Flinches when hit, except in the wind-up and the swipe.
+function beast(e, ctx, dt) {
+  const h = ctx.hero.body, b = e.body, dx = h.x - b.x, adx = Math.abs(dx), ady = Math.abs(h.y - b.y);
+  const alive = ctx.hero.state !== 'dead';
+  const go = (s) => { e.state = s; e.t = 0; };
+  e.clock = (e.clock ?? 0) + dt;                         // the view animates and eases on this sim clock
+  let vx = 0;
+  switch (e.state) {
+    case 'idle':
+      if (alive && e.t > 0.3 && adx < tune.beast_sight && ady < 60) { go('walk'); ctx.emit('notice', { x: b.x, y: b.y - b.h }); }
+      break;
+    case 'walk':
+      if (!alive || adx > tune.beast_sight * 1.6) { go('idle'); break; }
+      e.face = sign(dx);
+      if (adx < tune.beast_reach && ady < 40) { go('windup'); ctx.emit('windup', { x: b.x, y: b.y - b.h, heavy: true }); break; }
+      vx = blocked(e, ctx, e.face) ? 0 : e.face * tune.beast_speed;
+      break;
+    case 'windup':
+      if (e.t >= tune.beast_windup) { go('swipe'); ctx.emit('enemySlash', { x: b.x, y: b.y }); }
+      break;
+    case 'swipe': {
+      const s = e.t / tune.beast_swipe;
+      if (s < 0.5 && !blocked(e, ctx, e.face)) vx = e.face * tune.beast_lunge * (1 - 2 * s);
+      if (s >= BEAST_HIT[0] && s <= BEAST_HIT[1]) e.attack = beastClawBox(e);
+      if (s >= 1) go('recover');
+      break;
+    }
+    case 'recover':
+      if (e.t >= tune.beast_recover) go(alive ? 'walk' : 'idle');
+      break;
+    case 'hurt':
+      if (e.t >= tune.beast_hurt) go(alive ? 'walk' : 'idle');
+      break;
+    case 'dying':
+      e.tangible = false;
+      if (e.t >= tune.beast_death + tune.beast_corpse && !e.dead) { e.dead = true; ctx.emit('dissolve', { x: b.x, y: b.y }); }
+      break;
+  }
+  e.contact = 0;
+  const x0 = b.x;
+  physics(e, ctx, dt, vx);
+  // the walk cycle runs on the ground actually covered, so a planted foot never slides (and a blocked walk stands)
+  if (e.state === 'walk') e.walkD += Math.abs(b.x - x0) * (e.kbT > 0 ? 0 : 1);
+}
+
 // ---- The Blessed Host: phase 1 in a lit belfry; phase 2 snuffs the light and strikes from the dark --
 function boss(e, ctx, dt) {
+  e.clock = (e.clock ?? 0) + dt;                         // the view animates and eases on this sim clock
   const h = ctx.hero.body, b = e.body, dx = h.x - b.x, adx = Math.abs(dx);
   const alive = ctx.hero.state !== 'dead';
   let vx = 0, float = false; e.contact = 0;
@@ -255,7 +329,7 @@ function boss(e, ctx, dt) {
       break;
     case 'sweep':
       vx = e.face * 110 * Math.max(0, 1 - e.t / 0.25);
-      if (e.t < 0.16) e.attack = { x: e.face > 0 ? b.x - 6 : b.x - 82, y: b.y - 46, w: 88, h: 44, dmg: 1 };
+      if (e.t < BOSS_LIVE.sweep) e.attack = bossSweepBox(e);
       if (e.t >= 0.3) { go('idle'); e.rest = tune.boss_rest; }
       break;
     case 'leapWind':
@@ -272,7 +346,7 @@ function boss(e, ctx, dt) {
       }
       break;
     case 'land':
-      if (e.t < 0.1) e.attack = { x: b.x - 30, y: b.y - 20, w: 60, h: 20, dmg: 1 };
+      if (e.t < BOSS_LIVE.land) e.attack = bossLandBox(e);
       if (e.t >= 0.6) { go('idle'); e.rest = tune.boss_rest * 0.7; }
       break;
     case 'tollWind':
@@ -317,7 +391,7 @@ function boss(e, ctx, dt) {
       break;
     case 'strike':
       vx = e.face * 300 * Math.max(0, 1 - e.t / 0.26); e.contact = 1;
-      if (e.t < 0.2) e.attack = { x: e.face > 0 ? b.x - 4 : b.x - 76, y: b.y - 48, w: 80, h: 46, dmg: 1 };
+      if (e.t < BOSS_LIVE.strike) e.attack = bossStrikeBox(e);
       if (e.t >= 0.3) go('fadeOut');
       break;
     case 'fadeOut':
@@ -356,5 +430,8 @@ function boss(e, ctx, dt) {
   if (e.state === 'leap') {
     if (e.kbT > 0) e.kbT = 0;
   }
+  const x0 = e.body.x;
   physics(e, ctx, dt, vx, { float });
+  // the walk cycle runs on ground actually covered (a planted foot never slides)
+  if (e.state === 'idle' && e.body.ground) e.walkD = (e.walkD ?? 0) + Math.abs(e.body.x - x0) * (e.kbT > 0 ? 0 : 1);
 }

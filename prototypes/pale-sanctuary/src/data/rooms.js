@@ -95,6 +95,7 @@ ent(R3, 'door', 5, 19, { id: 'cloister-door', side: 'near' });   // the bar is o
 ent(R3, 'brazier', 12, 19, { id: 'cloister-1' });
 ent(R3, 'crawler', 26, 19);
 ent(R3, 'brazier', 37, 19, { id: 'cloister-2' });
+ent(R3, 'beast', 33, 19);                // the Forsaken Beast prowls under the low vault (PROPOSED)
 ent(R3, 'crawler', 41, 19);
 ent(R3, 'crawler', 53, 19);
 ent(R3, 'brazier', 58, 13, { id: 'cloister-3' });

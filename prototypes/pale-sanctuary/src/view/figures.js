@@ -3,13 +3,13 @@
 // Date: 2026-12-14
 //
 // Every figure, drawn in code each frame from primitives (no sprite sheets): the hero (knight.js), the Hushed
-// Acolyte, the Shadow-crawler, the Bell-Warden and the Warden of the Pale Bell. Each has its own
-// silhouette. Albedo only: the lantern and braziers light them. Eyes and threat marks are fx, unlit,
+// Acolyte, the Shadow-crawler and the Bell-Warden (the Forsaken Beast is beast.js, the Hollow Warden hollow.js).
+// Each has its own silhouette. Albedo only: the lantern and braziers light them. Eyes and threat marks are fx, unlit,
 // so they read in the dark.
 // Godot port: these become AnimatedSprite2D / Skeleton2D art; the poses are the animation names.
 
 import { Z } from '../../vendor/pixelcore/pixelcore.js';
-import { STONE, WARM, THREAT, CLOAK, SKIN, IRON, LINEN, BELL, SLATE } from './palette.js';
+import { STONE, WARM, THREAT, IRON, LINEN, BELL, SLATE } from './palette.js';
 
 /** The hero is the knight of temp/knight-sheet: see knight.js. */
 export { drawKnight as drawHero } from './knight.js';
@@ -114,63 +114,6 @@ export function drawWarden(r, e, t) {
   r.fx.style({ lit: false, blend: 'add' });
   r.fx.rect(Math.min(X(2), X(5)), y - 42, 2, 1, THREAT[5], 0.85);
   if (e.state === 'bashWind' || e.state === 'slamWind') r.fx.star(open ? hx : X(10), open ? hy : y - 46, 3, THREAT[6], 0.9);
-}
-
-/**
- * The Warden of the Pale Bell, a Blessed Host: tall and gaunt in pale vestments, a mitre-hood with no
- * face, a caged violet lantern on a staff; below the waist the robe frays into shadow.
- * @param {any} r @param {any} e @param {number} t
- * @returns {{ lx: number, ly: number } | null} the staff lantern (phase 1 only)
- */
-export function drawBoss(r, e, t) {
-  const B = r.batch, b = e.body, f = e.face, x = Math.round(b.x), y = Math.round(b.y), X = (d) => x + d * f;
-  if (e.seen <= 0.02 && e.state === 'stalk') {
-    // only a faint pair of eyes drifting in the dark
-    r.fx.style({ lit: false, blend: 'add' });
-    if ((t * 2.3) % 2 > 0.4) { r.fx.rect(X(2), y - 46, 2, 1, THREAT[4], 0.35); r.fx.rect(X(6), y - 46, 2, 1, THREAT[4], 0.35); }
-    return null;
-  }
-  const out = e.flash > 0 ? 0xf6f6ff : OUT;
-  const dying = e.state === 'dying', sink = dying ? Math.min(24, e.t * 10) : 0;
-  const yy = y + sink;
-  B.style({ z: Z.ACTOR - 0.005, occ: 0, emis: 0, outline: out, shade: 'round' });
-  // the robe frays into shadow tendrils
-  for (let k = -2; k <= 2; k++) {
-    const sway = Math.sin(t * 3 + k) * 2;
-    B.tri(X(k * 4 - 3), yy - 16, X(k * 4 + 3), yy - 16, X(k * 5 + sway), yy, SLATE[0]);
-  }
-  const lean = e.state === 'sweepWind' || e.state === 'glint' ? -3 : e.state === 'sweep' || e.state === 'strike' ? 5 : 0;
-  // vestments: a long narrow body, a stole hanging in front
-  B.poly([[X(-7 + lean), yy - 44], [X(7 + lean), yy - 44], [X(10), yy - 14], [X(-10), yy - 14]], LINEN[3]);
-  B.rect(Math.min(X(lean + 1), X(lean + 4)), yy - 42, 3, 26, THREAT[1]);
-  // a mitre-hood, no face
-  B.poly([[X(-5 + lean), yy - 44], [X(5 + lean), yy - 44], [X(3 + lean), yy - 60], [X(-2 + lean), yy - 62]], LINEN[3]);
-  B.style({ outline: null }).poly([[X(-2 + lean), yy - 46], [X(3 + lean), yy - 46], [X(2 + lean), yy - 54], [X(-1 + lean), yy - 54]], SLATE[0]);
-  B.style({ outline: out });
-  // a crown of small bells
-  for (let k = -1; k <= 1; k++) B.circle(X(lean + k * 4), yy - 58 + Math.abs(k) * 2, 1.5, BELL[3]);
-  // the staff and its caged lantern
-  let sx, sy;
-  if (e.state === 'sweepWind' || e.state === 'tollWind' || e.state === 'glint' || e.state === 'leapWind') { sx = X(-10); sy = yy - 76; }
-  else if (e.state === 'sweep' || e.state === 'strike') { sx = X(40); sy = yy - 30; }
-  else if (e.state === 'land') { sx = X(18); sy = yy - 4; }
-  else { sx = X(14); sy = yy - 64; }
-  B.line(X(6 + lean), yy - 34, sx, sy, 2, IRON[1]);
-  const bx = Math.round(X(6 + lean) + (sx - X(6 + lean)) * 0.35), by = Math.round(yy - 34 + (sy - (yy - 34)) * 0.35);
-  B.line(bx, by, X(6 + lean), yy - 34, 2, IRON[1]);
-  B.rect(sx - 3, sy - 4, 7, 8, IRON[2]);
-  const glow = e.phase === 1 && !dying;
-  B.style({ emis: glow ? 120 : 40, outline: null }).rect(sx - 2, sy - 3, 5, 6, glow ? THREAT[5] : THREAT[2]);
-  B.style({ emis: 0, shade: 'flat' });
-  // eyes in the hood
-  r.fx.style({ lit: false, blend: 'add' });
-  const eb = e.state === 'glint' ? 1 : 0.8;
-  r.fx.rect(Math.min(X(lean), X(lean + 1)), yy - 51, 2, 1, THREAT[6], eb);
-  r.fx.rect(Math.min(X(lean + 3), X(lean + 4)), yy - 51, 2, 1, THREAT[6], eb);
-  if (e.state === 'glint') { r.fx.star(X(lean + 2), yy - 51, 4 + (e.t * 12 % 2 | 0), THREAT[6], 1); r.fx.glow(X(lean + 2), yy - 51, 10, THREAT[4], 0.45); }
-  if (e.state === 'sweepWind' || e.state === 'tollWind' || e.state === 'leapWind') r.fx.star(sx, sy, 4, THREAT[6], 0.9);
-  if (e.state === 'revealed') r.fx.ring(x, yy - 30, 22 + Math.sin(t * 10) * 2, 1, WARM[5], 0.6);
-  return glow ? { lx: sx, ly: sy } : null;
 }
 
 /**

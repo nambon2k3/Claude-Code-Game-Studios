@@ -1,0 +1,1098 @@
+{
+ "joints": [
+  {
+   "joint": "pelvis",
+   "ref": [
+    0,
+    0.46
+   ],
+   "drawn": [
+    0,
+    0.46
+   ],
+   "errPx": 0,
+   "note": "est: under the cloak and belt"
+  },
+  {
+   "joint": "hipN",
+   "ref": [
+    0.03,
+    0.45
+   ],
+   "drawn": [
+    0.03,
+    0.45
+   ],
+   "errPx": 0,
+   "note": "est: under the tabard"
+  },
+  {
+   "joint": "hipF",
+   "ref": [
+    -0.04,
+    0.45
+   ],
+   "drawn": [
+    -0.04,
+    0.45
+   ],
+   "errPx": 0,
+   "note": "est: under the cloak"
+  },
+  {
+   "joint": "kneeN",
+   "ref": [
+    0.08,
+    0.24
+   ],
+   "drawn": [
+    0.08,
+    0.24
+   ],
+   "errPx": 0,
+   "note": "knee guard"
+  },
+  {
+   "joint": "kneeF",
+   "ref": [
+    -0.1,
+    0.24
+   ],
+   "drawn": [
+    -0.091,
+    0.238
+   ],
+   "errPx": 0.65,
+   "note": "est: under the cloak"
+  },
+  {
+   "joint": "ankleN",
+   "ref": [
+    0.1,
+    0.06
+   ],
+   "drawn": [
+    0.1,
+    0.06
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "ankleF",
+   "ref": [
+    -0.15,
+    0.06
+   ],
+   "drawn": [
+    -0.15,
+    0.06
+   ],
+   "errPx": 0.03,
+   "note": ""
+  },
+  {
+   "joint": "toeN",
+   "ref": [
+    0.18,
+    0
+   ],
+   "drawn": [
+    0.18,
+    0
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "toeF",
+   "ref": [
+    -0.07,
+    0
+   ],
+   "drawn": [
+    -0.07,
+    0
+   ],
+   "errPx": 0.03,
+   "note": ""
+  },
+  {
+   "joint": "chest",
+   "ref": [
+    0.03,
+    0.6
+   ],
+   "drawn": [
+    0.03,
+    0.6
+   ],
+   "errPx": 0,
+   "note": "est: mass centre"
+  },
+  {
+   "joint": "neck",
+   "ref": [
+    0.07,
+    0.7
+   ],
+   "drawn": [
+    0.07,
+    0.7
+   ],
+   "errPx": 0,
+   "note": "est: under the hood"
+  },
+  {
+   "joint": "head",
+   "ref": [
+    0.1,
+    0.75
+   ],
+   "drawn": [
+    0.1,
+    0.75
+   ],
+   "errPx": 0,
+   "note": "mask pivot"
+  },
+  {
+   "joint": "chin",
+   "ref": [
+    0.16,
+    0.68
+   ],
+   "drawn": [
+    0.16,
+    0.68
+   ],
+   "errPx": 0,
+   "note": "mask tip"
+  },
+  {
+   "joint": "crown",
+   "ref": [
+    0.05,
+    1
+   ],
+   "drawn": [
+    0.05,
+    1
+   ],
+   "errPx": 0,
+   "note": "tallest spire"
+  },
+  {
+   "joint": "shN",
+   "ref": [
+    0.04,
+    0.65
+   ],
+   "drawn": [
+    0.04,
+    0.65
+   ],
+   "errPx": 0,
+   "note": "est: under the pauldron"
+  },
+  {
+   "joint": "shF",
+   "ref": [
+    -0.03,
+    0.66
+   ],
+   "drawn": [
+    -0.03,
+    0.66
+   ],
+   "errPx": 0,
+   "note": "est: under the cloak"
+  },
+  {
+   "joint": "elN",
+   "ref": [
+    0.07,
+    0.53
+   ],
+   "drawn": [
+    0.07,
+    0.53
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "elF",
+   "ref": [
+    -0.07,
+    0.53
+   ],
+   "drawn": [
+    -0.07,
+    0.53
+   ],
+   "errPx": 0,
+   "note": "est: under the cloak"
+  },
+  {
+   "joint": "wrN",
+   "ref": [
+    0.14,
+    0.45
+   ],
+   "drawn": [
+    0.14,
+    0.45
+   ],
+   "errPx": 0,
+   "note": "spear hand"
+  },
+  {
+   "joint": "wrF",
+   "ref": [
+    -0.05,
+    0.42
+   ],
+   "drawn": [
+    -0.05,
+    0.42
+   ],
+   "errPx": 0,
+   "note": "flail hand"
+  },
+  {
+   "joint": "spearTip",
+   "ref": [
+    0.33,
+    0.2
+   ],
+   "drawn": [
+    0.338,
+    0.184
+   ],
+   "errPx": 1.18,
+   "note": ""
+  }
+ ],
+ "maxJointErrPx": 1.18,
+ "attacks": {
+  "sweep": {
+   "liveTicks": 10,
+   "bladeMiss": [],
+   "reachMiss": [],
+   "ticks": [
+    {
+     "tick": 0,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      40.7,
+      -36.6
+     ]
+    },
+    {
+     "tick": 1,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      42.7,
+      -26.3
+     ]
+    },
+    {
+     "tick": 2,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.4,
+      -14.9
+     ]
+    },
+    {
+     "tick": 3,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.4,
+      -14.7
+     ]
+    },
+    {
+     "tick": 4,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.5,
+      -14.9
+     ]
+    },
+    {
+     "tick": 5,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.4,
+      -14.1
+     ]
+    },
+    {
+     "tick": 6,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.4,
+      -14.4
+     ]
+    },
+    {
+     "tick": 7,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.7
+     ]
+    },
+    {
+     "tick": 8,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 9,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 10,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 11,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 12,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 13,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 14,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 15,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 16,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    },
+    {
+     "tick": 17,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      43.3,
+      -13.9
+     ]
+    }
+   ]
+  },
+  "land": {
+   "liveTicks": 6,
+   "bladeMiss": [],
+   "reachMiss": [],
+   "ticks": [
+    {
+     "tick": 0,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.7,
+      0
+     ]
+    },
+    {
+     "tick": 1,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.7,
+      0
+     ]
+    },
+    {
+     "tick": 2,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.7,
+      0
+     ]
+    },
+    {
+     "tick": 3,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.7,
+      0
+     ]
+    },
+    {
+     "tick": 4,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.8,
+      0
+     ]
+    },
+    {
+     "tick": 5,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.8,
+      0
+     ]
+    },
+    {
+     "tick": 6,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.8,
+      0
+     ]
+    },
+    {
+     "tick": 7,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      17.8,
+      0
+     ]
+    },
+    {
+     "tick": 8,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18,
+      0
+     ]
+    },
+    {
+     "tick": 9,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18,
+      0
+     ]
+    },
+    {
+     "tick": 10,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18,
+      0
+     ]
+    },
+    {
+     "tick": 11,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18,
+      0
+     ]
+    },
+    {
+     "tick": 12,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18,
+      0
+     ]
+    },
+    {
+     "tick": 13,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18,
+      0
+     ]
+    },
+    {
+     "tick": 14,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18.3,
+      0
+     ]
+    },
+    {
+     "tick": 15,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18.4,
+      0
+     ]
+    },
+    {
+     "tick": 16,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18.4,
+      0
+     ]
+    },
+    {
+     "tick": 17,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      18.8,
+      0
+     ]
+    },
+    {
+     "tick": 18,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      19,
+      0
+     ]
+    },
+    {
+     "tick": 19,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      19.4,
+      0
+     ]
+    },
+    {
+     "tick": 20,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      20,
+      0
+     ]
+    },
+    {
+     "tick": 21,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      20.3,
+      0
+     ]
+    },
+    {
+     "tick": 22,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      21,
+      0
+     ]
+    },
+    {
+     "tick": 23,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      21.7,
+      0
+     ]
+    },
+    {
+     "tick": 24,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      22.1,
+      -0.1
+     ]
+    },
+    {
+     "tick": 25,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      22.3,
+      -1.5
+     ]
+    },
+    {
+     "tick": 26,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      22.5,
+      -2.9
+     ]
+    },
+    {
+     "tick": 27,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      22.7,
+      -4.3
+     ]
+    },
+    {
+     "tick": 28,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      22.9,
+      -4.7
+     ]
+    },
+    {
+     "tick": 29,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      23,
+      -6.1
+     ]
+    },
+    {
+     "tick": 30,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      23.1,
+      -6.4
+     ]
+    },
+    {
+     "tick": 31,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      23.3,
+      -7.7
+     ]
+    },
+    {
+     "tick": 32,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      23.3,
+      -8
+     ]
+    },
+    {
+     "tick": 33,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      23.4,
+      -9.2
+     ]
+    },
+    {
+     "tick": 34,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      23.4,
+      -9.6
+     ]
+    },
+    {
+     "tick": 35,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      23.3,
+      -9.8
+     ]
+    }
+   ]
+  },
+  "strike": {
+   "liveTicks": 12,
+   "bladeMiss": [],
+   "reachMiss": [],
+   "ticks": [
+    {
+     "tick": 0,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      24.1,
+      -26.6
+     ]
+    },
+    {
+     "tick": 1,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      33.8,
+      -25.5
+     ]
+    },
+    {
+     "tick": 2,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      47.2,
+      -24.3
+     ]
+    },
+    {
+     "tick": 3,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 4,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 5,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 6,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 7,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 8,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 9,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 10,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 11,
+     "live": true,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 12,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 13,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 14,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 15,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 16,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    },
+    {
+     "tick": 17,
+     "live": false,
+     "tipInBox": true,
+     "bladeInBox": true,
+     "reachInBox": true,
+     "tip": [
+      48.5,
+      -24.1
+     ]
+    }
+   ]
+  }
+ },
+ "walkSlidePx": {
+  "N": 1.4210854715202004e-14,
+  "F": 2.842170943040401e-14
+ },
+ "cyclePx": 40.8
+}

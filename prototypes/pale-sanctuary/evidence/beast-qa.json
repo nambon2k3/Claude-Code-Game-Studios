@@ -1,0 +1,474 @@
+{
+ "joints": [
+  {
+   "joint": "pelvis",
+   "ref": [
+    0.02,
+    0.48
+   ],
+   "drawn": [
+    0.02,
+    0.48
+   ],
+   "errPx": 0,
+   "note": "est: under the waist plates"
+  },
+  {
+   "joint": "hipN",
+   "ref": [
+    0.07,
+    0.46
+   ],
+   "drawn": [
+    0.07,
+    0.46
+   ],
+   "errPx": 0,
+   "note": "est: under the waist plates"
+  },
+  {
+   "joint": "hipF",
+   "ref": [
+    -0.04,
+    0.46
+   ],
+   "drawn": [
+    -0.04,
+    0.46
+   ],
+   "errPx": 0,
+   "note": "est: under the waist plates"
+  },
+  {
+   "joint": "kneeN",
+   "ref": [
+    0.22,
+    0.3
+   ],
+   "drawn": [
+    0.198,
+    0.287
+   ],
+   "errPx": 0.82,
+   "note": ""
+  },
+  {
+   "joint": "kneeF",
+   "ref": [
+    -0.14,
+    0.27
+   ],
+   "drawn": [
+    -0.118,
+    0.26
+   ],
+   "errPx": 0.78,
+   "note": "est: under the mantle"
+  },
+  {
+   "joint": "ankleN",
+   "ref": [
+    0.14,
+    0.08
+   ],
+   "drawn": [
+    0.14,
+    0.08
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "ankleF",
+   "ref": [
+    -0.25,
+    0.09
+   ],
+   "drawn": [
+    -0.25,
+    0.09
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "toeN",
+   "ref": [
+    0.31,
+    0
+   ],
+   "drawn": [
+    0.312,
+    0
+   ],
+   "errPx": 0.07,
+   "note": ""
+  },
+  {
+   "joint": "toeF",
+   "ref": [
+    -0.13,
+    0
+   ],
+   "drawn": [
+    -0.08,
+    0.005
+   ],
+   "errPx": 1.61,
+   "note": ""
+  },
+  {
+   "joint": "chest",
+   "ref": [
+    0.1,
+    0.7
+   ],
+   "drawn": [
+    0.1,
+    0.7
+   ],
+   "errPx": 0,
+   "note": "est: mass centre"
+  },
+  {
+   "joint": "neck",
+   "ref": [
+    0.2,
+    0.79
+   ],
+   "drawn": [
+    0.2,
+    0.79
+   ],
+   "errPx": 0,
+   "note": "est: under the yoke"
+  },
+  {
+   "joint": "head",
+   "ref": [
+    0.3,
+    0.78
+   ],
+   "drawn": [
+    0.3,
+    0.78
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "jaw",
+   "ref": [
+    0.4,
+    0.62
+   ],
+   "drawn": [
+    0.4,
+    0.62
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "shN",
+   "ref": [
+    0.18,
+    0.71
+   ],
+   "drawn": [
+    0.18,
+    0.71
+   ],
+   "errPx": 0,
+   "note": "est: under the yoke"
+  },
+  {
+   "joint": "shF",
+   "ref": [
+    0.02,
+    0.73
+   ],
+   "drawn": [
+    0.02,
+    0.73
+   ],
+   "errPx": 0,
+   "note": "est: under the yoke"
+  },
+  {
+   "joint": "elN",
+   "ref": [
+    0.31,
+    0.5
+   ],
+   "drawn": [
+    0.305,
+    0.5
+   ],
+   "errPx": 0.15,
+   "note": ""
+  },
+  {
+   "joint": "elF",
+   "ref": [
+    -0.14,
+    0.58
+   ],
+   "drawn": [
+    -0.144,
+    0.583
+   ],
+   "errPx": 0.15,
+   "note": ""
+  },
+  {
+   "joint": "wrN",
+   "ref": [
+    0.35,
+    0.32
+   ],
+   "drawn": [
+    0.35,
+    0.32
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "wrF",
+   "ref": [
+    -0.18,
+    0.42
+   ],
+   "drawn": [
+    -0.18,
+    0.42
+   ],
+   "errPx": 0,
+   "note": ""
+  },
+  {
+   "joint": "clawN",
+   "ref": [
+    0.4,
+    0.17
+   ],
+   "drawn": [
+    0.419,
+    0.161
+   ],
+   "errPx": 0.67,
+   "note": ""
+  },
+  {
+   "joint": "clawF",
+   "ref": [
+    -0.16,
+    0.27
+   ],
+   "drawn": [
+    -0.19,
+    0.247
+   ],
+   "errPx": 1.2,
+   "note": ""
+  }
+ ],
+ "maxJointErrPx": 1.61,
+ "swipe": [
+  {
+   "tick": 0,
+   "s": 0,
+   "live": false,
+   "clawInBox": false,
+   "claw": [
+    8.5,
+    -41.9
+   ]
+  },
+  {
+   "tick": 1,
+   "s": 0.06,
+   "live": false,
+   "clawInBox": true,
+   "claw": [
+    15.1,
+    -32.7
+   ]
+  },
+  {
+   "tick": 2,
+   "s": 0.11,
+   "live": false,
+   "clawInBox": true,
+   "claw": [
+    20.4,
+    -14.5
+   ]
+  },
+  {
+   "tick": 3,
+   "s": 0.17,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    26.8,
+    -5.2
+   ]
+  },
+  {
+   "tick": 4,
+   "s": 0.22,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    26.7,
+    -3.9
+   ]
+  },
+  {
+   "tick": 5,
+   "s": 0.28,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    27.7,
+    -6.3
+   ]
+  },
+  {
+   "tick": 6,
+   "s": 0.33,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    25.8,
+    -10.7
+   ]
+  },
+  {
+   "tick": 7,
+   "s": 0.39,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    25,
+    -19
+   ]
+  },
+  {
+   "tick": 8,
+   "s": 0.44,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    23.5,
+    -27.8
+   ]
+  },
+  {
+   "tick": 9,
+   "s": 0.5,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    19.7,
+    -35.5
+   ]
+  },
+  {
+   "tick": 10,
+   "s": 0.56,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    18.5,
+    -36.3
+   ]
+  },
+  {
+   "tick": 11,
+   "s": 0.61,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    19.9,
+    -35.3
+   ]
+  },
+  {
+   "tick": 12,
+   "s": 0.67,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    23.4,
+    -31.3
+   ]
+  },
+  {
+   "tick": 13,
+   "s": 0.72,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    25.8,
+    -24.6
+   ]
+  },
+  {
+   "tick": 14,
+   "s": 0.78,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    27.3,
+    -20.5
+   ]
+  },
+  {
+   "tick": 15,
+   "s": 0.83,
+   "live": true,
+   "clawInBox": true,
+   "claw": [
+    28.1,
+    -18.8
+   ]
+  },
+  {
+   "tick": 16,
+   "s": 0.89,
+   "live": false,
+   "clawInBox": true,
+   "claw": [
+    28.2,
+    -18.7
+   ]
+  },
+  {
+   "tick": 17,
+   "s": 0.94,
+   "live": false,
+   "clawInBox": true,
+   "claw": [
+    28.2,
+    -18.7
+   ]
+  },
+  {
+   "tick": 18,
+   "s": 1,
+   "live": false,
+   "clawInBox": true,
+   "claw": [
+    28.2,
+    -18.7
+   ]
+  }
+ ],
+ "walkSlidePx": {
+  "N": 1.4210854715202004e-14,
+  "F": 1.4210854715202004e-14
+ }
+}

@@ -82,6 +82,21 @@ window.CONFIG = {
   warden_windup: { value: 0.65, min: 0.2, max: 1.5, step: 0.05 },
   warden_slam_stun: { value: 0.95, min: 0.3, max: 2, step: 0.05 }, // s stuck after the slam: the punish window
 
+  // ---- The Forsaken Beast (PROPOSED: refer/enemy/The Forsaken Beast/style_sheet.png) ----
+  beast_hp: { value: 6, min: 1, max: 20, step: 1 },
+  beast_speed: { value: 26, min: 10, max: 80, step: 1 },          // px/s prowl (its stride is 18.6 px a cycle: ~1.4 cycles/s, the sheet's 8-frame walk at ~11 fps)
+  beast_sight: { value: 170, min: 60, max: 320, step: 5 },        // px it notices the hero
+  beast_reach: { value: 40, min: 16, max: 80, step: 2 },          // px from the hero where it starts the swipe
+  beast_windup: { value: 0.6, min: 0.25, max: 1.2, step: 0.05 },  // s rearing up (the socket kindles) before the swipe
+  beast_swipe: { value: 0.3, min: 0.15, max: 0.6, step: 0.01 },   // s of the swipe; the claw box is live from 15 % to 85 % of it
+  beast_lunge: { value: 150, min: 0, max: 320, step: 10 },        // px/s forward at the start of the swipe
+  beast_claw_w: { value: 30, min: 12, max: 50, step: 1 },         // px the claw box reaches in front
+  beast_claw_h: { value: 40, min: 16, max: 56, step: 1 },         // px the claw box reaches up from the ground
+  beast_recover: { value: 0.75, min: 0.2, max: 1.6, step: 0.05 }, // s crouched after the swipe: the punish window
+  beast_hurt: { value: 0.24, min: 0.08, max: 0.6, step: 0.02 },   // s of a flinch (not in the wind-up or swipe)
+  beast_death: { value: 1.3, min: 0.4, max: 3, step: 0.1 },       // s of the collapse
+  beast_corpse: { value: 0.6, min: 0, max: 3, step: 0.1 },        // s it lies still before it dissolves
+
   // ---- Blessed Host: Warden of the Pale Bell (boss) ----
   boss_hp: { value: 26, min: 6, max: 60, step: 1 },
   boss_phase2_at: { value: 0.5, min: 0.2, max: 0.8, step: 0.05 },  // share of hp where phase 2 begins

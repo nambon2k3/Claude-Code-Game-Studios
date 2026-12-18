@@ -2,19 +2,23 @@
 // Question: Do lantern-bound exploration and the blade fight feel tense and great for one short session, and does the dash gate make the map open up?
 // Date: 2026-12-14
 //
-// Pale Sanctuary: the app. Scenes (title, play, pause, map, results, figures), the camera, the
+// Pale Sanctuary: the app. Scenes (title, play, pause, map, results, figures, the beast and boss QA), the camera, the
 // lights, particles, the HUD, and the hooks a check drives (window.game). The rules live in sim/,
 // the art in view/, the level in data/.
 
 import { createApp, Z, font, hexToLinear } from '../vendor/pixelcore/pixelcore.js';
 import { tune } from './tune.js';
 import { ROOMS, TILE, LORE } from './data/rooms.js';
-import { createWorld, stepWorld, fadeAmount } from './sim/world.js';
+import { createWorld, stepWorld, fadeAmount, loadRoom } from './sim/world.js';
 import { attackActive } from './sim/player.js';
 import { bakeRoom } from './view/bake.js';
 import { PALETTE, LAMP_LIGHT, MOON_LIGHT, BOSS_LIGHT, WARM, THREAT, STONE, CLOAK, LINEN, IRON } from './view/palette.js';
-import { drawHero, drawAcolyte, drawCrawler, drawWarden, drawBoss, drawBrazier, drawRelic, drawGate, drawNote, drawDoorBar, drawGreatBell } from './view/figures.js';
+import { drawHero, drawAcolyte, drawCrawler, drawWarden, drawBrazier, drawRelic, drawGate, drawNote, drawDoorBar, drawGreatBell } from './view/figures.js';
 import { startAudio, setMuted, isMuted, sfx, syncVolume } from './view/sound.js';
+import { drawBeast, measureBeast, REF as BEAST_REF, BEAST_H, BEAST_CYCLE_PX } from './view/beast.js';
+import { BEAST_HIT, beastClawBox, bossSweepBox, bossLandBox, bossStrikeBox, BOSS_LIVE } from './sim/enemies.js';
+import { drawVfx } from './view/vfxsprite.js';
+import { drawHollow, measureHollow, REF as HOLLOW_REF, HOLLOW_H, HOLLOW_CYCLE_PX } from './view/hollow.js';
 
 const W = 640, H = 360;
 const params = new URLSearchParams(location.search);
@@ -226,15 +230,14 @@ function drawWorld(r) {
     if (e.kind === 'acolyte') drawAcolyte(r, e, t);
     else if (e.kind === 'crawler' || e.kind === 'eyes') drawCrawler(r, e, t);
     else if (e.kind === 'warden') drawWarden(r, e, t);
-    else if (e.kind === 'boss') { const l = drawBoss(r, e, t); if (l) r.addLight({ x: l.lx, y: l.ly, color: BOSS_LIGHT, intensity: 1.1, radius: 90, kind: 'point', name: 'boss-lantern' }); }
+    else if (e.kind === 'beast') drawBeast(r, e, t);
+    else if (e.kind === 'boss') { const l = drawHollow(r, e, t); if (l) r.addLight({ x: l.lx, y: l.ly, color: BOSS_LIGHT, intensity: 1.1, radius: 90, kind: 'point', name: 'boss-halo' }); }
   }
-  // shocks: low waves of pale force along the floor
-  r.fx.style({ lit: false, blend: 'add' });
-  for (const s of w.shocks) {
-    const a = Math.max(0, 1 - s.t / 1.1);
-    r.fx.tri(s.x - 7 * s.dir, s.y, s.x + 6 * s.dir, s.y, s.x - 2 * s.dir, s.y - 12, THREAT[5], 0.8 * a);
-    r.fx.tri(s.x - 14 * s.dir, s.y, s.x - 4 * s.dir, s.y, s.x - 9 * s.dir, s.y - 7, THREAT[3], 0.6 * a);
-  }
+  // shocks: the slam's ground wave, the sheet's Impact Effect (its solid pale shards read on the dark floor, where the
+  // Ground Shock's dark rock does not) running along the floor: shards burst up at its head and
+  // break away behind it (each eruption keeps the spot it rose on); each ~36 x 27 px,
+  // held whole for 0.16 s before it crumbles (the wave that hurts is the low 12 px at its head)
+  for (const s of w.shocks) drawShock(r.fx, s);
   // the hero
   const h = w.hero, hb = h.body;
   const blink = h.iframes > 0 && h.state !== 'dash' && h.state !== 'dead' && Math.floor(h.iframes * 14) % 2 === 0;
@@ -286,7 +289,7 @@ function drawHud(ui) {
   const boss = w.enemies.find((e) => e.kind === 'boss' && e.state !== 'wait');
   if (boss && !w.won) {
     const bw = 300, bx = (W - bw) / 2, by = 46;
-    txt(ui, 'THE WARDEN OF THE PALE BELL', W / 2, by - 11, C.threat, 'center');
+    txt(ui, 'THE HOLLOW WARDEN', W / 2, by - 11, C.threat, 'center');
     ui.rect(bx - 1, by - 1, bw + 2, 6, C.ink, 1); ui.rect(bx, by, Math.round(bw * Math.max(0, boss.hp) / boss.maxHp), 4, boss.phase === 2 ? C.threat : 0xd8d9d2, 1);
     ui.rect(bx + Math.round(bw * tune.boss_phase2_at), by - 1, 1, 6, C.ink, 1);
   }
@@ -378,13 +381,14 @@ function drawResults(ui) {
 const FIG_ROOM = { id: 'figures', name: 'figures', w: 40, h: 23, outdoor: false, tiles: new Uint8Array(40 * 23), ents: [], exits: [], world: [0, 0] };
 for (let y = 19; y < 23; y++) for (let x = 0; x < 40; x++) FIG_ROOM.tiles[y * 40 + x] = 1;
 const FIGS = [
-  { name: 'THE WANDERER', x: 70 }, { name: 'HUSHED ACOLYTE', x: 175 }, { name: 'SHADOW-CRAWLER', x: 285 },
-  { name: 'BELL-WARDEN', x: 400 }, { name: 'WARDEN OF THE PALE BELL', x: 540 },
+  { name: 'THE WANDERER', x: 50 }, { name: 'HUSHED ACOLYTE', x: 140 }, { name: 'SHADOW-CRAWLER', x: 232 },
+  { name: 'FORSAKEN BEAST', x: 322 }, { name: 'BELL-WARDEN', x: 415 }, { name: 'THE HOLLOW WARDEN', x: 548 },
 ];
 /** @param {any} app */
 function figuresScene(app) {
   const mk = (kind, x, extra = {}) => ({ kind, body: { x, y: 304, hw: 8, h: 30, vx: 0, vy: 0 }, face: -1, state: 'idle', t: 0, flash: 0, blink: 1, seen: 1, phase: 1, ...extra });
-  const ac = mk('acolyte', 175, { state: 'windup' }), cr = mk('crawler', 285, { state: 'windup' }), wa = mk('warden', 400), bo = mk('boss', 540);
+  const ac = mk('acolyte', 140, { state: 'windup' }), cr = mk('crawler', 232, { state: 'windup' }), wa = mk('warden', 415), bo = mk('boss', 548, { body: { x: 548, y: 304, hw: 13, h: 54, vx: 0, vy: 0, ground: true } });
+  const be = mk('beast', 322, { body: { x: 322, y: 304, hw: 9, h: 26, vx: 0, vy: 0 } });
   return {
     camera: { x: 0, y: 0 },
     enter() {
@@ -394,21 +398,253 @@ function figuresScene(app) {
     render(r) {
       const t = r.time;
       for (const f of FIGS) r.addLight({ x: f.x - 10, y: 230, color: LAMP_LIGHT, intensity: 1.3, radius: 120, kind: 'point', name: f.name });
-      drawHero(r, 70, 304, 1, { state: 'idle', t, run: 0, vx: 0, vy: 0, aim: 0, swing: 0, prog: 0, flash: 0 });
-      drawAcolyte(r, ac, t); drawCrawler(r, cr, t); drawWarden(r, wa, t); drawBoss(r, bo, t);
+      drawHero(r, 50, 304, 1, { state: 'idle', t, run: 0, vx: 0, vy: 0, aim: 0, swing: 0, prog: 0, flash: 0 });
+      drawAcolyte(r, ac, t); drawCrawler(r, cr, t); drawBeast(r, be, t); drawWarden(r, wa, t);
+      const l = drawHollow(r, bo, t); if (l) r.addLight({ x: l.lx, y: l.ly, color: BOSS_LIGHT, intensity: 1.1, radius: 90, kind: 'point', name: 'boss-halo' });
     },
     drawUi(ui) { for (const f of FIGS) txt(ui, f.name, f.x, 316, C.text, 'center'); txt(ui, 'FIGURES', W / 2, 20, C.text, 'center', BOLD); },
   };
 }
 
+// ---- the Beast's QA scene: ?scene=beast[&strip=states|idle|walk|attack|react][&joints=1][&boxes=1][&dark=1] ------
+// states: every state live, each on its own loop. The strips lay frames side by side as the sheet's rows do (facing
+// right, exact poses with no easing): idle 8 frames, walk 8, attack F1–F7, react = hurt and the collapse.
+const BEAST_STRIPS = {
+  states: ['REST (REF)', 'IDLE', 'WALK', 'ATTACK', 'HURT', 'DYING'],
+  idle: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `IDLE ${i + 1}`),
+  walk: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `WALK ${i + 1}`),
+  attack: ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'],
+  react: ['HURT', 'DIE .18', 'DIE .45', 'DIE .7', 'DIE 1'],
+};
+/** the beast stand-in of strip cell i at scene time t: its state and clocks */
+function beastCell(kind, i, t, e) {
+  e.state = 'idle'; e.t = 0; e.walkD = 0; e.flash = 0; e.body.vx = 0;
+  const W = tune.beast_windup, S = tune.beast_swipe, Rc = tune.beast_recover;
+  if (kind === 'states') {
+    if (i === 0) e.state = 'ref';
+    else if (i === 2) { e.state = 'walk'; e.t = t; e.walkD = t * tune.beast_speed; e.body.vx = tune.beast_speed; }
+    else if (i === 3) {                                        // wind-up, swipe, recover, a breath of idle
+      const c = t % (W + S + Rc + 0.8);
+      if (c < W) { e.state = 'windup'; e.t = c; } else if (c < W + S) { e.state = 'swipe'; e.t = c - W; }
+      else if (c < W + S + Rc) { e.state = 'recover'; e.t = c - W - S; }
+    } else if (i === 4) { const c = t % (tune.beast_hurt + 0.9); if (c < tune.beast_hurt) { e.state = 'hurt'; e.t = c; e.flash = c < tune.flash_time ? 1 : 0; } }
+    else if (i === 5) { const c = t % (tune.beast_death + 1.2); e.state = 'dying'; e.t = Math.min(c, tune.beast_death); }
+  } else if (kind === 'idle') { e.state = 'idle'; e.t = i * 0.2; }
+  else if (kind === 'walk') { e.state = 'walk'; e.walkD = (i / 8) * BEAST_CYCLE_PX; }
+  else if (kind === 'attack') {
+    const at = [['windup', 0], ['windup', 0.4 * W], ['windup', 0.9 * W], ['swipe', 0.2 * S], ['swipe', 0.55 * S], ['swipe', 0.85 * S], ['recover', 0.3 * Rc]][i];
+    e.state = at[0]; e.t = at[1];
+  } else if (kind === 'react') {
+    if (i === 0) { e.state = 'hurt'; e.t = 0.3 * tune.beast_hurt; } else { e.state = 'dying'; e.t = [0, 0.18, 0.45, 0.7, 1][i] * tune.beast_death; }
+  }
+  return e;
+}
+/** @param {any} app */
+function beastScene(app) {
+  const kind = BEAST_STRIPS[params.get('strip') || 'states'] ? params.get('strip') || 'states' : 'states';
+  const names = BEAST_STRIPS[kind], n = names.length, gap = W / n;
+  const cells = names.map((_, i) => ({ kind: 'beast', body: { x: Math.round(gap * (i + 0.5)) - 4, y: 304, hw: 9, h: 26, vx: 0, vy: 0 }, face: 1, state: 'idle', t: 0, flash: 0, walkD: 0 }));
+  const o = { snap: kind !== 'states', joints: params.get('joints') === '1', boxes: params.get('boxes') === '1' };
+  const dark = params.get('dark') === '1';   // the Cloister's light level (a lantern in the dark): to judge the fx
+  return {
+    camera: { x: 0, y: 0 },
+    enter() {
+      app.setLayers(bakeRoom(FIG_ROOM, 3));
+      app.renderer.setEnvironment({ ...envFor(FIG_ROOM), ambient: dark ? { near: [0.03, 0.03, 0.04], far: [0.05, 0.05, 0.06] } : { near: [0.12, 0.12, 0.15], far: [0.2, 0.2, 0.24] } });
+    },
+    render(r) {
+      const t = r.time;
+      cells.forEach((e, i) => {
+        r.addLight({ x: e.body.x - 12, y: 236, color: LAMP_LIGHT, intensity: dark ? 0.45 : 1.3, radius: dark ? 80 : 110, kind: 'point', name: 'qa' + i });
+        drawBeast(r, beastCell(kind, i, t, e), t, o);
+      });
+    },
+    drawUi(ui) {
+      names.forEach((nm, i) => txt(ui, nm, Math.round(gap * (i + 0.5)), 316, C.text, 'center'));
+      txt(ui, `THE FORSAKEN BEAST: ${kind.toUpperCase()}`, W / 2, 20, C.text, 'center', BOLD);
+    },
+  };
+}
+
+/**
+ * The Beast's numbers: the rest joints against the sheet (REF), the claw against the live claw box on every tick
+ * of the swipe, and how far a planted toe drifts in the walk.
+ */
+function beastQA() {
+  const e = { kind: 'beast', body: { x: 100, y: 100, hw: 9, h: 26 }, face: 1, state: 'ref', t: 0, flash: 0, walkD: 0 };
+  const rest = measureBeast(e, 0).joints;
+  const joints = Object.keys(BEAST_REF).map((k) => {
+    const [ru, rv, note] = BEAST_REF[k], [u, v] = rest[k];
+    return { joint: k, ref: [ru, rv], drawn: [+u.toFixed(3), +v.toFixed(3)], errPx: +(Math.hypot(u - ru, v - rv) * BEAST_H).toFixed(2), note };
+  });
+  const swipe = [];
+  e.state = 'swipe';
+  for (let i = 0; i <= Math.round(tune.beast_swipe * 60); i++) {
+    e.t = i / 60;
+    const m = measureBeast(e, 0), s = e.t / tune.beast_swipe, b = beastClawBox(e);
+    const live = s >= BEAST_HIT[0] && s <= BEAST_HIT[1];
+    const inBox = m.clawX >= b.x && m.clawX <= b.x + b.w && m.clawY >= b.y && m.clawY <= b.y + b.h;
+    swipe.push({ tick: i, s: +s.toFixed(2), live, clawInBox: inBox, claw: [+(m.clawX - 100).toFixed(1), +(m.clawY - 100).toFixed(1)] });
+  }
+  // the walk: the body moves beast_speed px/s; a toe on the ground must keep its world x
+  e.state = 'walk';
+  const ticks = Math.round((BEAST_CYCLE_PX / tune.beast_speed) * 60), slide = { N: 0, F: 0 }, down = { N: null, F: null };
+  for (let i = 0; i <= ticks; i++) {
+    e.walkD = (i / 60) * tune.beast_speed; e.body.x = 100 + e.walkD;
+    const j = measureBeast(e, 0).joints;
+    for (const sd of ['N', 'F']) {
+      const [u, v] = j['toe' + sd], wx = e.body.x + u * BEAST_H;
+      if (v * BEAST_H < 0.01) { if (down[sd] === null) down[sd] = wx; slide[sd] = Math.max(slide[sd], Math.abs(wx - down[sd])); }
+      else down[sd] = null;
+    }
+  }
+  return { joints, maxJointErrPx: Math.max(...joints.map((j) => j.errPx)), swipe, walkSlidePx: slide };
+}
+
+// ---- the Hollow Warden's QA scene: ?scene=boss[&strip=states|states2|idle|walk|swing|jump|slam|burst|rush|react]
+// [&joints=1][&boxes=1]. states / states2: every state live on its own loop; the strips lay the sheet's rows side by
+// side, facing right, exact poses with no easing.
+const BOSS_STRIPS = {
+  states: ['REST (REF)', 'IDLE', 'WALK', 'HEAVY SWING', 'JUMP / DIVE', 'GROUND SLAM'],
+  states2: ['WAIT', 'INTRO', 'BURST + SUMMON', 'CHARGE & RUSH', 'REVEALED', 'DYING'],
+  idle: [0, 1, 2, 3, 4, 5].map((i) => `IDLE ${i + 1}`),
+  walk: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `WALK ${i + 1}`),
+  swing: ['F1 STANCE', 'F2 RAISED', 'F3 OVER', 'F4 LOW', 'F5 THROUGH'],
+  jump: ['CROUCH', 'RISE', 'APEX', 'DIVE', 'LAND', 'RISE UP'],
+  slam: ['GATHER', 'RAISED', 'DRIVEN', 'SPIRES', 'SECOND', 'SETTLE'],
+  burst: ['BOWED', 'FLUNG UP', 'FLAME', 'SUMMON', 'CIRCLE', 'HELD'],
+  rush: ['GLINT', 'SET', 'LUNGE', 'RUSH'],
+  react: ['REVEALED', 'RECOVER', 'DIE .15', 'DIE .4', 'DIE .8', 'DIE 1'],
+};
+const LEAP_AIR = 0.533;  // s in the air: vy -560 under fall_gravity 2100 (enemies.js)
+/** the boss stand-in of strip cell i at scene time t: its state, clocks and body */
+function bossCell(kind, i, t, e) {
+  const b = e.body;
+  e.state = 'idle'; e.t = 0; e.walkD = 0; e.flash = 0; e.phase = 1; e.seen = 1; b.vx = 0; b.vy = 0; b.y = 304; b.ground = true;
+  const air = (tt) => { b.vy = -560 + 2100 * tt; b.y = 304 - Math.round(560 * tt - 1050 * tt * tt); b.ground = false; };
+  const seq = (c, list) => { for (const [st, d] of list) { if (c < d) { e.state = st; e.t = c; return true; } c -= d; } return false; };
+  if (kind === 'states') {
+    if (i === 0) e.state = 'ref';
+    else if (i === 2) { b.vx = tune.boss_speed; e.walkD = t * tune.boss_speed; }
+    else if (i === 3) seq(t % (tune.boss_windup + 0.3 + 0.8), [['sweepWind', tune.boss_windup], ['sweep', 0.3]]);
+    else if (i === 4) { seq(t % (0.5 + LEAP_AIR + 0.6 + 0.6), [['leapWind', 0.5], ['leap', LEAP_AIR], ['land', 0.6]]); if (e.state === 'leap') air(e.t); }
+    else if (i === 5) seq(t % (0.65 + 0.75 + 0.8), [['tollWind', 0.65], ['toll', 0.75]]);
+  } else if (kind === 'states2') {
+    if (i === 0) e.state = 'wait';
+    else if (i === 1) { e.state = 'intro'; e.t = Math.min(1.6, t % 2.6); }
+    else if (i === 2) { seq(t % 2.6, [['roar', 2.0]]); e.phase = e.state === 'roar' && e.t < 0.8 ? 1 : 2; }
+    else if (i === 3) { e.phase = 2; seq(t % (tune.boss_dark_glint + 0.3 + 0.7 + 0.6), [['glint', tune.boss_dark_glint], ['strike', 0.3], ['fadeOut', 0.7]]); }
+    else if (i === 4) { e.phase = 2; seq(t % (tune.boss_reveal_stun + 0.6), [['revealed', tune.boss_reveal_stun]]); }
+    else if (i === 5) { e.phase = 2; e.state = 'dying'; e.t = Math.min(2.6, t % 3.6); }
+  } else if (kind === 'idle') e.t = 0, e.clockOverride = (i / 6) * 2;
+  else if (kind === 'walk') { b.vx = tune.boss_speed; e.walkD = (i / 8) * HOLLOW_CYCLE_PX; }
+  else if (kind === 'swing') { const at = [['idle', 0], ['sweepWind', 0.5 * tune.boss_windup], ['sweep', 0.02], ['sweep', 0.05], ['sweep', 0.15]][i]; e.state = at[0]; e.t = at[1]; }
+  else if (kind === 'jump') {
+    const at = [['leapWind', 0.35], ['leap', 0.06], ['leap', 0.267], ['leap', 0.47], ['land', 0.02], ['land', 0.45]][i];
+    e.state = at[0]; e.t = at[1]; if (e.state === 'leap') air(e.t);
+  } else if (kind === 'slam') { const at = [['tollWind', 0.05], ['tollWind', 0.55], ['toll', 0.06], ['toll', 0.2], ['toll', 0.45], ['toll', 0.72]][i]; e.state = at[0]; e.t = at[1]; }
+  else if (kind === 'burst') { const at = [0.4, 0.82, 0.95, 1.3, 1.55, 1.85][i]; e.state = 'roar'; e.t = at; e.phase = at < 0.8 ? 1 : 2; }
+  else if (kind === 'rush') { e.phase = 2; const at = [['glint', 0.2], ['glint', 0.55], ['strike', 0.03], ['strike', 0.15]][i]; e.state = at[0]; e.t = at[1]; }
+  else if (kind === 'react') {
+    e.phase = 2;
+    if (i < 2) { e.state = 'revealed'; e.t = [0.1, 0.85][i] * tune.boss_reveal_stun; } else { e.state = 'dying'; e.t = [0.15, 0.4, 0.8, 1][i - 2] * 2.6; }
+  }
+  e.clock = kind === 'idle' ? e.clockOverride : t;
+  return e;
+}
+/** the boss's live box for a state, for the boxes overlay */
+const bossBoxFor = (e) => (e.state === 'sweep' && e.t < BOSS_LIVE.sweep ? bossSweepBox(e) : e.state === 'land' && e.t < BOSS_LIVE.land ? bossLandBox(e) : e.state === 'strike' && e.t < BOSS_LIVE.strike ? bossStrikeBox(e) : null);
+/** @param {any} app */
+function bossScene(app) {
+  const kind = BOSS_STRIPS[params.get('strip') || 'states'] ? params.get('strip') || 'states' : 'states';
+  const names = BOSS_STRIPS[kind], n = names.length, gap = W / n;
+  const cells = names.map((_, i) => ({ kind: 'boss', body: { x: Math.round(gap * (i + 0.5)) - 10, y: 304, hw: 13, h: 54, vx: 0, vy: 0, ground: true }, face: 1, state: 'idle', t: 0, flash: 0, walkD: 0, phase: 1, seen: 1 }));
+  const o = { snap: !kind.startsWith('states'), joints: params.get('joints') === '1', boxes: params.get('boxes') === '1', boxFor: bossBoxFor };
+  const dark = params.get('dark') === '1';   // the Belfry's light level (lit by the boss and a weak lamp): to judge the fx
+  return {
+    camera: { x: 0, y: 0 },
+    enter() {
+      app.setLayers(bakeRoom(FIG_ROOM, 3));
+      app.renderer.setEnvironment({ ...envFor(FIG_ROOM), ambient: dark ? { near: [0.03, 0.03, 0.04], far: [0.05, 0.05, 0.06] } : { near: [0.12, 0.12, 0.15], far: [0.2, 0.2, 0.24] } });
+    },
+    render(r) {
+      const t = r.time;
+      cells.forEach((e, i) => {
+        r.addLight({ x: e.body.x - 14, y: 226, color: LAMP_LIGHT, intensity: dark ? 0.45 : 1.3, radius: dark ? 80 : 120, kind: 'point', name: 'qa' + i });
+        const l = drawHollow(r, bossCell(kind, i, t, e), t, o);
+        if (l) r.addLight({ x: l.lx, y: l.ly, color: BOSS_LIGHT, intensity: 0.8, radius: 60, kind: 'point', name: 'halo' + i });
+      });
+    },
+    drawUi(ui) {
+      names.forEach((nm, i) => txt(ui, nm, Math.round(gap * (i + 0.5)), 316, C.text, 'center'));
+      txt(ui, `THE HOLLOW WARDEN: ${kind.toUpperCase()}`, W / 2, 20, C.text, 'center', BOLD);
+    },
+  };
+}
+
+/** one ground wave (world.js shocks: x, y, dir, speed, t): eruptions every SHOCK_GAP px of the ground it crossed */
+const SHOCK_GAP = 26;
+function drawShock(fx, s) {
+  const run = s.t * s.speed, head = Math.floor(run / SHOCK_GAP), x0 = s.x - s.dir * run, life = 0.42, fade = Math.max(0, 1 - s.t / 1.1);
+  for (let k = head; k >= 0 && k > head - 6; k--) {
+    const age = (run - k * SHOCK_GAP) / s.speed;
+    if (age > life) break;
+    drawVfx(fx, 'impact', x0 + s.dir * k * SHOCK_GAP, s.y, { flip: (k & 1) === 1, scale: 0.5, sy: 0.7, alpha: fade, rise: Math.min(1, age / 0.05),
+      dissolve: age > 0.16 ? (age - 0.16) / (life - 0.16) : 0, seed: k * 7 + (s.dir > 0 ? 1 : 2) });
+  }
+}
+
+/** does the segment (x0, y0)-(x1, y1) touch box b (sampled every half px) */
+function segInBox(x0, y0, x1, y1, b) {
+  const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2));
+  for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, y = y0 + ((y1 - y0) * i) / n; if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return true; }
+  return false;
+}
+/**
+ * The Hollow Warden's numbers: the rest joints against the sheet (REF); on every tick of each live attack window the
+ * spear (its blade, and the reach from the hand to the tip) against the live box; how far a planted toe drifts.
+ */
+function bossQA() {
+  const e = { kind: 'boss', body: { x: 100, y: 100, hw: 13, h: 54, vx: 0, vy: 0, ground: true }, face: 1, state: 'ref', t: 0, flash: 0, walkD: 0, phase: 1, seen: 1 };
+  const rest = measureHollow(e, 0).joints;
+  const joints = Object.keys(HOLLOW_REF).map((k) => {
+    const [ru, rv, note] = HOLLOW_REF[k], [u, v] = rest[k];
+    return { joint: k, ref: [ru, rv], drawn: [+u.toFixed(3), +v.toFixed(3)], errPx: +(Math.hypot(u - ru, v - rv) * HOLLOW_H).toFixed(2), note };
+  });
+  const attacks = {};
+  for (const [st, dur, live, box] of [['sweep', 0.3, BOSS_LIVE.sweep, bossSweepBox], ['land', 0.6, BOSS_LIVE.land, bossLandBox], ['strike', 0.3, BOSS_LIVE.strike, bossStrikeBox]]) {
+    e.state = st; const ticks = [];
+    for (let i = 0; i * (1 / 60) < dur; i++) {
+      e.t = i / 60;
+      const m = measureHollow(e, 0), b = box(e), bl = 0.13 / 0.315;   // the blade: the last 0.13 H of the 0.315 H in front of the hand
+      const bx = m.tipX + (m.handX - m.tipX) * bl, by = m.tipY + (m.handY - m.tipY) * bl;
+      ticks.push({ tick: i, live: e.t < live, tipInBox: segInBox(m.tipX, m.tipY, m.tipX, m.tipY, b), bladeInBox: segInBox(bx, by, m.tipX, m.tipY, b), reachInBox: segInBox(m.handX, m.handY, m.tipX, m.tipY, b), tip: [+(m.tipX - 100).toFixed(1), +(m.tipY - 100).toFixed(1)] });
+    }
+    const L = ticks.filter((k) => k.live);
+    attacks[st] = { liveTicks: L.length, bladeMiss: L.filter((k) => !k.bladeInBox).map((k) => k.tick), reachMiss: L.filter((k) => !k.reachInBox).map((k) => k.tick), ticks };
+  }
+  e.state = 'idle'; e.body.vx = tune.boss_speed;
+  const ticks = Math.round((HOLLOW_CYCLE_PX / tune.boss_speed) * 60), slide = { N: 0, F: 0 }, down = { N: null, F: null };
+  for (let i = 0; i <= ticks; i++) {
+    e.walkD = (i / 60) * tune.boss_speed; e.body.x = 100 + e.walkD;
+    const j = measureHollow(e, 0).joints;
+    for (const sd of ['N', 'F']) {
+      const [u, v] = j['toe' + sd], wx = e.body.x + u * HOLLOW_H;
+      if (v * HOLLOW_H < 0.01) { if (down[sd] === null) down[sd] = wx; slide[sd] = Math.max(slide[sd], Math.abs(wx - down[sd])); }
+      else down[sd] = null;
+    }
+  }
+  return { joints, maxJointErrPx: Math.max(...joints.map((j) => j.errPx)), attacks, walkSlidePx: slide, cyclePx: +HOLLOW_CYCLE_PX.toFixed(1) };
+}
+
 // ---- start ---------------------------------------------------------------------------------------
 async function main() {
   const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('view'));
-  const initial = params.get('scene') === 'figures' ? 'figures' : 'game';
-  if (initial === 'figures') mode = 'figures';
+  const initial = ['figures', 'beast', 'boss'].includes(params.get('scene')) ? params.get('scene') : 'game';
+  if (initial !== 'game') mode = initial;
   if (params.get('scene') === 'play') mode = 'play';
   const app = await createApp({
-    canvas, width: W, height: H, seed: SEED, scenes: { game: gameScene, figures: figuresScene }, initial,
+    canvas, width: W, height: H, seed: SEED, scenes: { game: gameScene, figures: figuresScene, beast: beastScene, boss: bossScene }, initial,
     input: { preset: 'platformer', extraActions: ['map', 'mute', 'restart'], extraKeys: { KeyM: ['map'], Tab: ['map'], KeyN: ['mute'], KeyR: ['restart'] } },
   });
   addEventListener('keydown', () => startAudio());
@@ -420,9 +656,17 @@ async function main() {
     press(code) { app.input.handleKey(code, true); app.input.handleKey(code, false); },
     hold(code, on) { app.input.handleKey(code, !!on); },
     get events() { return gameEvents; },
+    beastQA,
+    beastMeasure: measureBeast,
+    bossQA,
+    bossMeasure: measureHollow,
+    /** QA: the live world (read it; do not keep it across a restart) */
+    get world() { return world; },
+    /** QA: move the hero to a room at a tile (its feet on row ty) */
+    warp(id, tx, ty) { loadRoom(world, id); const h = world.hero.body; h.x = tx * TILE; h.y = ty * TILE; h.vx = h.vy = 0; },
     // the game's own ticks with no drawing (a check times the logic), then one drawing when asked
     step(n = 1, draw = true) {
-      const scene = mode === 'figures' ? null : gameInst;
+      const scene = mode === 'figures' || mode === 'beast' || mode === 'boss' ? null : gameInst;
       for (let i = 0; i < n; i++) {
         app.input.update(); app.tick++;
         if (!scene) continue;

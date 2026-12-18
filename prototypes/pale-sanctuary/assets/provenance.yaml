@@ -21,3 +21,15 @@
   tool: "esbuild bundle of src/ and vendor/pixelcore (tools/build.sh)"
   date: 2026-12-14
   ships: true
+- path: src/data/hollow-vfx.js
+  origin: you
+  tool: "tools/cut-vfx.py: the VFX cut out of refer/enemy/boss_The Hollow Warden/style-sheet.png (keyed, scaled)"
+  source: {vendor: "the project's own reference art", product: "The Hollow Warden style sheet", url: "refer/enemy/boss_The Hollow Warden/style-sheet.png"}
+  date: 2026-12-18
+  ships: true
+- path: src/data/beast-vfx.js
+  origin: you
+  tool: "tools/cut-vfx.py: the claw crescent cut out of refer/enemy/The Forsaken Beast/style_sheet.png (keyed, scaled)"
+  source: {vendor: "the project's own reference art", product: "The Forsaken Beast style sheet", url: "refer/enemy/The Forsaken Beast/style_sheet.png"}
+  date: 2026-12-18
+  ships: true

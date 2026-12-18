@@ -11,7 +11,7 @@ import { tune, seedRng } from '../tune.js';
 import { ROOMS, FIRST_ROOM, TILE } from '../data/rooms.js';
 import { overlap, boxOf } from './physics.js';
 import { createHero, updateHero, attackActive, attackBox, hurtHero } from './player.js';
-import { createAcolyte, createCrawler, createWarden, createBoss, updateEnemy, damageEnemy, hurtBox } from './enemies.js';
+import { createAcolyte, createCrawler, createWarden, createBeast, createBoss, updateEnemy, damageEnemy, hurtBox } from './enemies.js';
 
 /** A fresh run of the slice. @param {number} seed */
 export function createWorld(seed) {
@@ -58,6 +58,7 @@ export function loadRoom(w, id) {
       case 'acolyte': w.enemies.push(createAcolyte(d.x, d.y)); break;
       case 'crawler': w.enemies.push(createCrawler(d.x, d.y)); break;
       case 'eyes': if (!P.lit.has('gate-1')) w.enemies.push(createCrawler(d.x, d.y, true)); break;
+      case 'beast': w.enemies.push(createBeast(d.x, d.y)); break;
       case 'warden': if (!P.dead.has(d.id)) w.enemies.push(createWarden(d.x, d.y, d.id)); break;
       case 'boss': if (!P.dead.has(d.id)) w.enemies.push(createBoss(d.x, d.y, d.id)); break;
       case 'brazier': w.braziers.push({ id: d.id, x: d.x, y: d.y, lit: P.lit.has(d.id) || (d.arena && P.dead.has('pale-bell')), arena: !!d.arena, flicker: 0, litT: 9 }); break;
@@ -179,7 +180,7 @@ export function stepWorld(w, c, dt) {
     w.bossFight = true;
     for (const p of w.props) if (p.type === 'gate') p.closed = true;
     for (const z of w.braziers) { z.lit = true; z.litT = 0; }
-    toast(w, 'The Warden of the Pale Bell', 'A Blessed Host', 3);
+    toast(w, 'The Hollow Warden', 'A Blessed Host', 3);
   }
   if (boss && w.events.some((e) => e.type === 'roar')) toast(w, 'The lamps go out.', 'Strike the braziers to drag him into the light.', 4);
   if (boss && boss.dead && !w.won) {
