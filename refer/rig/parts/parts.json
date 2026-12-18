@@ -1,0 +1,779 @@
+{
+ "source": "refer/main-character.png (approved turnaround), joints per refer/rig/main-character-rig.png",
+ "facing": "right",
+ "scale": "turnaround px (side view: the character is ~590 px tall)",
+ "pivot": "in each PNG own pixels, from its top-left",
+ "made": {
+  "ext": "hidden joint overlap mirrored from the part",
+  "fill": "covered area smeared from around it",
+  "stand-in": "far-side copy of the near part, darkened",
+  "borrowed": "cut from another view of the sheet"
+ },
+ "parts": {
+  "head_helmet": {
+   "id": "1",
+   "group": "A",
+   "file": "parts/01_head_helmet.png",
+   "size": [
+    112,
+    147
+   ],
+   "pivot": [
+    42.0,
+    128.0
+   ],
+   "parent": "neck",
+   "side": "mid",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [],
+   "rest": [
+    398,
+    86
+   ],
+   "made_share": 0.0
+  },
+  "neck_inner_scarf": {
+   "id": "2",
+   "group": "A",
+   "file": "parts/02_neck_inner_scarf.png",
+   "size": [
+    85,
+    83
+   ],
+   "pivot": [
+    41.0,
+    66.0
+   ],
+   "parent": "upper_torso",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    399,
+    174
+   ],
+   "made_share": 0.784
+  },
+  "upper_torso_chest": {
+   "id": "3",
+   "group": "A",
+   "file": "parts/03_upper_torso_chest.png",
+   "size": [
+    104,
+    159
+   ],
+   "pivot": [
+    48.0,
+    129.0
+   ],
+   "parent": "lower_torso",
+   "side": "mid",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    392,
+    216
+   ],
+   "made_share": 0.74
+  },
+  "lower_torso_pelvis": {
+   "id": "4",
+   "group": "A",
+   "file": "parts/04_lower_torso_pelvis.png",
+   "size": [
+    131,
+    130
+   ],
+   "pivot": [
+    77.0,
+    69.0
+   ],
+   "parent": "ROOT",
+   "side": "mid",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    366,
+    329
+   ],
+   "made_share": 0.447
+  },
+  "shoulder_armor_near": {
+   "id": "5",
+   "group": "A",
+   "file": "parts/05_shoulder_armor_near.png",
+   "size": [
+    117,
+    137
+   ],
+   "pivot": [
+    50.0,
+    60.0
+   ],
+   "parent": "upper_torso",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [],
+   "rest": [
+    360,
+    222
+   ],
+   "made_share": 0.0
+  },
+  "shoulder_armor_far": {
+   "id": "6",
+   "group": "A",
+   "file": "parts/06_shoulder_armor_far.png",
+   "size": [
+    117,
+    137
+   ],
+   "pivot": [
+    50.0,
+    60.0
+   ],
+   "parent": "upper_torso",
+   "side": "far",
+   "kind": "rigid",
+   "origin": "stand-in",
+   "made": [
+    "stand-in"
+   ],
+   "rest": [
+    360,
+    222
+   ],
+   "made_share": 1.0
+  },
+  "upper_arm_near": {
+   "id": "7",
+   "group": "B",
+   "file": "parts/07_upper_arm_near.png",
+   "size": [
+    46,
+    107
+   ],
+   "pivot": [
+    22.0,
+    26.0
+   ],
+   "parent": "shoulder_armor_near",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "borrowed: front view",
+   "made": [
+    "borrowed",
+    "ext"
+   ],
+   "rest": [
+    79,
+    268
+   ],
+   "made_share": 0.222
+  },
+  "forearm_near": {
+   "id": "8",
+   "group": "B",
+   "file": "parts/08_forearm_near.png",
+   "size": [
+    82,
+    129
+   ],
+   "pivot": [
+    27.0,
+    28.0
+   ],
+   "parent": "upper_arm_near",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext"
+   ],
+   "rest": [
+    371,
+    334
+   ],
+   "made_share": 0.043
+  },
+  "hand_near": {
+   "id": "9",
+   "group": "B",
+   "file": "parts/09_hand_near.png",
+   "size": [
+    58,
+    88
+   ],
+   "pivot": [
+    27.0,
+    22.0
+   ],
+   "parent": "forearm_near",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext"
+   ],
+   "rest": [
+    395,
+    428
+   ],
+   "made_share": 0.13
+  },
+  "upper_leg_near": {
+   "id": "13",
+   "group": "C",
+   "file": "parts/13_upper_leg_near.png",
+   "size": [
+    61,
+    169
+   ],
+   "pivot": [
+    40.0,
+    9.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    392,
+    396
+   ],
+   "made_share": 0.754
+  },
+  "lower_leg_near": {
+   "id": "14",
+   "group": "C",
+   "file": "parts/14_lower_leg_near.png",
+   "size": [
+    65,
+    146
+   ],
+   "pivot": [
+    29.0,
+    37.0
+   ],
+   "parent": "upper_leg_near",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext"
+   ],
+   "rest": [
+    389,
+    519
+   ],
+   "made_share": 0.127
+  },
+  "foot_near": {
+   "id": "15",
+   "group": "C",
+   "file": "parts/15_foot_near.png",
+   "size": [
+    103,
+    62
+   ],
+   "pivot": [
+    32.0,
+    19.0
+   ],
+   "parent": "lower_leg_near",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext"
+   ],
+   "rest": [
+    384,
+    628
+   ],
+   "made_share": 0.083
+  },
+  "upper_leg_far": {
+   "id": "16",
+   "group": "C",
+   "file": "parts/16_upper_leg_far.png",
+   "size": [
+    49,
+    169
+   ],
+   "pivot": [
+    23.0,
+    6.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "far",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    432,
+    396
+   ],
+   "made_share": 0.694
+  },
+  "lower_leg_far": {
+   "id": "17",
+   "group": "C",
+   "file": "parts/17_lower_leg_far.png",
+   "size": [
+    57,
+    134
+   ],
+   "pivot": [
+    28.0,
+    30.0
+   ],
+   "parent": "upper_leg_far",
+   "side": "far",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    429,
+    522
+   ],
+   "made_share": 0.322
+  },
+  "foot_far": {
+   "id": "18",
+   "group": "C",
+   "file": "parts/18_foot_far.png",
+   "size": [
+    94,
+    52
+   ],
+   "pivot": [
+    38.0,
+    20.0
+   ],
+   "parent": "lower_leg_far",
+   "side": "far",
+   "kind": "rigid",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    425,
+    620
+   ],
+   "made_share": 0.205
+  },
+  "scarf_cape": {
+   "id": "19",
+   "group": "D",
+   "file": "parts/19_scarf_cape.png",
+   "size": [
+    75,
+    155
+   ],
+   "pivot": [
+    54.0,
+    32.0
+   ],
+   "parent": "upper_torso",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    342,
+    204
+   ],
+   "made_share": 0.703
+  },
+  "waist_cloth": {
+   "id": "20",
+   "group": "D",
+   "file": "parts/20_waist_cloth.png",
+   "size": [
+    47,
+    157
+   ],
+   "pivot": [
+    22.0,
+    22.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "side view",
+   "made": [
+    "ext"
+   ],
+   "rest": [
+    364,
+    422
+   ],
+   "made_share": 0.105
+  },
+  "sword": {
+   "id": "23",
+   "group": "D",
+   "file": "parts/23_sword.png",
+   "size": [
+    138,
+    575
+   ],
+   "pivot": [
+    66.0,
+    136.0
+   ],
+   "parent": "hand_near",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "weapon reference",
+   "made": [],
+   "rest": [
+    836,
+    119
+   ],
+   "made_share": 0.0
+  },
+  "sword_grip": {
+   "id": "24",
+   "group": "D",
+   "file": "parts/24_sword_grip.png",
+   "size": [
+    40,
+    155
+   ],
+   "pivot": [
+    19.0,
+    113.0
+   ],
+   "parent": "hand_near",
+   "side": "near",
+   "kind": "rigid",
+   "origin": "weapon reference",
+   "made": [],
+   "rest": [
+    883,
+    142
+   ],
+   "made_share": 0.0
+  },
+  "upper_arm_far": {
+   "id": "10",
+   "group": "B",
+   "file": "parts/10_upper_arm_far.png",
+   "size": [
+    46,
+    107
+   ],
+   "pivot": [
+    22.0,
+    26.0
+   ],
+   "parent": "shoulder_armor_far",
+   "side": "far",
+   "kind": "rigid",
+   "origin": "stand-in: upper_arm_near darkened",
+   "made": [
+    "stand-in"
+   ],
+   "made_share": 1.0
+  },
+  "forearm_far": {
+   "id": "11",
+   "group": "B",
+   "file": "parts/11_forearm_far.png",
+   "size": [
+    82,
+    129
+   ],
+   "pivot": [
+    27.0,
+    28.0
+   ],
+   "parent": "upper_arm_far",
+   "side": "far",
+   "kind": "rigid",
+   "origin": "stand-in: forearm_near darkened",
+   "made": [
+    "stand-in"
+   ],
+   "made_share": 1.0
+  },
+  "hand_far": {
+   "id": "12",
+   "group": "B",
+   "file": "parts/12_hand_far.png",
+   "size": [
+    58,
+    88
+   ],
+   "pivot": [
+    27.0,
+    22.0
+   ],
+   "parent": "forearm_far",
+   "side": "far",
+   "kind": "rigid",
+   "origin": "stand-in: hand_near darkened",
+   "made": [
+    "stand-in"
+   ],
+   "made_share": 1.0
+  },
+  "cloth_strip_back": {
+   "id": "21a",
+   "group": "D",
+   "file": "parts/21a_cloth_strip_back.png",
+   "size": [
+    27,
+    148
+   ],
+   "pivot": [
+    8.0,
+    20.0
+   ],
+   "parent": "waist_cloth",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "side view",
+   "made": [
+    "ext"
+   ],
+   "rest": [
+    364,
+    424
+   ],
+   "made_share": 0.059
+  },
+  "cloth_strip_mid": {
+   "id": "21b",
+   "group": "D",
+   "file": "parts/21b_cloth_strip_mid.png",
+   "size": [
+    34,
+    157
+   ],
+   "pivot": [
+    16.5,
+    20.0
+   ],
+   "parent": "waist_cloth",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "side view",
+   "made": [
+    "ext"
+   ],
+   "rest": [
+    378,
+    424
+   ],
+   "made_share": 0.074
+  },
+  "cloth_strip_front": {
+   "id": "21c",
+   "group": "D",
+   "file": "parts/21c_cloth_strip_front.png",
+   "size": [
+    42,
+    119
+   ],
+   "pivot": [
+    20.0,
+    20.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "side view",
+   "made": [
+    "ext",
+    "fill"
+   ],
+   "rest": [
+    452,
+    424
+   ],
+   "made_share": 0.583
+  },
+  "bell_cord_a": {
+   "id": "22a",
+   "group": "D",
+   "file": "parts/22a_bell_cord_a.png",
+   "size": [
+    25,
+    37
+   ],
+   "pivot": [
+    11.8,
+    1.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "borrowed: belt detail, scaled 0.62",
+   "made": [
+    "borrowed"
+   ],
+   "rest": [
+    8,
+    0
+   ],
+   "made_share": 0.0
+  },
+  "bell_cord_b": {
+   "id": "22b",
+   "group": "D",
+   "file": "parts/22b_bell_cord_b.png",
+   "size": [
+    22,
+    54
+   ],
+   "pivot": [
+    11.0,
+    1.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "borrowed: belt detail, scaled 0.62",
+   "made": [
+    "borrowed"
+   ],
+   "rest": [
+    20,
+    0
+   ],
+   "made_share": 0.0
+  },
+  "bell_cord_c": {
+   "id": "22c",
+   "group": "D",
+   "file": "parts/22c_bell_cord_c.png",
+   "size": [
+    28,
+    70
+   ],
+   "pivot": [
+    13.9,
+    1.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "borrowed: belt detail, scaled 0.62",
+   "made": [
+    "borrowed"
+   ],
+   "rest": [
+    27,
+    0
+   ],
+   "made_share": 0.0
+  },
+  "bell_cord_d": {
+   "id": "22d",
+   "group": "D",
+   "file": "parts/22d_bell_cord_d.png",
+   "size": [
+    26,
+    44
+   ],
+   "pivot": [
+    12.6,
+    1.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "borrowed: belt detail, scaled 0.62",
+   "made": [
+    "borrowed"
+   ],
+   "rest": [
+    37,
+    0
+   ],
+   "made_share": 0.0
+  },
+  "bell_cord_e": {
+   "id": "22e",
+   "group": "D",
+   "file": "parts/22e_bell_cord_e.png",
+   "size": [
+    28,
+    62
+   ],
+   "pivot": [
+    13.5,
+    1.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "borrowed: belt detail, scaled 0.62",
+   "made": [
+    "borrowed"
+   ],
+   "rest": [
+    47,
+    0
+   ],
+   "made_share": 0.0
+  },
+  "bell_cord_f": {
+   "id": "22f",
+   "group": "D",
+   "file": "parts/22f_bell_cord_f.png",
+   "size": [
+    24,
+    46
+   ],
+   "pivot": [
+    11.7,
+    1.0
+   ],
+   "parent": "lower_torso_pelvis",
+   "side": "mid",
+   "kind": "secondary",
+   "origin": "borrowed: belt detail, scaled 0.62",
+   "made": [
+    "borrowed"
+   ],
+   "rest": [
+    59,
+    0
+   ],
+   "made_share": 0.0
+  }
+ }
+}

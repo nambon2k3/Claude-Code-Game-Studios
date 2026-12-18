@@ -15,7 +15,7 @@
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/core/scale.js
+  // vendor/pixelcore/core/scale.js
   function createScale(w, h, unit) {
     w = Math.max(1, Math.round(+w || 0));
     h = Math.max(1, Math.round(+h || 0));
@@ -100,7 +100,7 @@
   }
   var REF_SIDE, REF_AREA, CACHE, AMBIENT, E, WARNED, ofSize;
   var init_scale = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/core/scale.js"() {
+    "vendor/pixelcore/core/scale.js"() {
       REF_SIDE = 360;
       REF_AREA = 640 * 360;
       CACHE = /* @__PURE__ */ new Map();
@@ -111,7 +111,7 @@
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/gl.js
+  // vendor/pixelcore/gfx/gl.js
   function createContext(canvas) {
     const gl = (
       /** @type {WebGL2RenderingContext|null} */
@@ -549,7 +549,7 @@ ${numbered}`);
   }
   var MEMORY, FULLSCREEN_VS, DEFINES;
   var init_gl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/gl.js"() {
+    "vendor/pixelcore/gfx/gl.js"() {
       MEMORY = /* @__PURE__ */ new WeakMap();
       FULLSCREEN_VS = /* glsl */
       `#version 300 es
@@ -564,7 +564,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/material.js
+  // vendor/pixelcore/gfx/material.js
   function materialId(props) {
     if (typeof props === "number") {
       if (!(props >= 0 && props < MAT_MAX)) throw new RangeError(`materialId: id ${props} is outside 0..${MAT_MAX - 1}`);
@@ -607,7 +607,7 @@ void main() {
   }
   var MAT_MAX, MAT_STRIDE, MAT_RECEIVE_SCALE, MATERIAL_TABLE, Q, IDS, count, version, q01, materialCount, materialVersion;
   var init_material = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/material.js"() {
+    "vendor/pixelcore/gfx/material.js"() {
       MAT_MAX = 32;
       MAT_STRIDE = 8;
       MAT_RECEIVE_SCALE = 255 / 112;
@@ -626,7 +626,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/depth.js
+  // vendor/pixelcore/gfx/depth.js
   function createDepthModel(bands = DEFAULT_BANDS, over = {}) {
     const list = [];
     for (const name of Object.keys(bands)) {
@@ -716,7 +716,7 @@ void main() {
   }
   var DEFAULT_BANDS, REQUIRED, fl, SKY_SNAP_Z, zToByte, byteToZ, DEPTH, Z, PARALLAX, PLAY_Z_MIN, PLAY_Z_MAX;
   var init_depth = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/depth.js"() {
+    "vendor/pixelcore/gfx/depth.js"() {
       DEFAULT_BANDS = Object.freeze({
         NEAR: { z: 0.06, parallax: 1.25 },
         FORE: { z: 0.14, parallax: 1.1 },
@@ -744,10 +744,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/common.glsl.js
+  // vendor/pixelcore/gfx/shaders/common.glsl.js
   var HEADER, DEPTH2, SRGB, BAYER, NOISE, THIN_LINE, SCROLL_CLASS, HOME_VIEW;
   var init_common_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/common.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/common.glsl.js"() {
       HEADER = /* glsl */
       `#version 300 es
 precision highp float;
@@ -861,10 +861,10 @@ vec2 homeView(vec2 lp, vec2 par, vec2 range, out vec2 homeCam) {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/batch.glsl.js
+  // vendor/pixelcore/gfx/shaders/batch.glsl.js
   var T_RECT, T_RECT_ROT, T_LINE, T_CAPSULE, T_CIRCLE, T_ELLIPSE, T_QUAD, T_TRI, TYPES, BATCH_VS, BATCH_FS;
   var init_batch_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/batch.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/batch.glsl.js"() {
       init_common_glsl();
       T_RECT = 0;
       T_RECT_ROT = 1;
@@ -1133,7 +1133,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/batch.js
+  // vendor/pixelcore/gfx/batch.js
   function makeStyle(s) {
     const o = { ...s };
     let m = 0;
@@ -1181,7 +1181,7 @@ void main() {
   }
   var DEFAULT_ZB, WORDS, STRIDE, F_OUTLINE, F_ASSIST, F_CHAIN, F_SWAPPED, THIN, LINE_STRIDE, pack, byte, zByteOf, emisByteOf, SCR, S_ZB, S_OCC, S_EMIS, S_SHADE, S_OUTLINE, S_SW, S_OW, S_OCCU, S_EGI, S_MAT, S_MW, EGI_STEPS, egiByte, egiOf, M_Z, M_OCC, M_EMIS, M_SHADE, M_OUTLINE, M_EGI, M_MAT, LiveStyle, liveStyle, Batch;
   var init_batch = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/batch.js"() {
+    "vendor/pixelcore/gfx/batch.js"() {
       init_material();
       init_gl();
       init_depth();
@@ -2199,7 +2199,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/palette.js
+  // vendor/pixelcore/gfx/palette.js
   function registerPalette(name, colors) {
     registry.set(name, colors);
     lutByName.delete(name);
@@ -2610,7 +2610,7 @@ void main() {
   }
   var srgbToLinear, LUT_SIZE, MAX_DITHER_DIST, DITHER_CHROMA_WEIGHT, DEAD_ZONE, registry, lutByName, lutByArray, lab, building, nextTask;
   var init_palette = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/palette.js"() {
+    "vendor/pixelcore/gfx/palette.js"() {
       srgbToLinear = (c) => {
         const v = c / 255;
         return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
@@ -2637,7 +2637,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/governor.js
+  // vendor/pixelcore/gfx/governor.js
   function createGovernor(host) {
     const s = {
       on: false,
@@ -2877,7 +2877,7 @@ void main() {
   }
   var TIERS, LONG_MS, GAP_MS, VERY_SLOW_MS, VERY_SPAN_MS, DIRE_SPAN_MS, DIRE_ONE_MS, HOLD_FRAMES, HOLD_MS;
   var init_governor = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/governor.js"() {
+    "vendor/pixelcore/gfx/governor.js"() {
       TIERS = /** @type {Array<'low'|'med'|'high'>} */
       ["low", "med", "high"];
       LONG_MS = 250;
@@ -2891,10 +2891,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/gbuffer.glsl.js
+  // vendor/pixelcore/gfx/shaders/gbuffer.glsl.js
   var SKY_FS, LAYER_VS, LAYER_FS;
   var init_gbuffer_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/gbuffer.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/gbuffer.glsl.js"() {
       init_common_glsl();
       SKY_FS = /* glsl */
       `${HEADER}
@@ -2962,7 +2962,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gbuffer.js
+  // vendor/pixelcore/gfx/passes/gbuffer.js
   function createGBufferPass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const D = size.depth || DEPTH;
@@ -3555,7 +3555,7 @@ void main() {
   }
   var MAX_CLS, CELL, PAD, CLEAR_ALBEDO, CLEAR_AUX, CLEAR_DEPTH, CLEAR_MAT, mod4, DENSE, EMIT_ZB_MAX;
   var init_gbuffer = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gbuffer.js"() {
+    "vendor/pixelcore/gfx/passes/gbuffer.js"() {
       init_gl();
       init_gbuffer_glsl();
       init_depth();
@@ -3572,10 +3572,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/extract.glsl.js
+  // vendor/pixelcore/gfx/shaders/extract.glsl.js
   var EXTRACT_FS, LIGHT_VS, LIGHT_FS;
   var init_extract_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/extract.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/extract.glsl.js"() {
       init_common_glsl();
       EXTRACT_FS = /* glsl */
       `${HEADER}
@@ -3636,7 +3636,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/extract.js
+  // vendor/pixelcore/gfx/passes/extract.js
   function createExtractPass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const target = createTarget(gl, { width: W3, height: H3, attachments: [{ ...hdrFormat(gl, caps), filter: gl.NEAREST }] });
@@ -3764,7 +3764,7 @@ void main() {
   }
   var MAX_LIGHTS, LIGHT_FLOATS;
   var init_extract = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/extract.js"() {
+    "vendor/pixelcore/gfx/passes/extract.js"() {
       init_gl();
       init_extract_glsl();
       MAX_LIGHTS = 256;
@@ -3772,10 +3772,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/composite.glsl.js
+  // vendor/pixelcore/gfx/shaders/composite.glsl.js
   var MAX_POINTS, MAX_AREAS, COMPOSITE_FS;
   var init_composite_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/composite.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/composite.glsl.js"() {
       init_common_glsl();
       init_material();
       MAX_POINTS = 16;
@@ -4442,7 +4442,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/composite.js
+  // vendor/pixelcore/gfx/passes/composite.js
   function createCompositePass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const fmt = { ...hdrFormat(gl, caps), filter: gl.NEAREST };
@@ -5006,7 +5006,7 @@ void main() {
   }
   var COMPOSITE_MODE, POINT_BUDGET, POINT_FADE, POINT_EDGE, MAX_CAND, POINT_ARRIVE, MAX_TRACK, srgbToLin, linToSrgb, LIGHT_KIND, LIGHT_NAMES, DROP_W, IMPORTANT_KEY;
   var init_composite = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/composite.js"() {
+    "vendor/pixelcore/gfx/passes/composite.js"() {
       init_gl();
       init_composite_glsl();
       init_gbuffer();
@@ -5027,10 +5027,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/fx.glsl.js
+  // vendor/pixelcore/gfx/shaders/fx.glsl.js
   var FX_GLOW, FX_RECT, FX_LINE, FX_DISC, FX_TRI, FX_RING, FX_VEIL, FX_VEIL_RECT, FX_PLUME, FX_STREAK, FX_SHIMMER, FX_CAUSTIC, FX_MIRROR, FX_VS, FX_FS;
   var init_fx_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/fx.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/fx.glsl.js"() {
       init_common_glsl();
       FX_GLOW = 0;
       FX_RECT = 1;
@@ -5434,10 +5434,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/fx.js
+  // vendor/pixelcore/gfx/passes/fx.js
   var FX_POINT_STRIDE, WORDS2, STRIDE2, packColor, FxBatch;
   var init_fx = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/fx.js"() {
+    "vendor/pixelcore/gfx/passes/fx.js"() {
       init_gl();
       init_depth();
       init_fx_glsl();
@@ -6165,10 +6165,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/lut.glsl.js
+  // vendor/pixelcore/gfx/shaders/lut.glsl.js
   var GRADE_FS, DEBUG_VIEWS, LIGHT_VIEW_STOPS, LIGHT_VIEW_TOP, DEBUG_FS;
   var init_lut_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/lut.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/lut.glsl.js"() {
       init_common_glsl();
       GRADE_FS = /* glsl */
       `${HEADER}
@@ -6351,7 +6351,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/lut.js
+  // vendor/pixelcore/gfx/passes/lut.js
   function createGradePass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const target = createTarget(gl, { width: W3, height: H3, attachments: [{ filter: gl.LINEAR }] });
@@ -6523,14 +6523,14 @@ void main() {
     };
   }
   var init_lut = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/lut.js"() {
+    "vendor/pixelcore/gfx/passes/lut.js"() {
       init_gl();
       init_lut_glsl();
       init_palette();
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/lightenv.js
+  // vendor/pixelcore/gfx/lightenv.js
   function envPeriod(env, p) {
     const T2 = env && env.loop > 0 ? +env.loop : 0;
     return T2 > 0 && p > 0 ? T2 / Math.max(1, Math.round(T2 / p)) : p;
@@ -6545,7 +6545,7 @@ void main() {
   }
   var LIGHT_ENV_FIELDS, envDrift, DITHER_MAX;
   var init_lightenv = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/lightenv.js"() {
+    "vendor/pixelcore/gfx/lightenv.js"() {
       init_scale();
       LIGHT_ENV_FIELDS = Object.freeze([
         // palette + grade
@@ -6660,10 +6660,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/ui.glsl.js
+  // vendor/pixelcore/gfx/shaders/ui.glsl.js
   var UI_VS, UI_FS;
   var init_ui_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/shaders/ui.glsl.js"() {
+    "vendor/pixelcore/gfx/shaders/ui.glsl.js"() {
       init_common_glsl();
       UI_VS = /* glsl */
       `#version 300 es
@@ -6709,10 +6709,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/uipass.js
+  // vendor/pixelcore/gfx/passes/uipass.js
   var WORDS3, STRIDE3, ATLAS_W, UiBatch;
   var init_uipass = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/uipass.js"() {
+    "vendor/pixelcore/gfx/passes/uipass.js"() {
       init_gl();
       init_ui_glsl();
       WORDS3 = 13;
@@ -6991,7 +6991,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/present.js
+  // vendor/pixelcore/gfx/passes/present.js
   function createPresentPass(gl, view, buf) {
     const prog = createProgram(gl, FULLSCREEN_VS, PRESENT_FS, "present");
     const L = prog.loc;
@@ -7105,7 +7105,7 @@ void main() {
   }
   var PRESENT_FS;
   var init_present = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/present.js"() {
+    "vendor/pixelcore/gfx/passes/present.js"() {
       init_gl();
       init_common_glsl();
       init_gbuffer();
@@ -7163,10 +7163,10 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/pixelbuf.js
+  // vendor/pixelcore/gfx/pixelbuf.js
   var OCC_CAST, OCC_COVER, PixelBuf;
   var init_pixelbuf = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/pixelbuf.js"() {
+    "vendor/pixelcore/gfx/pixelbuf.js"() {
       init_depth();
       init_material();
       init_material();
@@ -7640,7 +7640,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/sun.js
+  // vendor/pixelcore/gfx/passes/sun.js
   function markSlots(m, w, h, x0, y0, x1, y1, reach, zLo, zHi) {
     x0 = Math.max(0, x0 | 0);
     y0 = Math.max(0, y0 | 0);
@@ -8043,7 +8043,7 @@ void main() {
   }
   var STEPS, castStride, CAST_TAPS, RUN_TAPS, CASTER_THROW, objZByte, OBJ_ZB, f, FORM_LO, FORM_HI, SLOT_BYTE, SLOT_Z, slotReach, COVER_LO, CLOUD_THR, SLOT_GLSL, PARALLAX_GLSL, solidZ, MAP_DILATE_FS, DILATE_FS, sunFS, EMPTY, DEFAULT_SOAK, DEFAULT_NEAR, DEFAULT_DIR, DEFAULT_WIND, num;
   var init_sun = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/sun.js"() {
+    "vendor/pixelcore/gfx/passes/sun.js"() {
       init_gl();
       init_depth();
       init_lightenv();
@@ -8426,7 +8426,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-glsl.js
+  // vendor/pixelcore/gfx/passes/gi-glsl.js
   function header(isFloat) {
     return `#version 300 es
 precision highp float;
@@ -8455,7 +8455,7 @@ float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
   }
   var DMAX, RANGE8, OUT_RANGE8, SKY_MAP_GLSL, PREP_FS, VOLWIDE_FS, SEED_FS, LOW_SEED_FS, HALF_DOWN_FS, HALF_UP_FS, LOW_EMIT_FS, JFA_FS, DIST_FS, PROBE_GLSL, LINK_FS, CASCADE_FS, FINAL_FS, LOW_MAX_LIGHTS, LOW_LIGHT_FS, LOW_FINAL_FS;
   var init_gi_glsl = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-glsl.js"() {
+    "vendor/pixelcore/gfx/passes/gi-glsl.js"() {
       DMAX = 63.75;
       RANGE8 = 64;
       OUT_RANGE8 = 16;
@@ -9354,7 +9354,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi.js
+  // vendor/pixelcore/gfx/passes/gi.js
   function createGIPass(gl, caps, size, opts = {}) {
     const W3 = Math.max(16, size.width | 0), H3 = Math.max(16, size.height | 0);
     const isFloat = !!caps.floatTargets;
@@ -10422,7 +10422,7 @@ void main() {
   }
   var UNITS, GI_TIERS, PAD2, JFA_STEPS, JFA_STEPS_31, JFA_STEPS_LOW, STATIC_SETTLE, TIME_JUMP, JUMP_ITERS, LOW_POOL, EDGE_FADE, MOVE_HOLD, FREE_AFTER, EMPTY2, ZERO4, mod;
   var init_gi = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi.js"() {
+    "vendor/pixelcore/gfx/passes/gi.js"() {
       init_gl();
       init_gi_glsl();
       UNITS = {
@@ -10480,7 +10480,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-sky.js
+  // vendor/pixelcore/gfx/passes/gi-sky.js
   function createSkyMap(gl, caps, size, opts = {}) {
     const PAD4 = opts.pad ?? 1;
     const VW = size.width - 2 * PAD4, VH = size.height - 2 * PAD4;
@@ -10670,7 +10670,7 @@ void main() {
   }
   var HEAD, ADD_FS, RESOLVE_FS;
   var init_gi_sky = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/gi-sky.js"() {
+    "vendor/pixelcore/gfx/passes/gi-sky.js"() {
       init_gl();
       HEAD = `#version 300 es
 precision highp float;
@@ -10713,7 +10713,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/shafts.js
+  // vendor/pixelcore/gfx/passes/shafts.js
   function createShaftsPass(gl, caps, size) {
     const W3 = size.width, H3 = size.height;
     const UK = unitOf(
@@ -11146,7 +11146,7 @@ void main() {
   }
   var SAMPLES, KMAX, GAIN, HASH_GLSL, MASK_FS, marchFS, FRZ_ADD_FS, FRZ_MAX_FS, FRZ_END_FS, FRZ_GAP, DEFAULT_ORIGIN, DEFAULT_DIR2, DEFAULT_COLOR, num2;
   var init_shafts = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/shafts.js"() {
+    "vendor/pixelcore/gfx/passes/shafts.js"() {
       init_gl();
       init_lightenv();
       init_scale();
@@ -11354,7 +11354,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/bloom.js
+  // vendor/pixelcore/gfx/passes/bloom.js
   function createBloomPass(gl, caps, size) {
     const D = size.depth || DEPTH;
     const W3 = size.width, H3 = size.height;
@@ -11638,7 +11638,7 @@ void main() {
   }
   var HEAD2, EXTRACT_FS2, DOWN_FS, DOWNBLUR_FS, COMBINE_FS, GLOW_LIGHTS, GLOW_FS, GLOW_AT, RESOLVE_FS2, QUANT_FS, HALO_GAIN, EMPTY3, num3;
   var init_bloom = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/passes/bloom.js"() {
+    "vendor/pixelcore/gfx/passes/bloom.js"() {
       init_gl();
       init_common_glsl();
       init_gbuffer();
@@ -11836,7 +11836,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/renderer.js
+  // vendor/pixelcore/gfx/renderer.js
   var renderer_exports = {};
   __export(renderer_exports, {
     AMBIENT_CEILING: () => AMBIENT_CEILING,
@@ -14758,7 +14758,7 @@ void main() {
   }
   var PAD3, PLAY_FAR, DEFAULT_WIDTH, DEFAULT_HEIGHT, GI_GUARD_DEFAULT, DEBUG_VIEW_NAMES, LIGHT_PASS_SLOTS, PASS_REGISTRY, PASS_NEUTRAL_WHITE, getLightPass, num4, set3, EMPTY4, AMBIENT_CEILING, AREA_GREY, WHITE3, RIM_SOLID, RIM_PLANE, lumaOf, warnedFarWell, PT_T, PT_V, GI_FAR, BLOOM_LAND, BLOOM_LAND_GAIN;
   var init_renderer = __esm({
-    "prototypes/pale-sanctuary/vendor/pixelcore/gfx/renderer.js"() {
+    "vendor/pixelcore/gfx/renderer.js"() {
       init_gl();
       init_batch();
       init_palette();
@@ -14851,7 +14851,7 @@ void main() {
     }
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/core/loop.js
+  // vendor/pixelcore/core/loop.js
   var STEP = 1 / 60;
   var MAX_CATCHUP_STEPS = 5;
   function createLoop(opts) {
@@ -14975,10 +14975,10 @@ void main() {
     return loop;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
+  // vendor/pixelcore/pixelcore.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/core/rng.js
+  // vendor/pixelcore/core/rng.js
   function makeRng(seed2) {
     let a = seed2 >>> 0;
     const next = () => {
@@ -15070,13 +15070,13 @@ void main() {
     return out2;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/core/period.js
+  // vendor/pixelcore/core/period.js
   var TAU = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/core/math.js
+  // vendor/pixelcore/core/math.js
   var TAU2 = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/core/events.js
+  // vendor/pixelcore/core/events.js
   function createEvents() {
     const map = /* @__PURE__ */ new Map();
     let any = [];
@@ -15140,7 +15140,7 @@ void main() {
     return bus;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/core/input.js
+  // vendor/pixelcore/core/input.js
   var BASE_ACTIONS = Object.freeze(["left", "right", "up", "down", "confirm", "cancel", "pause"]);
   var DIR_KEYS = {
     ArrowLeft: ["left"],
@@ -15685,7 +15685,7 @@ void main() {
     return input;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
+  // vendor/pixelcore/pixelcore.js
   init_renderer();
   init_depth();
   init_palette();
@@ -15694,11 +15694,11 @@ void main() {
   init_governor();
   init_gl();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/arealight.js
+  // vendor/pixelcore/gfx/arealight.js
   init_scale();
   init_lightenv();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/shade.js
+  // vendor/pixelcore/gfx/shade.js
   init_depth();
   init_material();
   init_scale();
@@ -15708,11 +15708,11 @@ void main() {
     s2l[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/arealight.js
+  // vendor/pixelcore/gfx/arealight.js
   var TAU3 = Math.PI * 2;
   var POS = new Float32Array(128);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
+  // vendor/pixelcore/pixelcore.js
   init_lightenv();
   init_composite();
   init_fx();
@@ -15722,7 +15722,7 @@ void main() {
   init_shafts();
   init_bloom();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/grid.js
+  // vendor/pixelcore/world/grid.js
   var TILE_SIZE = 8;
   var TILE = Object.freeze({
     EMPTY: 0,
@@ -15769,7 +15769,7 @@ void main() {
   });
   var isSolidKind = (k) => k === TILE.SOLID || k === TILE.CRUMBLE || k === TILE.BREAKABLE;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/bake.js
+  // vendor/pixelcore/world/bake.js
   init_pixelbuf();
   init_scale();
   init_depth();
@@ -16562,7 +16562,7 @@ void main() {
     return n;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/camera.js
+  // vendor/pixelcore/world/camera.js
   init_scale();
   var CAMERA_LENGTHS = Object.freeze([
     "FOCUS_OFFSET_Y",
@@ -16585,7 +16585,7 @@ void main() {
     "SHAKE_MAX_Y"
   ]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/registry.js
+  // vendor/pixelcore/world/registry.js
   function createRegistry(name) {
     const map = /* @__PURE__ */ new Map();
     return {
@@ -16622,14 +16622,14 @@ void main() {
   }
   var entities = createRegistry("entity");
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/stack.js
+  // vendor/pixelcore/world/stack.js
   init_depth();
   init_gbuffer();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/tone.js
+  // vendor/pixelcore/paint/tone.js
   var rampAt = (ramp, i) => ramp[i <= 0 ? 0 : i >= ramp.length - 1 ? ramp.length - 1 : i | 0];
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/stack.js
+  // vendor/pixelcore/world/stack.js
   var HAZE_DAY = Object.freeze({ floor: Object.freeze({ near: 0.1, far: 0.42 }), hue: 0.5, form: 0.5, keepShade: 0.5 });
   var HAZE_DARK_LIMIT = Object.freeze({ near: 0.14, far: 0.5 });
   var LIGHT_DAY = Object.freeze({
@@ -16643,12 +16643,12 @@ void main() {
     shafts: Object.freeze({ enabled: true, intensity: 0.6, levels: 3, sky: 0.15, streak: Object.freeze({ contrast: 0.3 }) })
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/lanes.js
+  // vendor/pixelcore/world/lanes.js
   init_depth();
   var LANE_SCALES = Object.freeze([1, 0.75, 0.5]);
   var P2 = new Float32Array(2);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/world/blockout.js
+  // vendor/pixelcore/world/blockout.js
   init_scale();
   init_lightenv();
   init_palette();
@@ -16661,10 +16661,10 @@ void main() {
   var PLAN_ROLES = Object.freeze(["mass", "opening", "accent", "light"]);
   var PLAN_EDGES = Object.freeze(["wobble", "chip", "scallop", "step"]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/cliff.js
+  // vendor/pixelcore/paint/cliff.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-shape.js
+  // vendor/pixelcore/paint/form-shape.js
   init_scale();
   function blank(x, y, w, h) {
     w = Math.max(0, Math.round(w));
@@ -16769,18 +16769,18 @@ void main() {
     };
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-frame.js
+  // vendor/pixelcore/paint/form-frame.js
   init_scale();
   init_pixelbuf();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/surface.js
+  // vendor/pixelcore/paint/surface.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-material.js
+  // vendor/pixelcore/paint/form-material.js
   init_scale();
   init_pixelbuf();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/pattern.js
+  // vendor/pixelcore/paint/pattern.js
   init_scale();
   var newCell = () => ({ joint: 0, corner: 0, id: 0, lx: 0, ly: 0, w: 0, h: 0, cx: 0, cy: 0, row: 0, tall: 0 });
   function createMasonry(o = {}) {
@@ -17009,7 +17009,7 @@ void main() {
     return 0;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-material.js
+  // vendor/pixelcore/paint/form-material.js
   var PAT = { dz: 0, nx: 0, ny: 0, emis: -1 };
   var PATTERN_MIN_PX = 3;
   var far = (F, M, cw, ch) => cw / F.du < PATTERN_MIN_PX || ch / F.dv < PATTERN_MIN_PX || (M.detail ?? 1) < 0.34;
@@ -17306,7 +17306,7 @@ void main() {
   }
   var WEAR_O = Object.freeze({});
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-surface.js
+  // vendor/pixelcore/paint/form-surface.js
   init_depth();
   var RELIEF_BYTES = 6;
   var BR = { mat: (
@@ -17402,7 +17402,7 @@ void main() {
   }
   var SHADE_L = Object.freeze([-0.5, -1]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/surface.js
+  // vendor/pixelcore/paint/surface.js
   var LN = 6;
   var CS = 16;
   var cX = new Int32Array(CS).fill(2147483647);
@@ -17571,7 +17571,7 @@ void main() {
   ]);
   var BN_LIGHT = Object.freeze([-0.5, -1]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/form-frame.js
+  // vendor/pixelcore/paint/form-frame.js
   var FRAME = { u: 0, v: 0, du: 1, dv: 1, nx: 0, ny: 0, dz: 0, k: 1, ux: 1, uy: 0, vx: 0, vy: 1, x: 0, y: 0 };
   var formAnchor = { x: 0, y: 0 };
   var D2R = Math.PI / 180;
@@ -17837,7 +17837,7 @@ void main() {
   var HT = Object.freeze([0.4, 0.75]);
   var FACE = Object.freeze([-0.55, -0.6, 0, -0.8, 0.55, -0.6, -0.8, -0.15, 0.8, -0.15, 0, 0, -0.45, -0.2, 0.2, 0.4]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/cliff.js
+  // vendor/pixelcore/paint/cliff.js
   var FACET = { id: 0, edge: 0, cx: 0, cy: 0, nid: 0 };
   var FC_SIZE = Object.freeze([17, 28]);
   var FC_NONE = Object.freeze({});
@@ -17872,7 +17872,7 @@ void main() {
   }
   var FACE2 = Object.freeze([-0.55, -0.6, 0, -0.8, 0.55, -0.6, -0.8, -0.15, 0.8, -0.15, 0, 0, -0.45, -0.2, 0.2, 0.4]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/noise.js
+  // vendor/pixelcore/paint/noise.js
   init_scale();
   var kOf = (o) => o.unit === void 0 || o.unit === null ? unitOf() : typeof o.unit === "number" && o.unit > 0 ? o.unit : scaleOf(o.unit).k;
   function clusterGate(x, y, seed2, o = {}) {
@@ -17958,13 +17958,13 @@ void main() {
     return s;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/hang.js
+  // vendor/pixelcore/paint/hang.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/scatter.js
+  // vendor/pixelcore/paint/scatter.js
   var SS_OUT = new Float32Array(3);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/plate.js
+  // vendor/pixelcore/paint/plate.js
   init_scale();
   var POLY_XS = new Float64Array(256);
   var FORM_A = new Uint16Array(0);
@@ -17972,10 +17972,10 @@ void main() {
   var FORM_L = new Int32Array(0);
   var FORM_W = new Float32Array(0);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/backdrop.js
+  // vendor/pixelcore/paint/backdrop.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/dither.js
+  // vendor/pixelcore/paint/dither.js
   var BAYER4 = Object.freeze([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
   var BAYER8 = (() => {
     const m2 = [0, 2, 3, 1], out2 = new Float32Array(64);
@@ -17983,55 +17983,55 @@ void main() {
     return out2;
   })();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/prop.js
+  // vendor/pixelcore/paint/prop.js
   init_pixelbuf();
   init_depth();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/compose-recipe.js
+  // vendor/pixelcore/paint/compose-recipe.js
   init_scale();
   init_pixelbuf();
   var RECIPE_KNOBS = Object.freeze({ wide: [0.84, 1.2], tall: [0.84, 1.2], lean: [-1, 1], sag: [0, 1], wear: [0, 1], tone: [-1, 1, "int"] });
   var NEUTRAL = Object.freeze({ wide: 1, tall: 1, lean: 0, sag: 0, wear: 0.5, tone: 0 });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/compose-field.js
+  // vendor/pixelcore/paint/compose-field.js
   init_scale();
   init_pixelbuf();
   var THIN2 = Object.freeze([0.5, 1]);
   var SOFT_TILT = Object.freeze([0.6, -0.3]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/emissive.js
+  // vendor/pixelcore/paint/emissive.js
   init_scale();
   init_batch();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/shape.js
+  // vendor/pixelcore/paint/shape.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/air.js
+  // vendor/pixelcore/paint/air.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/gfx/reflect.js
+  // vendor/pixelcore/gfx/reflect.js
   init_scale();
   init_material();
   var BAYER42 = Uint8Array.of(0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/calm.js
+  // vendor/pixelcore/paint/calm.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/clock.js
+  // vendor/pixelcore/paint/clock.js
   var BAYER43 = Object.freeze([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/frame.js
+  // vendor/pixelcore/paint/frame.js
   init_scale();
   var UNLIT = Object.freeze({ unlit: true });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/tree.js
+  // vendor/pixelcore/paint/tree.js
   init_scale();
   var RING_TILT = Object.freeze([0.45, 0.8]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/room.js
+  // vendor/pixelcore/paint/room.js
   var SURF = Object.freeze({ NONE: 0, BACK: 1, FLOOR: 2, CEIL: 3, LEFT: 4, RIGHT: 5 });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/build.js
+  // vendor/pixelcore/paint/build.js
   init_scale();
   var ZERO2 = Object.freeze([0, 0]);
   var CANVAS_TILT = Object.freeze([0.35, 0.75]);
@@ -18043,7 +18043,7 @@ void main() {
     Object.freeze([0.82, 0.58, 0.3, 0.05, -0.4, -0.7])
   ]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/heapfloor.js
+  // vendor/pixelcore/paint/heapfloor.js
   init_scale();
   var TILT = Object.freeze([0.4, 0.75]);
   var ROUND = Object.freeze([0.35, 0.75]);
@@ -18060,19 +18060,19 @@ void main() {
     Object.freeze([0.82, 0.56, 0.28, 0, -0.44, -0.72])
   ]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/ink.js
+  // vendor/pixelcore/paint/ink.js
   init_scale();
   var UNLIT2 = Object.freeze({ unlit: true });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/paint/rimbake.js
+  // vendor/pixelcore/paint/rimbake.js
   init_scale();
   var OCC_DX = Int8Array.of(1, -1, 0, 0, 1, 1, -1, -1);
   var OCC_DY = Int8Array.of(0, 0, 1, -1, 1, -1, 1, -1);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/phys/tilemap.js
+  // vendor/pixelcore/phys/tilemap.js
   var { EMPTY: EMPTY5, SOLID, ONEWAY, LADDER, SLOPE_R, SLOPE_L, HAZARD, WATER, WATER_SURFACE, CRUMBLE, BREAKABLE } = TILE;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/phys/mover.js
+  // vendor/pixelcore/phys/mover.js
   init_scale();
   var PLATFORMER_FEEL = Object.freeze({
     /** Collision box. 1×2 tiles so the body fits 1-tile gaps; the drawn figure can be a few px taller. */
@@ -18198,13 +18198,13 @@ void main() {
     "SWIM_JUMP"
   ]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/phys/ride.js
+  // vendor/pixelcore/phys/ride.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/phys/verlet.js
+  // vendor/pixelcore/phys/verlet.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/phys/particles.js
+  // vendor/pixelcore/phys/particles.js
   var DEG = Math.PI / 180;
   var NO_STYLES = Object.freeze({});
   var FX_POINT_STRIDE2 = 6;
@@ -18212,45 +18212,45 @@ void main() {
   var pbuf = new Float32Array(PBUF_N * FX_POINT_STRIDE2);
   var WARM_OUT = new Float32Array(1);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/core.js
+  // vendor/pixelcore/live/core.js
   init_scale();
   init_depth();
   init_batch();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/field.js
+  // vendor/pixelcore/live/field.js
   init_scale();
   var TAU4 = Math.PI * 2;
   var O2 = new Float32Array(2);
   var FIELD_KINDS = Object.freeze(["wind", "wave", "ripple", "noise", "pulse", "disturb"]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/core.js
+  // vendor/pixelcore/live/core.js
   var TAU5 = Math.PI * 2;
   var OUT = new Float32Array(2);
   var NO_STYLE = makeStyle({});
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/life.js
+  // vendor/pixelcore/live/life.js
   init_scale();
   var FX_RESET = Object.freeze({ blend: "alpha", lit: false, gain: 1, z: 0, air: false, on: null, absorb: 1 });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/bridge.js
+  // vendor/pixelcore/live/bridge.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/foliage.js
+  // vendor/pixelcore/live/foliage.js
   init_batch();
   init_depth();
   init_scale();
   var TAU6 = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/hang.js
+  // vendor/pixelcore/live/hang.js
   init_batch();
   init_depth();
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/lamps.js
+  // vendor/pixelcore/live/lamps.js
   init_scale();
   init_palette();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/spring.js
+  // vendor/pixelcore/anim/spring.js
   var TAU7 = Math.PI * 2;
   var SPRING = Object.freeze({
     /** squash & stretch: one visible overshoot */
@@ -18278,7 +18278,7 @@ void main() {
   });
   var OUT2 = new Float64Array(2);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/rig.js
+  // vendor/pixelcore/anim/rig.js
   var createAffine = () => new Float64Array([1, 0, 0, 0, -1, 0]);
   function poseAffine(M, p) {
     const sx = (p.sx ?? 1) * (p.turn ?? 1), sy = p.sy ?? 1, sh = p.shear ?? 0, r = p.rot ?? 0;
@@ -18541,7 +18541,7 @@ void main() {
     for (let i = from; i < to; i++) batch.rect(x + list.rx[i], y + list.ry[i], list.rw[i], list.rh[i], colors[list.key[i]]);
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/lamps.js
+  // vendor/pixelcore/live/lamps.js
   init_batch();
   init_depth();
   var FLICKER = Object.freeze({
@@ -18560,10 +18560,10 @@ void main() {
   });
   var TAU8 = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/hang.js
+  // vendor/pixelcore/live/hang.js
   var TAU9 = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/critters.js
+  // vendor/pixelcore/live/critters.js
   init_batch();
   init_depth();
   init_scale();
@@ -18599,18 +18599,18 @@ void main() {
     }
   };
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/ambience.js
+  // vendor/pixelcore/live/ambience.js
   init_scale();
   var TAU11 = Math.PI * 2;
   var FX_LOOP = Object.freeze({ blend: "add", lit: false, gain: 1, z: 0, air: true, on: null, absorb: 1 });
   var FX_OFF = Object.freeze({ blend: "alpha", lit: false, gain: 1, z: 0, air: false, on: null, absorb: 1 });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/movers.js
+  // vendor/pixelcore/live/movers.js
   init_batch();
   init_depth();
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/painted.js
+  // vendor/pixelcore/live/painted.js
   init_pixelbuf();
   init_depth();
   init_scale();
@@ -18619,19 +18619,19 @@ void main() {
   var O22 = new Float32Array(2);
   var TS2 = { n: 0, m: new Uint8Array(0), d: new Uint8Array(0), use: new Uint8Array(0), on: 0, src: new Int32Array(0), u: new Float32Array(0), v: new Float32Array(0), om: new Uint8Array(0), od: new Uint8Array(0) };
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/movers.js
+  // vendor/pixelcore/live/movers.js
   var TAU13 = Math.PI * 2;
   var V0 = new Float64Array(8);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/live/rides.js
+  // vendor/pixelcore/live/rides.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/water.js
+  // vendor/pixelcore/fxkit/water.js
   init_batch();
   init_depth();
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/emitters.js
+  // vendor/pixelcore/fxkit/emitters.js
   init_scale();
   init_batch();
   init_depth();
@@ -18676,13 +18676,13 @@ void main() {
   );
   var PUFF_PRESETS = Object.freeze(Object.keys(PUFFS));
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/water.js
+  // vendor/pixelcore/fxkit/water.js
   var TAU15 = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/collide.js
+  // vendor/pixelcore/fxkit/collide.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/plane.js
+  // vendor/pixelcore/fxkit/plane.js
   init_scale();
   init_batch();
   var KINDS = Object.freeze({
@@ -18693,7 +18693,7 @@ void main() {
   var OUT3 = new Float32Array(2);
   var TAU16 = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/fxkit/cells.js
+  // vendor/pixelcore/fxkit/cells.js
   init_depth();
   init_scale();
   var CELL2 = Object.freeze({ EMPTY: 0, SOLID: 1, SAND: 2, WATER: 3, SMOKE: 4, FIRE: 5 });
@@ -18702,7 +18702,7 @@ void main() {
   var INTO_WATER = 1 << EMPTY6 | 1 << SMOKE;
   var INTO_SMOKE = 1 << EMPTY6;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/ik.js
+  // vendor/pixelcore/anim/ik.js
   function createTwoBone() {
     return { jx: 0, jy: 0, ex: 0, ey: 0, a0: 0, a1: 0, stretch: 0 };
   }
@@ -18732,11 +18732,11 @@ void main() {
     return out2;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/chain.js
+  // vendor/pixelcore/anim/chain.js
   init_scale();
   var WIND = new Float32Array(2);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/gait.js
+  // vendor/pixelcore/anim/gait.js
   init_scale();
   var GAITS = Object.freeze({
     /** left, right */
@@ -18789,7 +18789,7 @@ void main() {
     return amp * Math.cos(4 * Math.PI * (phase - lag));
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/creature.js
+  // vendor/pixelcore/anim/creature.js
   init_scale();
   var TAU17 = Math.PI * 2;
   var SAMPLES2 = 48;
@@ -18797,7 +18797,7 @@ void main() {
   var SY = new Float64Array(SAMPLES2 + 1);
   var SL = new Float64Array(SAMPLES2 + 1);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/figure.js
+  // vendor/pixelcore/anim/figure.js
   var MAXP = 32;
   function createFigure(o) {
     const [W3, H3] = o.size;
@@ -19389,7 +19389,7 @@ void main() {
     return F;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/actors.js
+  // vendor/pixelcore/anim/actors.js
   init_scale();
   var TAU18 = Math.PI * 2;
   function createWalk(o = {}) {
@@ -19429,16 +19429,16 @@ void main() {
     return W3;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/flight.js
+  // vendor/pixelcore/anim/flight.js
   init_scale();
   var TAU19 = Math.PI * 2;
   var createPathSample = () => ({ x: 0, y: 0, tx: 1, ty: 0, curv: 0 });
   var PS2 = createPathSample();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/gloss.js
+  // vendor/pixelcore/anim/gloss.js
   var NS = new Float64Array(3);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/shadow.js
+  // vendor/pixelcore/anim/shadow.js
   init_scale();
   var FX_SHADOW = { blend: (
     /** @type {const} */
@@ -19467,7 +19467,7 @@ void main() {
     return n;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/sheet.js
+  // vendor/pixelcore/anim/sheet.js
   var VIEWS = Object.freeze({
     front: Math.PI / 2,
     threeQuarter: Math.PI / 4,
@@ -19578,10 +19578,10 @@ void main() {
   var actorSnapshot = (name) => SNAPS.get(name);
   var actorBoxes = () => BOXES;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/body.js
+  // vendor/pixelcore/anim/body.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/readable.js
+  // vendor/pixelcore/anim/readable.js
   init_scale();
   var FIGURE_MIN_H = Object.freeze({ hero: 24, actor: 14, subject: 40, crowd: 10, tiny: 6, closeup: 80 });
   var FACE_MIN_H = 24;
@@ -20056,7 +20056,7 @@ void main() {
     return out2;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/body.js
+  // vendor/pixelcore/anim/body.js
   init_batch();
   init_depth();
   var TAU20 = Math.PI * 2;
@@ -20532,23 +20532,23 @@ void main() {
     return { pose, J, fig, part: P, build, draw: draw2, at, bounds, eye, eyeFar, H: H3, styles: { fig: S_FIG, eye: S_EYE }, dims, faceMarks: FM };
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/plan.js
+  // vendor/pixelcore/anim/plan.js
   init_batch();
   init_depth();
   init_scale();
   var TAU21 = Math.PI * 2;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/keys.js
+  // vendor/pixelcore/anim/keys.js
   var SLOT = new Float64Array(2);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/cloth.js
+  // vendor/pixelcore/anim/cloth.js
   var TAU22 = Math.PI * 2;
   var NONE2 = Object.freeze({});
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/tiny.js
+  // vendor/pixelcore/anim/tiny.js
   var NONE3 = Object.freeze({});
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/states.js
+  // vendor/pixelcore/anim/states.js
   init_scale();
   init_batch();
   init_depth();
@@ -20558,7 +20558,7 @@ void main() {
   var BODY_STATES = Object.freeze(["idle", "travel", "air", "land", "slide", "wall", "climb", "sit", "swim"]);
   var BS = Object.freeze({ PHASE: 0, CLIMB: 1, AIRK: 2, LANDK: 3, SPEEDK: 4, TIME: 5, SWIM: 9, K: 10, STRIDE: 11, TURN: 12 });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/bodyplan.js
+  // vendor/pixelcore/anim/bodyplan.js
   init_scale();
   var TAU24 = Math.PI * 2;
   var Q_PITCH = 8;
@@ -20570,11 +20570,11 @@ void main() {
   var Q_SIZE = 14;
   var QUAD_POSE = Object.freeze({ FEET: 0, PITCH: Q_PITCH, LIFT: Q_LIFT, SY: Q_SY, TAIL: Q_TAIL, HEAD: Q_HEAD, EAR: Q_EAR, SIZE: Q_SIZE });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/anim/motion.js
+  // vendor/pixelcore/anim/motion.js
   var TAU25 = Math.PI * 2;
   var MOTION_EASES = Object.freeze(["sine", "linear", "hold", "bounce", "in", "out"]);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/ui/font.js
+  // vendor/pixelcore/ui/font.js
   var font_exports = {};
   __export(font_exports, {
     FONT_BOLD: () => FONT_BOLD,
@@ -21272,7 +21272,7 @@ void main() {
     return tw;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/ui/ui.js
+  // vendor/pixelcore/ui/ui.js
   init_scale();
   function uiUnit(src) {
     return Math.max(1, Math.round(scaleOf(src).k));
@@ -21385,10 +21385,10 @@ void main() {
     marker: makeIcon(".###./#####/##.##/#####/.###.")
   });
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/ui/uimock.js
+  // vendor/pixelcore/ui/uimock.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/mix.js
+  // vendor/pixelcore/audio/mix.js
   var open = /* @__PURE__ */ new WeakMap();
   function isOfflineContext(ctx) {
     return !!ctx && typeof /** @type {any} */
@@ -21412,7 +21412,7 @@ void main() {
     open.set(dest, a);
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/synth.js
+  // vendor/pixelcore/audio/synth.js
   var noiseCache = /* @__PURE__ */ new WeakMap();
   function noiseBuffer(ctx) {
     let b = noiseCache.get(ctx);
@@ -21911,7 +21911,7 @@ void main() {
     return v.play(ctx, dest, t, freq, Math.max(0.01, o.len ?? v.len), o.gain ?? 1);
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/looper.js
+  // vendor/pixelcore/audio/looper.js
   var HALF_PI = Math.PI / 2;
   var LOOKAHEAD = 1.5;
   function eqFade(param, t, dur, from, to) {
@@ -22076,7 +22076,7 @@ void main() {
     return looper;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/stream.js
+  // vendor/pixelcore/audio/stream.js
   var idle = /* @__PURE__ */ new WeakMap();
   var made = /* @__PURE__ */ new WeakMap();
   function acquire(ctx) {
@@ -22316,7 +22316,7 @@ void main() {
     return looper;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/offline.js
+  // vendor/pixelcore/audio/offline.js
   var ONE_SHOTS = /* @__PURE__ */ new Set(["play", "stinger", "duck", "stopv", "note"]);
   async function renderAudioTrace(events, o) {
     const OAC = (
@@ -22544,13 +22544,13 @@ void main() {
     return { peakDb: pk > 0 ? 20 * Math.log10(pk) : -Infinity, rmsDb: s > 0 ? 10 * Math.log10(s / n) : -Infinity };
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/score.js
+  // vendor/pixelcore/audio/score.js
   var TICK = 1 / 60;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/sequencer.js
+  // vendor/pixelcore/audio/sequencer.js
   var TICK2 = 1 / 60;
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/audio/audio.js
+  // vendor/pixelcore/audio/audio.js
   var BUSES = Object.freeze(["master", "music", "ambience", "sfx", "ui"]);
   var DEFAULT_VOLUMES = Object.freeze({ master: 1, music: 0.8, ambience: 0.8, sfx: 1, ui: 0.9 });
   var SFX_VOICES = 24;
@@ -24346,10 +24346,10 @@ void main() {
     return !!man.sfx[p];
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/app/app.js
+  // vendor/pixelcore/app/app.js
   init_scale();
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/app/debug.js
+  // vendor/pixelcore/app/debug.js
   var WAV_CHUNK = 1 << 20;
   var round1 = (v) => Math.round(v * 10) / 10;
   function plainData(v, depth = 0, seen = /* @__PURE__ */ new Set()) {
@@ -24557,7 +24557,7 @@ void main() {
   }
   var DBG = new Float32Array(2);
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/app/headless.js
+  // vendor/pixelcore/app/headless.js
   init_scale();
   function makeChain() {
     let chain;
@@ -24670,7 +24670,7 @@ void main() {
     });
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/app/app.js
+  // vendor/pixelcore/app/app.js
   function parseParams(search = "") {
     const raw = {};
     const s = search.startsWith("?") ? search.slice(1) : search;
@@ -25277,10 +25277,10 @@ ${rows}${b.warnings.length ? `
     return app;
   }
 
-  // prototypes/pale-sanctuary/vendor/pixelcore/pixelcore.js
+  // vendor/pixelcore/pixelcore.js
   init_depth();
 
-  // prototypes/pale-sanctuary/src/tune.js
+  // src/tune.js
   var tune = (
     /** @type {Record<string, number>} */
     new Proxy({}, {
@@ -25301,7 +25301,7 @@ ${rows}${b.warnings.length ? `
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   }
 
-  // prototypes/pale-sanctuary/src/data/rooms.js
+  // src/data/rooms.js
   var TILE2 = 16;
   var ROOM_ROWS = 23;
   var T = { EMPTY: 0, SOLID: 1, ONEWAY: 2, THORNS: 3 };
@@ -25460,7 +25460,7 @@ ${rows}${b.warnings.length ? `
     }
   };
 
-  // prototypes/pale-sanctuary/src/sim/physics.js
+  // src/sim/physics.js
   function makeBody(x, y, hw, h) {
     return { x, y, hw, h, vx: 0, vy: 0, ground: false };
   }
@@ -25564,7 +25564,7 @@ ${rows}${b.warnings.length ? `
     return { x: b.x - b.hw, y: b.y - b.h, w: b.hw * 2, h: b.h };
   }
 
-  // prototypes/pale-sanctuary/src/sim/player.js
+  // src/sim/player.js
   var HERO_HW = 6;
   var HERO_H = 28;
   function createHero(x, y) {
@@ -25595,7 +25595,9 @@ ${rows}${b.warnings.length ? `
     };
   }
   function attackActive(h) {
-    return h.attackT > 0 && tune.attack_time - h.attackT < tune.attack_active;
+    if (h.attackT <= 0) return false;
+    const e = tune.attack_time - h.attackT, w = h.aim === 0 ? tune.attack_windup : 0;
+    return e >= w && e < w + tune.attack_active;
   }
   function attackBox(h) {
     const b = h.body, reach = tune.attack_reach, ah = tune.attack_height;
@@ -25698,7 +25700,7 @@ ${rows}${b.warnings.length ? `
     return t1 === 2;
   }
 
-  // prototypes/pale-sanctuary/src/sim/enemies.js
+  // src/sim/enemies.js
   var base = (kind, x, y, hw, h, hp, extra = {}) => ({
     kind,
     body: makeBody(x, y, hw, h),
@@ -26230,7 +26232,7 @@ ${rows}${b.warnings.length ? `
     physics(e, ctx, dt, vx, { float });
   }
 
-  // prototypes/pale-sanctuary/src/sim/world.js
+  // src/sim/world.js
   function createWorld(seed2) {
     seedRng(seed2);
     const start = ROOMS[FIRST_ROOM].ents.find((e) => e.type === "start");
@@ -26618,7 +26620,7 @@ ${rows}${b.warnings.length ? `
     return 0;
   }
 
-  // prototypes/pale-sanctuary/src/view/palette.js
+  // src/view/palette.js
   var STONE = rampFrom([1382174, 3817549, 6976128, 10988982, 14211538], 10);
   var SLATE = rampFrom([724502, 2304570, 4279392, 7042960], 7);
   var WARM = rampFrom([3806726, 9059856, 14715440, 16762992, 16774360], 8);
@@ -26644,7 +26646,7 @@ ${rows}${b.warnings.length ? `
     ramps: [STONE, SLATE, WARM, THREAT, CLOAK, SKIN, IRON, LINEN, THORN, BELL, METAL, UNDER, KCLOTH, ROPE, ...lit, ...moon, ...violet]
   }));
 
-  // prototypes/pale-sanctuary/src/view/bake.js
+  // src/view/bake.js
   var W = 640;
   var H = 360;
   function bakeRoom(room2, seed2) {
@@ -26858,7 +26860,7 @@ ${rows}${b.warnings.length ? `
     };
   }
 
-  // prototypes/pale-sanctuary/src/view/knight.js
+  // src/view/knight.js
   var OUT4 = 460811;
   var FLASH = 15263984;
   var TAU26 = Math.PI * 2;
@@ -26972,6 +26974,52 @@ ${rows}${b.warnings.length ? `
     flow = k[10] * KH;
     lift = k[11] * KH;
     bladeDrop = k[12];
+  }
+  var STRIKE_KEYS = [
+    [0, [0.065, 0, -0.065, 0, 2, 0.13, -0.22, 0.42, 0, 0, 0, 0, 0, 4.28]],
+    // the hand at the hilt
+    [0.025, [0.1, 0.02, -0.12, 0, 1.75, 0.3, -0.21, 0.46, -0.06, -0.03, 0.04, 0.02, 0, 2.62]],
+    // drawn up overhead
+    [0.05, [0.14, 0.06, -0.16, 0, 2.25, 0.24, -0.18, 0.5, -0.12, -0.05, 0.08, 0.06, 1, 3.05]],
+    // coiled, the front foot up
+    [0.085, [0.27, 0, -0.22, 0, -0.3, 0.32, -0.27, 0.5, 0.2, 0.12, 0.2, 0.12, 2, -0.4]],
+    // the cut, the foot planted
+    [0.13, [0.31, 0, -0.27, 0, -0.08, 0.33, -0.28, 0.52, 0.28, 0.17, 0.24, 0.14, 3, -0.1]],
+    // the lunge, blade thrust level
+    [0.19, [0.26, 0, -0.23, 0, -0.45, 0.31, -0.25, 0.47, 0.18, 0.1, 0.14, 0.06, 2, -0.48]],
+    // the blade sinks
+    [0.24, [0.18, 0, -0.18, 0, -1, 0.3, -0.21, 0.42, 0.1, 0.05, 0.06, 0.02, 2, -0.78]],
+    // low guard, tip near the ground
+    [0.3, [0.065, 0, -0.065, 0, 2, 0.13, -0.22, 0.42, 0, 0, 0, 0, 0, -2]]
+    // slung again
+  ];
+  var KEY_WINDUP = 0.05;
+  var KEY_END = 0.3;
+  var NCH = 14;
+  var STRIKE_OUT = new Float64Array(NCH);
+  var STAND_HIP = (KH - 0.19 * KH) * 0.47 + 0.5;
+  function strikeTime(p) {
+    const T2 = tune.attack_time, W3 = Math.min(tune.attack_windup, T2 * 0.9), e = Math.min(1, Math.max(0, p)) * T2;
+    return e < W3 ? W3 > 0 ? e / W3 * KEY_WINDUP : KEY_WINDUP : KEY_WINDUP + (e - W3) / Math.max(1e-6, T2 - W3) * (KEY_END - KEY_WINDUP);
+  }
+  function strikeAt(kt) {
+    const K = STRIKE_KEYS, n = K.length;
+    let i = 0;
+    while (i < n - 2 && kt > K[i + 1][0]) i++;
+    const t = Math.min(1, Math.max(0, (kt - K[i][0]) / (K[i + 1][0] - K[i][0])));
+    const p0 = K[Math.max(0, i - 1)][1], p1 = K[i][1], p2 = K[i + 1][1], p3 = K[Math.min(n - 1, i + 2)][1];
+    const t2 = t * t, t3 = t2 * t;
+    for (let j = 0; j < NCH; j++) {
+      STRIKE_OUT[j] = 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3);
+    }
+    return STRIKE_OUT;
+  }
+  var STRIKE_BLADE = 21;
+  function strikeAngle(p) {
+    return strikeAt(strikeTime(p))[13];
+  }
+  function strikeKeyTime(p) {
+    return strikeTime(p);
   }
   function addKnight(fig, J, layer) {
     const H3 = J.H, P = fig.part, front = fig.front;
@@ -27230,14 +27278,42 @@ ${rows}${b.warnings.length ? `
       q.breath = Math.sin(p.t * 2);
       slung = !attack;
     }
-    let ex = 0, ey = 0;
+    let ex = 0, ey = 0, bladeBack = false;
     if (attack) {
       if (p.aim === 0) {
-        const k = Math.min(1, p.prog * 2.5), a0 = p.swing ? 1.2 : -1, a1 = p.swing ? -0.5 : 0.6, a = a0 + (a1 - a0) * k;
-        q.hands[0] = 0.3 * KH;
-        q.hands[1] = 0.55 * KH + Math.sin(a) * 4;
-        ex = Math.cos(a) * 18;
-        ey = Math.sin(a) * 18;
+        const k = strikeAt(strikeTime(p.prog));
+        const inAir = Math.abs(p.vy) > 1;
+        q.legs = "stand";
+        q.stride = 0;
+        q.breath = 0;
+        if (inAir) {
+          q.toe = 0.5;
+          const a = p.vy < 0 ? 0.5 * (1 - Math.min(1, -p.vy / tune.jump_speed)) : 0.5 + 0.5 * Math.min(1, p.vy / tune.max_fall);
+          const ak = airKey(a);
+          q.feet[0] = ak[0] * KH;
+          q.feet[1] = Math.round(ak[1] * KH);
+          q.feet[2] = ak[2] * KH;
+          q.feet[3] = Math.round(ak[3] * KH);
+        } else {
+          q.feet[0] = k[0] * KH;
+          q.feet[1] = Math.round(Math.max(0, k[1]) * KH);
+          q.feet[2] = k[2] * KH;
+          q.feet[3] = Math.round(Math.max(0, k[3]) * KH);
+          q.crouch = Math.round(Math.max(0, k[12]));
+        }
+        q.bow = k[8];
+        q.lean = k[9];
+        flow = Math.max(0, k[10]) * KH;
+        lift = Math.max(0, k[11]) * KH;
+        const hipV = STAND_HIP - q.crouch, c = Math.cos(q.bow), sn = Math.sin(q.bow);
+        const su = 0.085 * KH * c + 0.355 * KH * sn, sv = hipV - 0.085 * KH * sn + 0.355 * KH * c;
+        q.hands[0] = su + Math.cos(k[4]) * k[5] * KH;
+        q.hands[1] = sv + Math.sin(k[4]) * k[5] * KH;
+        q.hands[2] = k[6] * KH;
+        q.hands[3] = k[7] * KH;
+        ex = Math.cos(k[13]) * STRIKE_BLADE;
+        ey = Math.sin(k[13]) * STRIKE_BLADE;
+        bladeBack = Math.cos(k[13]) < -0.25 || k[13] < -0.95;
       } else if (p.aim < 0) {
         q.hands[0] = 0.1 * KH;
         q.hands[1] = 0.95 * KH;
@@ -27259,7 +27335,7 @@ ${rows}${b.warnings.length ? `
     if (attack) {
       R7.at(J.handU[0], J.handV[0], A);
       const hx = x + A[0], hy = y + A[1];
-      B.style({ outline: null, z: Z.HERO - 6e-3 });
+      B.style({ outline: null, z: bladeBack ? Z.HERO + 6e-3 : Z.HERO - 6e-3 });
       wavyBlade(B, hx, hy, hx + ex * f2, hy - ey);
     }
     const belt = run || dash;
@@ -27276,7 +27352,7 @@ ${rows}${b.warnings.length ? `
     return { lx, ly };
   }
 
-  // prototypes/pale-sanctuary/src/view/figures.js
+  // src/view/figures.js
   var OUT5 = 460811;
   var TAU27 = Math.PI * 2;
   function drawAcolyte(r, e, t) {
@@ -27503,7 +27579,7 @@ ${rows}${b.warnings.length ? `
     B.style({ shade: "flat", outline: null });
   }
 
-  // prototypes/pale-sanctuary/src/view/sound.js
+  // src/view/sound.js
   var ac = (
     /** @type {AudioContext | null} */
     null
@@ -27717,7 +27793,7 @@ ${rows}${b.warnings.length ? `
     }
   }
 
-  // prototypes/pale-sanctuary/src/main.js
+  // src/main.js
   var W2 = 640;
   var H2 = 360;
   var params = new URLSearchParams(location.search);
@@ -27755,6 +27831,9 @@ ${rows}${b.warnings.length ? `
   var bakes = /* @__PURE__ */ new Map();
   var parts = [];
   var ghosts = [];
+  var impacts = [];
+  var grounds = [];
+  var lastKt = 1;
   var vseed = 99;
   function vrand() {
     vseed = vseed * 16807 % 2147483647;
@@ -27806,6 +27885,7 @@ ${rows}${b.warnings.length ? `
   function onEvent(app, e) {
     gameEvents.push(e);
     sfx(e);
+    if (e.type === "hit" || e.type === "kill" || e.type === "blocked" || e.type === "clang") impacts.push({ x: e.x, y: e.y, t: 0, dir: world.hero.face, big: e.type === "kill" });
     const hit = (n, sh) => {
       app.loop.hitstop(n);
       trauma = Math.max(trauma, sh);
@@ -27898,6 +27978,9 @@ ${rows}${b.warnings.length ? `
     bakedId = "";
     parts = [];
     ghosts = [];
+    impacts = [];
+    grounds = [];
+    lastKt = 1;
     startT = 0;
     gameEvents.length = 0;
   }
@@ -28002,6 +28085,23 @@ ${rows}${b.warnings.length ? `
     parts = parts.filter((p) => p.life > 0);
     for (const g of ghosts) g.t += dt;
     ghosts = ghosts.filter((g) => g.t < 0.25);
+    for (const m of impacts) m.t += dt;
+    impacts = impacts.filter((m) => m.t < IMPACT_T);
+    for (const g of grounds) g.t += dt;
+    grounds = grounds.filter((g) => g.t < GROUND_T);
+    if (!idle2) groundBurst();
+  }
+  function groundBurst() {
+    const h = world.hero, b = h.body;
+    const kt = h.state === "attack" && h.aim === 0 ? strikeKeyTime(1 - h.attackT / tune.attack_time) : 1;
+    const cross = lastKt < CUT_LANDS && kt >= CUT_LANDS;
+    lastKt = kt;
+    if (!cross || !b.ground) return;
+    const x = b.x + h.face * GROUND_AHEAD, y = Math.round(b.y);
+    if (!solidAt(world.room, Math.floor(x / TILE2), Math.floor((y + 1) / TILE2))) return;
+    grounds.push({ x, y, t: 0, dir: h.face });
+    burst(x, y - 1, 7, STONE[3], 120, 0.55, { dir: -Math.PI / 2 + 0.55 * h.face, spread: 1.1, g: 520, up: 30, lit: true, size: 2 });
+    burst(x, y - 1, 6, STONE[6], 70, 0.35, { dir: -Math.PI / 2 + 0.9 * h.face, spread: 0.9, g: 300, lit: true });
   }
   function drawWorld(r) {
     const w = world, t = r.time, P = w.progress;
@@ -28055,26 +28155,134 @@ ${rows}${b.warnings.length ? `
     if (h.state !== "dead" || h.deadT < 0.9) {
       r.addLight({ x: lanternPos.lx, y: lanternPos.ly, color: LAMP_LIGHT, intensity: tune.lantern_intensity * (0.96 + Math.sin(t * 7) * 0.04), radius: tune.lantern_radius * (h.state === "dead" ? Math.max(0, 1 - h.deadT) : 1), kind: "point", important: true, name: "lantern" });
     }
-    if (attackActive(h)) {
+    if (h.state === "attack" && h.aim === 0) drawCrescent(r, hb.x, hb.y, h.face, h.attackT > 0 ? 1 - h.attackT / tune.attack_time : 1);
+    else if (attackActive(h)) {
       const prog = 1 - h.attackT / tune.attack_time, a = Math.max(0, 1 - prog * 2.2);
       r.fx.style({ lit: false, blend: "add" });
-      const cx = hb.x, cy = hb.y - 15;
-      if (h.aim === 0) for (let k = 0; k < 7; k++) {
-        const an = -0.9 + k * 0.3, rr = 22 + k % 2;
-        r.fx.line(cx + Math.cos(an) * (rr - 8) * h.face, cy + Math.sin(an) * (rr - 8), cx + Math.cos(an) * rr * h.face, cy + Math.sin(an) * rr, 2, 15265012, 0.75 * a);
-      }
-      else {
-        const dy = h.aim;
-        for (let k = 0; k < 7; k++) {
-          const an = -0.9 + k * 0.3, rr = 24;
-          r.fx.line(cx + Math.sin(an) * (rr - 8), cy + dy * 6 + Math.cos(an) * (rr - 8) * dy, cx + Math.sin(an) * rr, cy + dy * 6 + Math.cos(an) * rr * dy, 2, 15265012, 0.75 * a);
-        }
+      const cx = hb.x, cy = hb.y - 15, dy = h.aim;
+      for (let k = 0; k < 7; k++) {
+        const an = -0.9 + k * 0.3, rr = 24;
+        r.fx.line(cx + Math.sin(an) * (rr - 8), cy + dy * 6 + Math.cos(an) * (rr - 8) * dy, cx + Math.sin(an) * rr, cy + dy * 6 + Math.cos(an) * rr * dy, 2, 15265012, 0.75 * a);
       }
     }
+    for (const g of grounds) drawGround(r, g);
+    for (const m of impacts) drawImpact(r, m);
     for (const p of parts) {
       r.fx.style({ lit: p.lit, blend: p.lit ? "alpha" : "add" });
       r.fx.rect(Math.round(p.x), Math.round(p.y), p.size + (p.life > p.max * 0.6 ? 1 : 0), p.size, p.color, Math.min(1, p.life / p.max + 0.2));
     }
+  }
+  var IMPACT_T = 0.16;
+  var GROUND_T = 0.45;
+  var CUT_LANDS = 0.085;
+  var GROUND_AHEAD = 27;
+  var CRES_R = 23;
+  var CRES_W = 15;
+  var CRES_N = 20;
+  var CRES_FROM = 2.05;
+  var CRES_FULL = 0.09;
+  var CRES_GONE = 0.19;
+  var jag = (n) => {
+    const v = Math.sin(n * 91.7 + 17.3) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  var ease2 = (k) => k * k * (3 - 2 * k);
+  function drawCrescent(r, x, y, f2, prog) {
+    const kt = strikeKeyTime(prog);
+    if (kt < 0.052 || kt > CRES_GONE) return;
+    const head = Math.max(-0.8, Math.min(CRES_FROM, strikeAngle(prog))), tail = CRES_FROM;
+    if (tail - head < 0.12) return;
+    const sm = ease2(Math.max(0, Math.min(1, (kt - CRES_FULL) / (CRES_GONE - CRES_FULL))));
+    const cx = x + 7 * f2, cy = y - 13, R7 = CRES_R + 5 * sm, wMax = CRES_W * (1 - 0.6 * sm);
+    const P = (a, rr) => [cx + Math.cos(a) * rr * f2, cy - Math.sin(a) * rr];
+    const width = (s) => wMax * Math.pow(Math.sin(Math.PI * Math.min(1, s * 0.92 + 0.04)), 0.75) * (0.35 + 0.65 * s);
+    const seedT = Math.floor(kt * 400);
+    const band = (rIn, rOut, col, al, blend, s0 = 0, s1 = 1) => {
+      r.fx.style({ lit: false, blend });
+      let prev = null;
+      for (let i = 0; i <= CRES_N; i++) {
+        const s = s0 + (s1 - s0) * (i / CRES_N), a = tail + (head - tail) * s;
+        const cur = [P(a, rOut(s, i)), P(a, rIn(s, i))];
+        if (prev && al > 0.01) {
+          r.fx.tri(prev[0][0], prev[0][1], cur[0][0], cur[0][1], cur[1][0], cur[1][1], col, al);
+          r.fx.tri(prev[0][0], prev[0][1], cur[1][0], cur[1][1], prev[1][0], prev[1][1], col, al);
+        }
+        prev = cur;
+      }
+    };
+    const fade = 1 - sm;
+    if (sm < 0.35) {
+      band((s, i) => R7 - width(s) * (1 + 0.35 * jag(i + seedT)), (s) => R7 + 0.6, 1447966, 0.8 * fade, "alpha");
+      band((s, i) => R7 - width(s) * (0.72 + 0.2 * jag(i * 3 + seedT)), (s) => R7, 9278366, 0.75 * fade, "alpha");
+      band((s) => R7 - width(s) * 0.42, (s) => R7, 16185339, 0.95 * fade, "add", 0.08, 1);
+      r.fx.style({ lit: false, blend: "alpha" });
+      for (let j = 0; j < 9; j++) {
+        const s = 0.15 + 0.8 * jag(j + 5), len = 0.06 + 0.08 * jag(j + 9), d = 0.55 + 0.35 * jag(j + 13);
+        const a0 = tail + (head - tail) * s, a1 = tail + (head - tail) * Math.min(1, s + len);
+        const [x0, y0] = P(a0, R7 - width(s) * d), [x1, y1] = P(a1, R7 - width(s) * d);
+        r.fx.line(x0, y0, x1, y1, 1, 2369326, 0.7 * fade);
+      }
+    } else {
+      for (let j = 0; j < 5; j++) {
+        const d = j / 4 * 0.9, s0 = 0.1 + 0.25 * jag(j + 21) * sm, s1 = 1 - 0.2 * jag(j + 27) * sm;
+        const rr = (s) => R7 - width(s) * d + 2 * sm * j;
+        band((s) => rr(s) - 1.2, (s) => rr(s) + (j === 0 ? 1.2 : 0.4), j === 0 ? 16185339 : 10133674, (j === 0 ? 0.85 : 0.55) * fade, j === 0 ? "add" : "alpha", s0, s1);
+      }
+    }
+  }
+  function drawGround(r, g) {
+    const t = g.t, d = g.dir, X = (u) => g.x + u * d;
+    const spike = (u0, v0, an, len, w, col, al) => {
+      const ex = X(u0 + Math.cos(an) * len), ey = g.y - v0 - Math.sin(an) * len;
+      const nx = -Math.sin(an) * w * d, ny = -Math.cos(an) * w;
+      r.fx.tri(X(u0) + nx, g.y - v0 + ny, X(u0) - nx, g.y - v0 - ny, ex, ey, col, al);
+    };
+    if (t < 0.14) {
+      const k = t / 0.14, grow = Math.min(1, k * 3), al = 1 - ease2(Math.max(0, (k - 0.4) / 0.6));
+      for (let i = 0; i < 6; i++) {
+        const an = 0.45 + i * 0.16 + (jag(i) - 0.5) * 0.12, len = (9 + 9 * jag(i + 2)) * grow;
+        r.fx.style({ lit: false, blend: "alpha" });
+        spike(-2 + i, 0, an, len + 2, 2.2, 1711138, 0.75 * al);
+        r.fx.style({ lit: false, blend: "add" });
+        spike(-2 + i, 0, an, len, 1.1, 15922424, 0.9 * al);
+      }
+    }
+    if (t > 0.04) {
+      const k = (t - 0.04) / (GROUND_T - 0.04), al = (1 - k) * 0.6;
+      r.fx.style({ lit: true, blend: "alpha" });
+      for (let i = 0; i < 6; i++) {
+        const u = -4 + i * 3.2 + k * 6 * (jag(i + 30) - 0.3), v = 2 + jag(i + 33) * 4 + k * (3 + 4 * jag(i + 36));
+        r.fx.circle(X(u), g.y - v, (2 + 2.5 * jag(i + 39)) * (0.6 + 1.1 * ease2(Math.min(1, k * 2))), i & 1 ? STONE[4] : STONE[5], al);
+      }
+    }
+    if (t > 0.07 && t < 0.22) {
+      const k = (t - 0.07) / 0.15, grow = Math.min(1, k * 2.5), al = 1 - ease2(Math.max(0, (k - 0.35) / 0.65));
+      r.fx.style({ lit: false, blend: "add" });
+      for (let i = 0; i < 7; i++) {
+        const an = Math.PI / 2 + (i - 3) * 0.26 + (jag(i + 50) - 0.5) * 0.1, len = (6 + 8 * jag(i + 53) * (i === 3 ? 1.6 : 1)) * grow;
+        spike(4, 0, an, len, 1.2, 16185339, 0.95 * al);
+      }
+      r.fx.rect(Math.round(X(4)) - 2, g.y - 3, 4, 3, 16777215, al);
+    }
+    if (t > 0.12) {
+      const k = (t - 0.12) / (GROUND_T - 0.12), al = (1 - ease2(k)) * 0.7, L = 16 + 8 * ease2(Math.min(1, k * 3));
+      r.fx.style({ lit: false, blend: "add" });
+      r.fx.tri(X(0), g.y - 1, X(L), g.y - 3 - 4 * k, X(L * 0.6), g.y, 13159636, al);
+      r.fx.tri(X(-4), g.y, X(L * 0.8), g.y - 1, X(L * 0.4), g.y + 0.5, 15659254, al * 0.8);
+    }
+  }
+  function drawImpact(r, m) {
+    const k = m.t / IMPACT_T, grow = k < 0.3 ? k / 0.3 : 1, a = 1 - Math.max(0, (k - 0.3) / 0.7);
+    r.fx.style({ lit: false, blend: "add" });
+    const n = m.big ? 9 : 7, base2 = m.big ? 16 : 12;
+    for (let i = 0; i < n; i++) {
+      const an = i / n * Math.PI * 2 + 0.4, along = Math.max(0, Math.cos(an)) * 0.8;
+      const len = base2 * (0.5 + 0.5 * jag(i + 3) + along) * grow, w = 1.6;
+      const ex = m.x + Math.cos(an) * len * m.dir, ey = m.y - Math.sin(an) * len;
+      const nx = -Math.sin(an) * w * m.dir, ny = -Math.cos(an) * w;
+      r.fx.tri(m.x + nx, m.y + ny, m.x - nx, m.y - ny, ex, ey, 15659254, 0.9 * a);
+    }
+    r.fx.rect(Math.round(m.x) - 2, Math.round(m.y) - 2, 4, 4, 16777215, a);
   }
   var C = { text: 14211538, dim: 9278620, warm: 16762992, threat: 11838688, ink: 460811, mask: 14211538, maskOff: 3817549, red: 11818052 };
   function txt(ui, s, x, y, color = C.text, align = "left", f2 = FONT) {

@@ -126,6 +126,66 @@ function applyKey(q, k) {
   q.bow = k[8]; q.lean = k[9]; flow = k[10] * KH; lift = k[11] * KH; bladeDrop = k[12];
 }
 
+// ---- the strike (refer/animations/attack.png). The sheet, left to right: the hand reaches the hilt over the back
+// shoulder and draws the blade up overhead, coils with the blade level behind the head, cuts over the top and down in
+// front, holds a deep lunge with the blade thrust out level, lets it sink to a low guard, and (added here: the blade
+// lives on his back) slings it again. The ARM swings on an arc about the shoulder (an angle and a reach), never in a
+// straight line through the head, and every channel is a Catmull-Rom spline through the keys, so the motion carries
+// its speed through each pose instead of stopping on it.
+// Key times are seconds of the default strike: 0.05 s of windup (tune.attack_windup) and 0.25 s after it; other tunings
+// stretch the two parts (strikeTime).
+// Per key: time (s); near foot u v, far foot u v (× H); arm angle (rad, 0 = ahead, π/2 = up); reach (× H, shoulder
+// to hand); far (lantern) hand u v (× H); bow (rad); lean; rags back, rags up (× H); crouch (px); blade angle (rad, as
+// the arm; unwrapped so it turns the right way: 4.28 = slung, pointing down and back)
+const STRIKE_KEYS = [
+  [0, [0.065, 0, -0.065, 0, 2.0, 0.13, -0.22, 0.42, 0, 0, 0, 0, 0, 4.28]],              // the hand at the hilt
+  [0.025, [0.1, 0.02, -0.12, 0, 1.75, 0.3, -0.21, 0.46, -0.06, -0.03, 0.04, 0.02, 0, 2.62]], // drawn up overhead
+  [0.05, [0.14, 0.06, -0.16, 0, 2.25, 0.24, -0.18, 0.5, -0.12, -0.05, 0.08, 0.06, 1, 3.05]], // coiled, the front foot up
+  [0.085, [0.27, 0, -0.22, 0, -0.3, 0.32, -0.27, 0.5, 0.2, 0.12, 0.2, 0.12, 2, -0.4]],   // the cut, the foot planted
+  [0.13, [0.31, 0, -0.27, 0, -0.08, 0.33, -0.28, 0.52, 0.28, 0.17, 0.24, 0.14, 3, -0.1]], // the lunge, blade thrust level
+  [0.19, [0.26, 0, -0.23, 0, -0.45, 0.31, -0.25, 0.47, 0.18, 0.1, 0.14, 0.06, 2, -0.48]],// the blade sinks
+  [0.24, [0.18, 0, -0.18, 0, -1.0, 0.3, -0.21, 0.42, 0.1, 0.05, 0.06, 0.02, 2, -0.78]],  // low guard, tip near the ground
+  [0.3, [0.065, 0, -0.065, 0, 2.0, 0.13, -0.22, 0.42, 0, 0, 0, 0, 0, -2.0]],             // slung again
+];
+const KEY_WINDUP = 0.05, KEY_END = 0.3, NCH = 14;
+const STRIKE_OUT = new Float64Array(NCH);
+/** the rig's standing hip height, px (createBiped: (H − head) × 0.47 + 0.5) */
+const STAND_HIP = (KH - 0.19 * KH) * 0.47 + 0.5;
+/**
+ * Seconds into the default strike for a progress p (0..1 of tune.attack_time): the windup and the rest each stretch
+ * to their tuned length.
+ * @param {number} p
+ */
+function strikeTime(p) {
+  const T = tune.attack_time, W = Math.min(tune.attack_windup, T * 0.9), e = Math.min(1, Math.max(0, p)) * T;
+  return e < W ? (W > 0 ? (e / W) * KEY_WINDUP : KEY_WINDUP) : KEY_WINDUP + ((e - W) / Math.max(1e-6, T - W)) * (KEY_END - KEY_WINDUP);
+}
+/** the strike pose at key time kt (s): a Catmull-Rom spline through STRIKE_KEYS, into STRIKE_OUT */
+function strikeAt(kt) {
+  const K = STRIKE_KEYS, n = K.length;
+  let i = 0;
+  while (i < n - 2 && kt > K[i + 1][0]) i++;
+  const t = Math.min(1, Math.max(0, (kt - K[i][0]) / (K[i + 1][0] - K[i][0])));
+  const p0 = K[Math.max(0, i - 1)][1], p1 = K[i][1], p2 = K[i + 1][1], p3 = K[Math.min(n - 1, i + 2)][1];
+  const t2 = t * t, t3 = t2 * t;
+  for (let j = 0; j < NCH; j++) {
+    STRIKE_OUT[j] = 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3);
+  }
+  return STRIKE_OUT;
+}
+/** the blade's length in the strike, px (about two-thirds of the knight, as slung) */
+const STRIKE_BLADE = 21;
+/**
+ * The blade's angle in the strike at progress p, for the crescent main.js draws (rad, 0 = ahead, π/2 = up).
+ * @param {number} p
+ */
+export function strikeAngle(p) { return strikeAt(strikeTime(p))[13]; }
+/**
+ * Seconds into the default strike at progress p (main.js times the crescent and the ground burst by the same clock).
+ * @param {number} p
+ */
+export function strikeKeyTime(p) { return strikeTime(p); }
+
 /** @param {any} fig @param {any} J @param {string} layer */
 function addKnight(fig, J, layer) {
   const H = J.H, P = fig.part, front = fig.front;
@@ -296,12 +356,31 @@ export function drawKnight(r, x, y, f, p) {
     q.legs = 'stand'; q.stride = 0; q.breath = Math.sin(p.t * 2);
     slung = !attack;                                 // idle (and hurt): the blade on the back, the near hand hangs empty
   }
-  let ex = 0, ey = 0;
+  let ex = 0, ey = 0, bladeBack = false;
   if (attack) {
-    if (p.aim === 0) {
-      const k = Math.min(1, p.prog * 2.5), a0 = p.swing ? 1.2 : -1.0, a1 = p.swing ? -0.5 : 0.6, a = a0 + (a1 - a0) * k;
-      q.hands[0] = 0.3 * KH; q.hands[1] = 0.55 * KH + Math.sin(a) * 4;
-      ex = Math.cos(a) * 18; ey = Math.sin(a) * 18;
+    if (p.aim === 0) {                               // the overhand cut of attack.png
+      const k = strikeAt(strikeTime(p.prog));
+      const inAir = Math.abs(p.vy) > 1;
+      q.legs = 'stand'; q.stride = 0; q.breath = 0;
+      if (inAir) {                                   // swung in the air: the legs keep the air pose, the arms cut
+        q.toe = 0.5;
+        const a = p.vy < 0 ? 0.5 * (1 - Math.min(1, -p.vy / tune.jump_speed)) : 0.5 + 0.5 * Math.min(1, p.vy / tune.max_fall);
+        const ak = airKey(a);
+        q.feet[0] = ak[0] * KH; q.feet[1] = Math.round(ak[1] * KH); q.feet[2] = ak[2] * KH; q.feet[3] = Math.round(ak[3] * KH);
+      } else {
+        q.feet[0] = k[0] * KH; q.feet[1] = Math.round(Math.max(0, k[1]) * KH); q.feet[2] = k[2] * KH; q.feet[3] = Math.round(Math.max(0, k[3]) * KH);
+        q.crouch = Math.round(Math.max(0, k[12]));
+      }
+      q.bow = k[8]; q.lean = k[9]; flow = Math.max(0, k[10]) * KH; lift = Math.max(0, k[11]) * KH;
+      // the near hand on its arc about the near shoulder (the rig's shoulder: 0.085 H ahead of and 0.355 H over the
+      // hips, turned with the bow)
+      const hipV = STAND_HIP - q.crouch, c = Math.cos(q.bow), sn = Math.sin(q.bow);
+      const su = 0.085 * KH * c + 0.355 * KH * sn, sv = hipV - 0.085 * KH * sn + 0.355 * KH * c;
+      q.hands[0] = su + Math.cos(k[4]) * k[5] * KH; q.hands[1] = sv + Math.sin(k[4]) * k[5] * KH;
+      q.hands[2] = k[6] * KH; q.hands[3] = k[7] * KH;
+      ex = Math.cos(k[13]) * STRIKE_BLADE; ey = Math.sin(k[13]) * STRIKE_BLADE;
+      // pointing back past straight up or down (overhead, coiled, being slung): the blade passes behind him
+      bladeBack = Math.cos(k[13]) < -0.25 || k[13] < -0.95;    // (< −0.95: going back on his back)
     } else if (p.aim < 0) { q.hands[0] = 0.1 * KH; q.hands[1] = 0.95 * KH; ex = 1; ey = 17; }
     else { q.hands[0] = 0.1 * KH; q.hands[1] = 0.25 * KH; ex = 1; ey = -17; }
   }
@@ -314,7 +393,7 @@ export function drawKnight(r, x, y, f, p) {
   if (attack) {                                         // the swing: the blade from the near hand
     R.at(J.handU[0], J.handV[0], A);
     const hx = x + A[0], hy = y + A[1];
-    B.style({ outline: null, z: Z.HERO - 0.006 }); wavyBlade(B, hx, hy, hx + ex * f, hy - ey);
+    B.style({ outline: null, z: bladeBack ? Z.HERO + 0.006 : Z.HERO - 0.006 }); wavyBlade(B, hx, hy, hx + ex * f, hy - ey);
   }
   // the lantern: at the far hand, or while running on a cord from the belt at the back hip, swinging with the stride
   const belt = run || dash;

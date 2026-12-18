@@ -28,8 +28,9 @@ window.CONFIG = {
   dash_iframes: { value: 0.2, min: 0, max: 0.5, step: 0.01 },   // s untouchable from the dash's start
 
   // ---- Blade (quick-slash) ----
-  attack_time: { value: 0.24, min: 0.1, max: 0.5, step: 0.01 },   // s the swing lasts
-  attack_active: { value: 0.1, min: 0.03, max: 0.25, step: 0.01 }, // s the blade can hit, from the swing's start
+  attack_time: { value: 0.3, min: 0.1, max: 0.6, step: 0.01 },    // s the swing lasts (windup, cut, lunge, recovery)
+  attack_windup: { value: 0.05, min: 0, max: 0.2, step: 0.01 },   // s from the press to the cut (level strikes): 0 = instant
+  attack_active: { value: 0.1, min: 0.03, max: 0.25, step: 0.01 }, // s the blade can hit, from the end of the windup
   attack_cooldown: { value: 0.3, min: 0.1, max: 0.8, step: 0.01 }, // s between swings
   attack_reach: { value: 34, min: 16, max: 60, step: 1 },          // px in front of the hero's centre
   attack_height: { value: 26, min: 10, max: 50, step: 1 },         // px tall hit box

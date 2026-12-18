@@ -30,7 +30,12 @@ export function createHero(x, y) {
 }
 
 /** Is the blade's hit window open? @param {any} h */
-export function attackActive(h) { return h.attackT > 0 && tune.attack_time - h.attackT < tune.attack_active; }
+/** The blade can hit: after the windup (level strikes only; up and down strikes cut at once) for attack_active s. */
+export function attackActive(h) {
+  if (h.attackT <= 0) return false;
+  const e = tune.attack_time - h.attackT, w = h.aim === 0 ? tune.attack_windup : 0;
+  return e >= w && e < w + tune.attack_active;
+}
 
 /** The blade's hit box (world px), for the current aim. @param {any} h */
 export function attackBox(h) {

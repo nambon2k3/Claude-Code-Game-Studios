@@ -13,6 +13,8 @@ import { createWorld, stepWorld, fadeAmount } from './sim/world.js';
 import { attackActive } from './sim/player.js';
 import { bakeRoom } from './view/bake.js';
 import { PALETTE, LAMP_LIGHT, MOON_LIGHT, BOSS_LIGHT, WARM, THREAT, STONE, CLOAK, LINEN, IRON } from './view/palette.js';
+import { strikeAngle, strikeKeyTime } from './view/knight.js';
+import { solidAt } from './sim/physics.js';
 import { drawHero, drawAcolyte, drawCrawler, drawWarden, drawBoss, drawBrazier, drawRelic, drawGate, drawNote, drawDoorBar, drawGreatBell } from './view/figures.js';
 import { startAudio, setMuted, isMuted, sfx, syncVolume } from './view/sound.js';
 
@@ -43,6 +45,12 @@ let trauma = 0, bakedId = '', roomTitleT = 0;
 /** @type {Map<string, any>} */ const bakes = new Map();
 /** @type {any[]} */ let parts = [];
 /** @type {any[]} */ let ghosts = [];
+/** impact sparks where the blade connects (attack.png, bottom row): { x, y, t, dir } */
+/** @type {any[]} */ let impacts = [];
+/** ground bursts where a level cut meets the floor (attack.png, bottom row): { x, y, t, dir } */
+/** @type {any[]} */ let grounds = [];
+/** the strike's key time last tick (a ground burst starts as it crosses CUT_LANDS) */
+let lastKt = 1;
 let vseed = 99;
 /** cosmetic randomness (particles, shake): its own seeded stream, never Math.random */
 function vrand() { vseed = (vseed * 16807) % 2147483647; return vseed / 2147483647; }
@@ -95,6 +103,7 @@ function burst(x, y, n, color, speed, life, o = {}) {
 function onEvent(app, e) {
   gameEvents.push(e);
   sfx(e);
+  if (e.type === 'hit' || e.type === 'kill' || e.type === 'blocked' || e.type === 'clang') impacts.push({ x: e.x, y: e.y, t: 0, dir: world.hero.face, big: e.type === 'kill' });
   const hit = (n, sh) => { app.loop.hitstop(n); trauma = Math.max(trauma, sh); };
   switch (e.type) {
     case 'hit': hit(tune.hitstop_hit, tune.shake_hit); burst(e.x, e.y, 8, STONE[9], 140, 0.25, { dir: world.hero.face > 0 ? 0 : Math.PI, spread: 1.4 }); burst(e.x, e.y, 4, THREAT[5], 90, 0.35); break;
@@ -126,7 +135,7 @@ function controls(I) {
 }
 const NONE = { left: false, right: false, up: false, upP: false, down: false, jump: false, jumpHeld: false, attack: false, dash: false, interact: false };
 
-function newRun() { world = createWorld(SEED); bakedId = ''; parts = []; ghosts = []; startT = 0; gameEvents.length = 0; }
+function newRun() { world = createWorld(SEED); bakedId = ''; parts = []; ghosts = []; impacts = []; grounds = []; lastKt = 1; startT = 0; gameEvents.length = 0; }
 
 // ---- the game scene --------------------------------------------------------------------------------
 /** @param {any} app */
@@ -195,6 +204,25 @@ function tickView(dt, idle) {
   parts = parts.filter((p) => p.life > 0);
   for (const g of ghosts) g.t += dt;
   ghosts = ghosts.filter((g) => g.t < 0.25);
+  for (const m of impacts) m.t += dt;
+  impacts = impacts.filter((m) => m.t < IMPACT_T);
+  for (const g of grounds) g.t += dt;
+  grounds = grounds.filter((g) => g.t < GROUND_T);
+  if (!idle) groundBurst();
+}
+
+/** As a level cut comes down in front of a hero on the ground, it strikes the floor there: spray, dust, a flare. */
+function groundBurst() {
+  const h = world.hero, b = h.body;
+  const kt = h.state === 'attack' && h.aim === 0 ? strikeKeyTime(1 - h.attackT / tune.attack_time) : 1;
+  const cross = lastKt < CUT_LANDS && kt >= CUT_LANDS;
+  lastKt = kt;
+  if (!cross || !b.ground) return;
+  const x = b.x + h.face * GROUND_AHEAD, y = Math.round(b.y);
+  if (!solidAt(world.room, Math.floor(x / TILE), Math.floor((y + 1) / TILE))) return;   // over a pit: nothing to hit
+  grounds.push({ x, y, t: 0, dir: h.face });
+  burst(x, y - 1, 7, STONE[3], 120, 0.55, { dir: -Math.PI / 2 + 0.55 * h.face, spread: 1.1, g: 520, up: 30, lit: true, size: 2 });
+  burst(x, y - 1, 6, STONE[6], 70, 0.35, { dir: -Math.PI / 2 + 0.9 * h.face, spread: 0.9, g: 300, lit: true });
 }
 
 /** Draw the world: props, braziers, figures, particles, and every light. @param {any} r */
@@ -246,19 +274,156 @@ function drawWorld(r) {
   if (h.state !== 'dead' || h.deadT < 0.9) {
     r.addLight({ x: lanternPos.lx, y: lanternPos.ly, color: LAMP_LIGHT, intensity: tune.lantern_intensity * (0.96 + Math.sin(t * 7) * 0.04), radius: tune.lantern_radius * (h.state === 'dead' ? Math.max(0, 1 - h.deadT) : 1), kind: 'point', important: true, name: 'lantern' });
   }
-  // the blade's arc: a pale crescent, unlit so it always reads, gone within a tenth of a second
-  if (attackActive(h)) {
+  // the blade's trail. The level cut (attack.png): one great crescent from over the head down to the front, a pale
+  // leading edge on a torn dark wake, that thins and drifts after the cut. Up and down strikes keep the short arc.
+  if (h.state === 'attack' && h.aim === 0) drawCrescent(r, hb.x, hb.y, h.face, h.attackT > 0 ? 1 - h.attackT / tune.attack_time : 1);
+  else if (attackActive(h)) {
     const prog = 1 - h.attackT / tune.attack_time, a = Math.max(0, 1 - prog * 2.2);
     r.fx.style({ lit: false, blend: 'add' });
-    const cx = hb.x, cy = hb.y - 15;
-    if (h.aim === 0) for (let k = 0; k < 7; k++) { const an = -0.9 + k * 0.3, rr = 22 + (k % 2); r.fx.line(cx + Math.cos(an) * (rr - 8) * h.face, cy + Math.sin(an) * (rr - 8), cx + Math.cos(an) * rr * h.face, cy + Math.sin(an) * rr, 2, 0xe8ecf4, 0.75 * a); }
-    else { const dy = h.aim; for (let k = 0; k < 7; k++) { const an = -0.9 + k * 0.3, rr = 24; r.fx.line(cx + Math.sin(an) * (rr - 8), cy + dy * 6 + Math.cos(an) * (rr - 8) * dy, cx + Math.sin(an) * rr, cy + dy * 6 + Math.cos(an) * rr * dy, 2, 0xe8ecf4, 0.75 * a); } }
+    const cx = hb.x, cy = hb.y - 15, dy = h.aim;
+    for (let k = 0; k < 7; k++) { const an = -0.9 + k * 0.3, rr = 24; r.fx.line(cx + Math.sin(an) * (rr - 8), cy + dy * 6 + Math.cos(an) * (rr - 8) * dy, cx + Math.sin(an) * rr, cy + dy * 6 + Math.cos(an) * rr * dy, 2, 0xe8ecf4, 0.75 * a); }
   }
+  // impact sparks: a star of pale spikes thrown along the cut, out and gone in a few frames
+  for (const g of grounds) drawGround(r, g);
+  for (const m of impacts) drawImpact(r, m);
   // particles
   for (const p of parts) {
     r.fx.style({ lit: p.lit, blend: p.lit ? 'alpha' : 'add' });
     r.fx.rect(Math.round(p.x), Math.round(p.y), p.size + (p.life > p.max * 0.6 ? 1 : 0), p.size, p.color, Math.min(1, p.life / p.max + 0.2));
   }
+}
+
+// ---- the strike's trail, its ground burst, and the sparks (attack.png, bottom row) ------------------------
+// Timed by the strike's own key clock (knight.js strikeKeyTime: s of the default strike, the cut from 0.05 to 0.085).
+/** s an impact spark lasts */
+const IMPACT_T = 0.16;
+/** s a ground burst lasts: spray, dust with stones, a flare, then a streak left on the floor */
+const GROUND_T = 0.45;
+/** key time the cut reaches the floor; px ahead of the hero it lands */
+const CUT_LANDS = 0.085, GROUND_AHEAD = 27;
+const CRES_R = 23, CRES_W = 15, CRES_N = 20;
+/** rad the crescent starts at (0 = ahead, π/2 = overhead): just behind the crown */
+const CRES_FROM = 2.05;
+/** key times: the crescent follows the blade until CRES_FULL, smears until CRES_GONE */
+const CRES_FULL = 0.09, CRES_GONE = 0.19;
+const jag = (n) => { const v = Math.sin(n * 91.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
+const ease = (k) => k * k * (3 - 2 * k);
+/**
+ * The crescent of the overhand cut (bottom row, frames 1 and 2). While the blade comes down its head rides the blade
+ * from behind the crown to low in front: a moon of pale light, brightest on its outer rim, its inner edge a torn dark
+ * brushstroke, thickest just behind the blade and sharp at both tips. After the cut it smears: it swells outward,
+ * thins and breaks into streaks along the arc that fade.
+ * @param {any} r @param {number} x @param {number} y feet @param {number} f face @param {number} prog 0..1
+ */
+function drawCrescent(r, x, y, f, prog) {
+  const kt = strikeKeyTime(prog);
+  if (kt < 0.052 || kt > CRES_GONE) return;
+  const head = Math.max(-0.8, Math.min(CRES_FROM, strikeAngle(prog))), tail = CRES_FROM;
+  if (tail - head < 0.12) return;
+  const sm = ease(Math.max(0, Math.min(1, (kt - CRES_FULL) / (CRES_GONE - CRES_FULL))));   // 0 sharp → 1 gone
+  const cx = x + 7 * f, cy = y - 13, R = CRES_R + 5 * sm, wMax = CRES_W * (1 - 0.6 * sm);
+  const P = (a, rr) => [cx + Math.cos(a) * rr * f, cy - Math.sin(a) * rr];
+  const width = (s) => wMax * Math.pow(Math.sin(Math.PI * Math.min(1, s * 0.92 + 0.04)), 0.75) * (0.35 + 0.65 * s);
+  const seedT = Math.floor(kt * 400);
+  /** a band from radius rIn(s) to rOut(s) along the arc, in one colour */
+  const band = (rIn, rOut, col, al, blend, s0 = 0, s1 = 1) => {
+    r.fx.style({ lit: false, blend });
+    let prev = null;
+    for (let i = 0; i <= CRES_N; i++) {
+      const s = s0 + (s1 - s0) * (i / CRES_N), a = tail + (head - tail) * s;
+      const cur = [P(a, rOut(s, i)), P(a, rIn(s, i))];
+      if (prev && al > 0.01) {
+        r.fx.tri(prev[0][0], prev[0][1], cur[0][0], cur[0][1], cur[1][0], cur[1][1], col, al);
+        r.fx.tri(prev[0][0], prev[0][1], cur[1][0], cur[1][1], prev[1][0], prev[1][1], col, al);
+      }
+      prev = cur;
+    }
+  };
+  const fade = 1 - sm;
+  if (sm < 0.35) {
+    // the sharp crescent: dark torn wake, grey body, white rim
+    band((s, i) => R - width(s) * (1.0 + 0.35 * jag(i + seedT)), (s) => R + 0.6, 0x16181e, 0.8 * fade, 'alpha');
+    band((s, i) => R - width(s) * (0.72 + 0.2 * jag(i * 3 + seedT)), (s) => R, 0x8d939e, 0.75 * fade, 'alpha');
+    band((s) => R - width(s) * 0.42, (s) => R, 0xf6f7fb, 0.95 * fade, 'add', 0.08, 1);
+    // brushstrokes: dark dashes along the arc inside the band
+    r.fx.style({ lit: false, blend: 'alpha' });
+    for (let j = 0; j < 9; j++) {
+      const s = 0.15 + 0.8 * jag(j + 5), len = 0.06 + 0.08 * jag(j + 9), d = 0.55 + 0.35 * jag(j + 13);
+      const a0 = tail + (head - tail) * s, a1 = tail + (head - tail) * Math.min(1, s + len);
+      const [x0, y0] = P(a0, R - width(s) * d), [x1, y1] = P(a1, R - width(s) * d);
+      r.fx.line(x0, y0, x1, y1, 1, 0x24272e, 0.7 * fade);
+    }
+  } else {
+    // the smear: the crescent breaks into thin streaks that drift outward and fade
+    for (let j = 0; j < 5; j++) {
+      const d = (j / 4) * 0.9, s0 = 0.1 + 0.25 * jag(j + 21) * sm, s1 = 1 - 0.2 * jag(j + 27) * sm;
+      const rr = (s) => R - width(s) * d + 2 * sm * j;
+      band((s) => rr(s) - 1.2, (s) => rr(s) + (j === 0 ? 1.2 : 0.4), j === 0 ? 0xf6f7fb : 0x9aa0aa, (j === 0 ? 0.85 : 0.55) * fade, j === 0 ? 'add' : 'alpha', s0, s1);
+    }
+  }
+}
+/**
+ * Where the cut meets the floor (bottom row, frames 3 to 6): a spray of spikes thrown up and forward, a dust cloud
+ * with stones (the stones are particles, groundBurst), a flare of spikes fanned upward, and a pale streak left on
+ * the floor that fades last.
+ * @param {any} r @param {any} g
+ */
+function drawGround(r, g) {
+  const t = g.t, d = g.dir, X = (u) => g.x + u * d;
+  const spike = (u0, v0, an, len, w, col, al) => {
+    const ex = X(u0 + Math.cos(an) * len), ey = g.y - v0 - Math.sin(an) * len;
+    const nx = -Math.sin(an) * w * d, ny = -Math.cos(an) * w;
+    r.fx.tri(X(u0) + nx, g.y - v0 + ny, X(u0) - nx, g.y - v0 - ny, ex, ey, col, al);
+  };
+  // 1. the spray: up and forward, dark edged, white cored (0 → 0.14 s)
+  if (t < 0.14) {
+    const k = t / 0.14, grow = Math.min(1, k * 3), al = 1 - ease(Math.max(0, (k - 0.4) / 0.6));
+    for (let i = 0; i < 6; i++) {
+      const an = 0.45 + i * 0.16 + (jag(i) - 0.5) * 0.12, len = (9 + 9 * jag(i + 2)) * grow;
+      r.fx.style({ lit: false, blend: 'alpha' }); spike(-2 + i, 0, an, len + 2, 2.2, 0x1a1c22, 0.75 * al);
+      r.fx.style({ lit: false, blend: 'add' }); spike(-2 + i, 0, an, len, 1.1, 0xf2f4f8, 0.9 * al);
+    }
+  }
+  // 2. the dust: grey puffs that swell and thin (0.04 → 0.45 s)
+  if (t > 0.04) {
+    const k = (t - 0.04) / (GROUND_T - 0.04), al = (1 - k) * 0.6;
+    r.fx.style({ lit: true, blend: 'alpha' });
+    for (let i = 0; i < 6; i++) {
+      const u = -4 + i * 3.2 + k * 6 * (jag(i + 30) - 0.3), v = 2 + jag(i + 33) * 4 + k * (3 + 4 * jag(i + 36));
+      r.fx.circle(X(u), g.y - v, (2 + 2.5 * jag(i + 39)) * (0.6 + 1.1 * ease(Math.min(1, k * 2))), i & 1 ? STONE[4] : STONE[5], al);
+    }
+  }
+  // 3. the flare: a fan of spikes straight up from the strike, a white core (0.07 → 0.22 s)
+  if (t > 0.07 && t < 0.22) {
+    const k = (t - 0.07) / 0.15, grow = Math.min(1, k * 2.5), al = 1 - ease(Math.max(0, (k - 0.35) / 0.65));
+    r.fx.style({ lit: false, blend: 'add' });
+    for (let i = 0; i < 7; i++) {
+      const an = Math.PI / 2 + (i - 3) * 0.26 + (jag(i + 50) - 0.5) * 0.1, len = (6 + 8 * jag(i + 53) * (i === 3 ? 1.6 : 1)) * grow;
+      spike(4, 0, an, len, 1.2, 0xf6f7fb, 0.95 * al);
+    }
+    r.fx.rect(Math.round(X(4)) - 2, g.y - 3, 4, 3, 0xffffff, al);
+  }
+  // 4. the streak: a long thin smear along the floor, ahead of the strike (0.12 → 0.45 s)
+  if (t > 0.12) {
+    const k = (t - 0.12) / (GROUND_T - 0.12), al = (1 - ease(k)) * 0.7, L = 16 + 8 * ease(Math.min(1, k * 3));
+    r.fx.style({ lit: false, blend: 'add' });
+    r.fx.tri(X(0), g.y - 1, X(L), g.y - 3 - 4 * k, X(L * 0.6), g.y, 0xc8ccd4, al);
+    r.fx.tri(X(-4), g.y, X(L * 0.8), g.y - 1, X(L * 0.4), g.y + 0.5, 0xeef0f6, al * 0.8);
+  }
+}
+/** A spark where the blade connects: pale spikes, the longest thrown along the cut. @param {any} r @param {any} m */
+function drawImpact(r, m) {
+  const k = m.t / IMPACT_T, grow = k < 0.3 ? k / 0.3 : 1, a = 1 - Math.max(0, (k - 0.3) / 0.7);
+  r.fx.style({ lit: false, blend: 'add' });
+  const n = m.big ? 9 : 7, base = m.big ? 16 : 12;
+  for (let i = 0; i < n; i++) {
+    const an = (i / n) * Math.PI * 2 + 0.4, along = Math.max(0, Math.cos(an)) * 0.8;
+    const len = base * (0.5 + 0.5 * jag(i + 3) + along) * grow, w = 1.6;
+    const ex = m.x + Math.cos(an) * len * m.dir, ey = m.y - Math.sin(an) * len;
+    const nx = -Math.sin(an) * w * m.dir, ny = -Math.cos(an) * w;
+    r.fx.tri(m.x + nx, m.y + ny, m.x - nx, m.y - ny, ex, ey, 0xeef0f6, 0.9 * a);
+  }
+  r.fx.rect(Math.round(m.x) - 2, Math.round(m.y) - 2, 4, 4, 0xffffff, a);
 }
 
 // ---- the HUD and the screens -------------------------------------------------------------------
